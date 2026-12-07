@@ -1,0 +1,426 @@
+{
+  "build": "20261116-dynamic-ui-r28",
+  "fields": [
+    {
+      "screen": "workshop",
+      "asset": "stage-resources",
+      "native_canvas": [
+        1024,
+        1536
+      ],
+      "asset_rect": [
+        506,
+        0,
+        262,
+        140
+      ],
+      "anchors": [
+        {
+          "id": "experience",
+          "rect": [
+            74,
+            25,
+            128,
+            36
+          ],
+          "bind": "M.modules.item(s,101003)"
+        },
+        {
+          "id": "copper",
+          "rect": [
+            74,
+            85,
+            128,
+            36
+          ],
+          "bind": "s.money",
+          "live": "GameUI.update [data-resource=copper]"
+        }
+      ],
+      "style": {
+        "font": "Microsoft YaHei",
+        "size": 25,
+        "color": "#ffffff",
+        "align": "center",
+        "background": "transparent"
+      },
+      "capacity": "0–9999 exact, comma separator; >=10000 compact 万/亿/兆, 6 displayed glyphs tested; underlying number never modified"
+    },
+    {
+      "screen": "workshop",
+      "asset": "stage-header",
+      "asset_rect": [
+        8,
+        8,
+        498,
+        124
+      ],
+      "anchors": [
+        {
+          "id": "income",
+          "rect": [
+            135,
+            14,
+            296,
+            40
+          ],
+          "bind": "w.cumulativeIncome 铜币/秒"
+        },
+        {
+          "id": "chapter",
+          "rect": [
+            135,
+            69,
+            88,
+            40
+          ],
+          "bind": "p.chapter"
+        },
+        {
+          "id": "progress",
+          "rect": [
+            229,
+            72,
+            244,
+            34
+          ],
+          "bind": "p.now_progress/p.total_progress"
+        }
+      ],
+      "states": [
+        "0/30",
+        "build",
+        "research",
+        "insufficient",
+        "30/30"
+      ],
+      "capacity": "six sections, five steps each; progress 0–30"
+    },
+    {
+      "screen": "identity",
+      "asset": "profile-info-panel",
+      "asset_rect": [
+        0,
+        990,
+        1024,
+        546
+      ],
+      "anchors": [
+        {
+          "id": "name",
+          "rect": [
+            275,
+            49,
+            320,
+            64
+          ],
+          "bind": "s.name",
+          "overflow": "ellipsis"
+        },
+        {
+          "id": "experience",
+          "rect": [
+            159,
+            305,
+            493,
+            29
+          ],
+          "bind": "s.exp/current.needExp"
+        },
+        {
+          "id": "income",
+          "rect": [
+            159,
+            359,
+            493,
+            30
+          ],
+          "bind": "M.income(s)/current.needIncome"
+        },
+        {
+          "id": "promote",
+          "rect": [
+            697,
+            286,
+            270,
+            127
+          ],
+          "bind": "q.canPromote; existing action preserved"
+        }
+      ],
+      "style": {
+        "body": 33,
+        "progress": 25,
+        "font": "KaiTi/Microsoft YaHei"
+      },
+      "capacity": "progress uses compact GameUI.number; normal profile screenshot verified; name ellipsis preserves bounds"
+    },
+    {
+      "screen": "hero",
+      "asset": "partner-upgrade-button",
+      "native_size": [
+        149,
+        85
+      ],
+      "runtime_size": [
+        149,
+        85
+      ],
+      "anchors": [
+        {
+          "id": "upgrade",
+          "rect": [
+            17,
+            21,
+            115,
+            45
+          ],
+          "bind": "q.count / max"
+        }
+      ],
+      "style": {
+        "size": 29,
+        "align": "center"
+      },
+      "states": [
+        "default",
+        "disabled/max",
+        "active (CSS brightness)",
+        "focus"
+      ],
+      "capacity": "升级 ×10",
+      "slice": "full; no border-image or extra padding"
+    },
+    {
+      "screen": "hero",
+      "asset": "partner-ten-level-unchecked",
+      "native_size": [
+        149,
+        35
+      ],
+      "runtime_size": [
+        149,
+        35
+      ],
+      "adopted": true,
+      "reason": "single authorized Huayu original-skin edit removes baked check; live tick follows aria-checked",
+      "states": [
+        "unchecked",
+        "checked",
+        "locked"
+      ],
+      "anchors": [
+        {
+          "id": "checkbox",
+          "rect": [
+            17,
+            7,
+            22,
+            22
+          ],
+          "bind": "uiPreferences.heroUpgradeTen && heroTenEligible"
+        },
+        {
+          "id": "label",
+          "rect": [
+            47,
+            7,
+            94,
+            22
+          ],
+          "text": "连升十级",
+          "font": 16
+        }
+      ]
+    },
+    {
+      "screen": "heroes",
+      "asset": "partner-card-01",
+      "runtime": "original live portrait and name/level/aptitude on clean red cloud card; original paper outside corners remains layout-bound",
+      "style": {
+        "name": 25,
+        "meta": 23
+      },
+      "states": [
+        "owned"
+      ],
+      "capacity": "current partner 养家大哥; no invented second partner"
+    },
+    {
+      "screen": "business",
+      "asset": "business-panel",
+      "asset_rect": [
+        166,
+        252,
+        692,
+        916
+      ],
+      "anchors": [
+        {
+          "id": "summary",
+          "rect": [
+            7,
+            105,
+            677,
+            54
+          ],
+          "bind": "s.unlocked.length"
+        },
+        {
+          "id": "dish name",
+          "rect": "34+214*c, 334+226*r,190,29",
+          "bind": "D.goods[i].name"
+        },
+        {
+          "id": "price/income",
+          "rect": "34+214*c,363+226*r,190,20",
+          "bind": "GameUI.number(g.price), g.incomeAdd/100%"
+        }
+      ],
+      "states": [
+        "owned",
+        "locked",
+        "unlockable"
+      ],
+      "capacity": "9 fixed cells; original unlock logic"
+    },
+    {
+      "screen": "target",
+      "asset": "target-panel",
+      "asset_rect": [
+        100,
+        388,
+        824,
+        932
+      ],
+      "anchors": [
+        {
+          "id": "goal",
+          "rect": [
+            625,
+            88,
+            131,
+            54
+          ],
+          "bind": "GameUI.number(v.goal)/秒"
+        },
+        {
+          "id": "current",
+          "rect": [
+            640,
+            258,
+            102,
+            30
+          ],
+          "bind": "GameUI.number(v.rate)/秒"
+        },
+        {
+          "id": "reward",
+          "rect": [
+            259,
+            732,
+            140,
+            30
+          ],
+          "bind": "GameUI.number(v.reward[i].count)"
+        },
+        {
+          "id": "remaining",
+          "rect": [
+            228,
+            545,
+            420,
+            48
+          ],
+          "bind": "v.remaining; original data-target-time"
+        }
+      ],
+      "style": {
+        "goal": 25,
+        "current": 16,
+        "reward": 22
+      },
+      "states": [
+        "go",
+        "done",
+        "claim",
+        "ack",
+        "expired"
+      ],
+      "capacity": "compact amount; goal/current unit retained"
+    },
+    {
+      "screen": "auto",
+      "asset": "auto-income-ribbon",
+      "asset_rect": [
+        194,
+        844,
+        634,
+        66
+      ],
+      "anchors": [
+        {
+          "id": "income",
+          "rect": [
+            52,
+            10,
+            530,
+            45
+          ],
+          "bind": "GameUI.number(M.income(s)) 铜币/秒"
+        }
+      ],
+      "style": {
+        "size": 28
+      },
+      "capacity": "compact income; live snapshot on opening"
+    },
+    {
+      "screen": "workshop",
+      "asset": "partner-ten-level-unchecked",
+      "asset_rect": [
+        404,
+        1262,
+        204,
+        48
+      ],
+      "logical_size": [
+        149.4140625,
+        35.15625
+      ],
+      "label": "自动·未开放",
+      "font": 20,
+      "states": [
+        "disabled only; no auto mechanics invented"
+      ]
+    },
+    {
+      "screen": "workshop",
+      "asset": "stage-waterwheel-blank",
+      "asset_rect": [
+        264,
+        1122,
+        142,
+        142
+      ],
+      "anchors": [
+        {
+          "id": "progress",
+          "rect": [
+            22,
+            113,
+            100,
+            30
+          ],
+          "bind": "p.now_progress/p.total_progress",
+          "font": 22,
+          "background": "transparent"
+        }
+      ],
+      "capacity": "0/30 to30/30; original68/120 removed from artwork, no cover block"
+    }
+  ],
+  "status": "HTML repaired and checked; no Cocos acceptance; untouched r22 candidates remain candidates",
+  "scale": "1024x1536 canvas ×0.732421875 to logical750x1125; outer viewport scales uniformly; partner uses logical750 directly",
+  "source": "approved original r21/v14 skins + existing r22 text cleanup; two authorized Huayu Sunburst edits: unchecked toggle task40e7e299-a60e-4785-a99d-5cc1a7f7d2f6, textless wheel task0a9cc094-2aec-48db-b0ca-8c5d9f061f76. Receipts and original candidates retained."
+}

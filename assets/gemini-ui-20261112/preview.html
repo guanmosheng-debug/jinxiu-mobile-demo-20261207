@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>《锦绣商途》HTML Demo 全量UI切图预览与检索库</title>
+<style>
+  body { margin: 0; font-family: "Microsoft YaHei", sans-serif; background: #181512; color: #f5ead6; padding: 24px; }
+  h1 { margin: 0 0 8px; color: #f6c96a; font-size: 24px; }
+  p.sub { margin: 0 0 20px; color: #bfb099; font-size: 14px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .filters button { background: #2c251e; color: #e8d8be; border: 1px solid #574838; border-radius: 6px; padding: 6px 12px; cursor: pointer; font-size: 13px; }
+  .filters button.active { background: #d49b35; color: #1b140c; font-weight: bold; border-color: #f6c96a; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .card { background: #241e18; border: 1px solid #42362a; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+  .thumb { height: 150px; display: flex; align-items: center; justify-content: center; padding: 10px; }
+  .checker { background-image: linear-gradient(45deg, #2e2720 25%, transparent 25%), linear-gradient(-45deg, #2e2720 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #2e2720 75%), linear-gradient(-45deg, transparent 75%, #2e2720 75%); background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0; }
+  .thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .meta { padding: 10px 12px; border-top: 1px solid #362c22; font-size: 12px; }
+  .meta .id { font-family: Consolas, monospace; color: #f6c96a; font-weight: bold; margin-bottom: 4px; word-break: break-all; }
+  .meta .label { color: #e6dac6; margin-bottom: 4px; line-height: 1.35; }
+  .meta .dims { color: #9c8c76; font-size: 11px; }
+</style>
+</head>
+<body>
+  <h1>《锦绣商途》确认版全量UI切图与导出库（共 144 项切图）</h1>
+  <p class="sub">涵盖 12 张已确认 UI 页面：主摊位界面 21 项 UI + 6 项炊具 + 0 项角色场景层 + 11 张扩展界面 117 项面板/卡片/九宫格菜品(#1~#9)/写实炊具(Lv.1~Lv.2)/按钮/拍立得头像。</p>
+  <div class="filters">
+    <button class="active" onclick="filterScreen('ALL', this)">全部 (144)</button>
+    <button onclick="filterScreen('00-business-main-v14', this)">00 经营主界面 (27)</button>
+    <button onclick="filterScreen('01-character-select', this)">01 创角换装</button>
+    <button onclick="filterScreen('02-offline-earnings', this)">02 离线收益</button>
+    <button onclick="filterScreen('03-income-target', this)">03 收入目标</button>
+    <button onclick="filterScreen('04-marketplace-overview', this)">04 城南坊市</button>
+    <button onclick="filterScreen('05-basic-business-modal', this)">05 基础业务九宫格(#1~#9)</button>
+    <button onclick="filterScreen('06-income-boost-toast', this)">06 收入提升飘字</button>
+    <button onclick="filterScreen('07-auto-manage-modal', this)">07 自动经营</button>
+    <button onclick="filterScreen('08-shop-expand-modal', this)">08 店铺拓展</button>
+    <button onclick="filterScreen('09-expand-business-modal', this)">09 拓展业务炊具(Lv.1/Lv.2)</button>
+    <button onclick="filterScreen('10-unlock-business-congrats', this)">10 解锁恭喜</button>
+    <button onclick="filterScreen('11-staff-management-modal', this)">11 员工管理</button>
+  </div>
+  <div class="grid" id="grid">
+    
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/ui-components/items/stall-expand-with-badge-default-v1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-expand-with-badge-default-v1</div>
+        <div class="label">含空白红角标的组合底，角标尚未独立</div>
+        <div class="dims">379×183px · 透明UI</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/ui-components/items/stall-back-button-default-v1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-back-button-default-v1</div>
+        <div class="label">圆形返回箭头</div>
+        <div class="dims">187×189px · 透明UI</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/ui-components/items/stall-upgrade-button-default-v1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-upgrade-button-default-v1</div>
+        <div class="label">无字青瓷绿升级底</div>
+        <div class="dims">343×166px · 透明UI</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/ui-components/items/stall-ten-level-checked-default-v1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-ten-level-checked-default-v1</div>
+        <div class="label">含勾选的组合默认态，未选中态待制作</div>
+        <div class="dims">323×111px · 透明UI</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/ui-components/items/stall-employee-badge-default-v1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-employee-badge-default-v1</div>
+        <div class="label">含头像与红点的组合底</div>
+        <div class="dims">234×243px · 透明UI</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/ui-components/items/stall-happy-bubble-default-v1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-happy-bubble-default-v1</div>
+        <div class="label">含满意表情的组合气泡</div>
+        <div class="dims">238×222px · 透明UI</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/ui-components/items/stall-business-badge-default-v2.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-business-badge-default-v2</div>
+        <div class="label">v2已清除账册似文字刻纹；原v1仅保留历史，不进入当前交付包。</div>
+        <div class="dims">962×955px · 透明UI</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/ui-components/items/stall-order-bubble-default-v1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-order-bubble-default-v1</div>
+        <div class="label">空白订单底框</div>
+        <div class="dims">406×217px · 透明UI</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/ui-components/items/stall-auto-badge-default-v1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-auto-badge-default-v1</div>
+        <div class="label">含算盘蒲扇图标，不含状态文字</div>
+        <div class="dims">207×207px · 透明UI</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/ui-components/items/stall-task-full-strip-default-v1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-task-full-strip-default-v1</div>
+        <div class="label">含全满进度的组合条，仅完成态参考；空轨与填充仍待独立</div>
+        <div class="dims">652×127px · 透明UI</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/ui-components/items/stall-copper-currency-pill-default-v1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-copper-currency-pill-default-v1</div>
+        <div class="label">铜币与加号组合条；玉石款及独立底尚未制作</div>
+        <div class="dims">463×120px · 透明UI</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/ui-components/items/stall-management-frame-default-v1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-management-frame-default-v1</div>
+        <div class="label">无字宽面板；与实际下栏比例不同，不能整张非等比拉伸冒接入</div>
+        <div class="dims">764×178px · 透明UI</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/ui-components/items/stall-shop-name-plaque-default-v1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-shop-name-plaque-default-v1</div>
+        <div class="label">无字暖金店名底签</div>
+        <div class="dims">630×137px · 透明UI</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/ui-components/items/stall-deed-icon-default-v1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-deed-icon-default-v1</div>
+        <div class="label">文书图标线纹是图案，不是动态文字</div>
+        <div class="dims">196×186px · 透明UI</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/ui-components/items/stall-task-scroll-default-v1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-task-scroll-default-v1</div>
+        <div class="label">朱红描金卷轴</div>
+        <div class="dims">146×172px · 透明UI</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/ui-components/items/stall-food-skewer-default-v1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-food-skewer-default-v1</div>
+        <div class="label">食品订单图标，不代替炉面食品层</div>
+        <div class="dims">183×171px · 透明UI</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/ui-components/items/stall-jade-icon-default-v1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-jade-icon-default-v1</div>
+        <div class="label">翠玉图标</div>
+        <div class="dims">159×170px · 透明UI</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/ui-components/items/stall-food-plum-soup-default-v1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-food-plum-soup-default-v1</div>
+        <div class="label">酸梅汤图标，食品与碗为组合</div>
+        <div class="dims">208×164px · 透明UI</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/ui-components/items/stall-copper-icon-default-v1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-copper-icon-default-v1</div>
+        <div class="label">方孔铜币</div>
+        <div class="dims">157×158px · 透明UI</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/ui-components/items/stall-food-pastry-default-v1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-food-pastry-default-v1</div>
+        <div class="label">梅花酥图标；当前玩法内容仍由原配置决定</div>
+        <div class="dims">176×155px · 透明UI</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/ui-components/items/stall-expand-button-default-v2.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-expand-button-default-v2</div>
+        <div class="label">去红点纯净版黄色拓展按钮底板</div>
+        <div class="dims">997×414px · 透明UI</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/cooking-props/items/stall-soup-station-composite-default-v1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-soup-station-composite-default-v1</div>
+        <div class="label">陶瓮、茶碗、汤和托盘为组合静态款</div>
+        <div class="dims">505×418px · 炊具透明层</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/cooking-props/items/stall-noodle-station-composite-default-v1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-noodle-station-composite-default-v1</div>
+        <div class="label">铁板、炒面与小碟为组合静态款</div>
+        <div class="dims">495×274px · 炊具透明层</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/cooking-props/items/stall-grill-station-composite-default-v1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-grill-station-composite-default-v1</div>
+        <div class="label">炉体、肉串和炭火为组合静态款</div>
+        <div class="dims">481×257px · 炊具透明层</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/cooking-props/items/stall-oven-station-composite-default-v1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-oven-station-composite-default-v1</div>
+        <div class="label">烤炉、点心和火焰为组合静态款</div>
+        <div class="dims">433×521px · 炊具透明层</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/cooking-props/items/stall-lacquer-food-box-default-v1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-lacquer-food-box-default-v1</div>
+        <div class="label">提梁食盒</div>
+        <div class="dims">345×369px · 炊具透明层</div>
+      </div>
+    </div>
+    <div class="card" data-screen="00-business-main-v14">
+      <div class="thumb checker"><img src="assets/sprites/cooking-props/items/stall-fan-hand-default-v1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">stall-fan-hand-default-v1</div>
+        <div class="label">执扇手势；不等于动画绑定</div>
+        <div class="dims">475×380px · 炊具透明层</div>
+      </div>
+    </div>
+    <div class="card" data-screen="01-character-select">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/01-character-select/wardrobe-frame-panel.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">wardrobe-frame-panel</div>
+        <div class="label">创角换装古风木框主面板</div>
+        <div class="dims">958×1462px · 01-character-select · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="01-character-select">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/01-character-select/wardrobe-heroine-figure.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">wardrobe-heroine-figure</div>
+        <div class="label">女主沈玲珑全身预览区</div>
+        <div class="dims">575×846px · 01-character-select · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="01-character-select">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/01-character-select/wardrobe-outfit-card-01.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">wardrobe-outfit-card-01</div>
+        <div class="label">服装卡1·翠影流芳（选中态）</div>
+        <div class="dims">277×280px · 01-character-select · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="01-character-select">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/01-character-select/wardrobe-outfit-card-02.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">wardrobe-outfit-card-02</div>
+        <div class="label">服装卡2·苍竹幽兰（未选中态）</div>
+        <div class="dims">269×272px · 01-character-select · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="01-character-select">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/01-character-select/wardrobe-outfit-card-03.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">wardrobe-outfit-card-03</div>
+        <div class="label">服装卡3·绯云织锦（未选中态）</div>
+        <div class="dims">271×272px · 01-character-select · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="01-character-select">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/01-character-select/wardrobe-btn-confirm.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">wardrobe-btn-confirm</div>
+        <div class="label">创角底部金色确认按钮</div>
+        <div class="dims">350×120px · 01-character-select · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="02-offline-earnings">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/02-offline-earnings/offline-scroll-modal.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">offline-scroll-modal</div>
+        <div class="label">离线收益宣纸卷轴完整弹窗</div>
+        <div class="dims">718×970px · 02-offline-earnings · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="02-offline-earnings">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/02-offline-earnings/offline-header-title.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">offline-header-title</div>
+        <div class="label">离线收益金色发光标题横幅</div>
+        <div class="dims">670×124px · 02-offline-earnings · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="02-offline-earnings">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/02-offline-earnings/offline-icon-hourglass.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">offline-icon-hourglass</div>
+        <div class="label">离线收益流沙计时沙漏图标</div>
+        <div class="dims">56×78px · 02-offline-earnings · 透明抠图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="02-offline-earnings">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/02-offline-earnings/offline-illust-treasure-chest-card.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">offline-illust-treasure-chest-card</div>
+        <div class="label">离线收益铜币元宝木箱插画框</div>
+        <div class="dims">560×320px · 02-offline-earnings · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="02-offline-earnings">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/02-offline-earnings/offline-illust-treasure-chest-cutout.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">offline-illust-treasure-chest-cutout</div>
+        <div class="label">离线收益铜币元宝木箱透明抠图</div>
+        <div class="dims">387×302px · 02-offline-earnings · 透明抠图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="02-offline-earnings">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/02-offline-earnings/offline-banner-coin-amount.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">offline-banner-coin-amount</div>
+        <div class="label">离线收益323亿铜币橙金横幅</div>
+        <div class="dims">548×80px · 02-offline-earnings · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="02-offline-earnings">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/02-offline-earnings/offline-btn-confirm.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">offline-btn-confirm</div>
+        <div class="label">离线收益确定领取按钮</div>
+        <div class="dims">318×96px · 02-offline-earnings · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="03-income-target">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/03-income-target/target-modal-panel.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">target-modal-panel</div>
+        <div class="label">收入目标主弹窗面板</div>
+        <div class="dims">828×974px · 03-income-target · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="03-income-target">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/03-income-target/target-header-title.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">target-header-title</div>
+        <div class="label">收入目标发光立体标题字</div>
+        <div class="dims">382×104px · 03-income-target · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="03-income-target">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/03-income-target/target-speech-bubble.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">target-speech-bubble</div>
+        <div class="label">小金宝顶部台词气泡框</div>
+        <div class="dims">322×112px · 03-income-target · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="03-income-target">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/03-income-target/target-btn-close.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">target-btn-close</div>
+        <div class="label">收入目标右上角关闭按钮</div>
+        <div class="dims">80×82px · 03-income-target · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="03-income-target">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/03-income-target/target-illust-cloud-ladder.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">target-illust-cloud-ladder</div>
+        <div class="label">步步高升聚宝云梯图主插画框</div>
+        <div class="dims">724×500px · 03-income-target · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="03-income-target">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/03-income-target/target-scroll-title-tag.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">target-scroll-title-tag</div>
+        <div class="label">步步高升聚宝云梯图竖排卷轴签</div>
+        <div class="dims">154×312px · 03-income-target · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="03-income-target">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/03-income-target/target-reward-card-jade.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">target-reward-card-jade</div>
+        <div class="label">收入目标奖励卡·翠玉佩x50</div>
+        <div class="dims">146×126px · 03-income-target · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="03-income-target">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/03-income-target/target-reward-card-copper.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">target-reward-card-copper</div>
+        <div class="label">收入目标奖励卡·铜币x20万</div>
+        <div class="dims">146×126px · 03-income-target · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="03-income-target">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/03-income-target/target-btn-strategy-book.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">target-btn-strategy-book</div>
+        <div class="label">左下角攻略古籍入口图标</div>
+        <div class="dims">122×130px · 03-income-target · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="03-income-target">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/03-income-target/target-btn-claim.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">target-btn-claim</div>
+        <div class="label">收入目标金色领取主按钮</div>
+        <div class="dims">320×106px · 03-income-target · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="04-marketplace-overview">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/04-marketplace-overview/market-top-player-hud.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">market-top-player-hud</div>
+        <div class="label">城南坊市顶部掌柜身份与货币HUD</div>
+        <div class="dims">698×122px · 04-marketplace-overview · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="04-marketplace-overview">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/04-marketplace-overview/market-buff-badges.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">market-buff-badges</div>
+        <div class="label">城南坊市左上增益图标组</div>
+        <div class="dims">162×82px · 04-marketplace-overview · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="04-marketplace-overview">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/04-marketplace-overview/market-billionaire-banner.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">market-billionaire-banner</div>
+        <div class="label">左侧亿万富翁活动宣传挂牌</div>
+        <div class="dims">290×178px · 04-marketplace-overview · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="04-marketplace-overview">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/04-marketplace-overview/market-entry-scratch-card.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">market-entry-scratch-card</div>
+        <div class="label">左下玩法入口·刮彩票</div>
+        <div class="dims">118×116px · 04-marketplace-overview · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="04-marketplace-overview">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/04-marketplace-overview/market-entry-daily-divination.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">market-entry-daily-divination</div>
+        <div class="label">左下玩法入口·每日占卜</div>
+        <div class="dims">120×116px · 04-marketplace-overview · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="04-marketplace-overview">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/04-marketplace-overview/market-entry-blind-box.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">market-entry-blind-box</div>
+        <div class="label">左下玩法入口·抽盲盒</div>
+        <div class="dims">124×116px · 04-marketplace-overview · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="04-marketplace-overview">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/04-marketplace-overview/market-entry-lucky-gacha.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">market-entry-lucky-gacha</div>
+        <div class="label">右侧入口·幸运扭蛋</div>
+        <div class="dims">122×128px · 04-marketplace-overview · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="04-marketplace-overview">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/04-marketplace-overview/market-entry-facility.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">market-entry-facility</div>
+        <div class="label">右侧入口·坊市设施</div>
+        <div class="dims">122×120px · 04-marketplace-overview · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="04-marketplace-overview">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/04-marketplace-overview/market-entry-vip-center.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">market-entry-vip-center</div>
+        <div class="label">右侧入口·会员中心</div>
+        <div class="dims">122×116px · 04-marketplace-overview · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="04-marketplace-overview">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/04-marketplace-overview/market-entry-mingling-target.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">market-entry-mingling-target</div>
+        <div class="label">右侧入口·名伶目标</div>
+        <div class="dims">122×118px · 04-marketplace-overview · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="04-marketplace-overview">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/04-marketplace-overview/market-entry-special-expert.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">market-entry-special-expert</div>
+        <div class="label">右侧入口·特聘专家</div>
+        <div class="dims">122×120px · 04-marketplace-overview · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="04-marketplace-overview">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/04-marketplace-overview/market-entry-special-income.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">market-entry-special-income</div>
+        <div class="label">右侧入口·特聘收益元宝盆</div>
+        <div class="dims">122×126px · 04-marketplace-overview · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="04-marketplace-overview">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/04-marketplace-overview/market-stall-badge-1099.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">market-stall-badge-1099</div>
+        <div class="label">美食摊1099级店铺浮动铭牌</div>
+        <div class="dims">166×86px · 04-marketplace-overview · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="04-marketplace-overview">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/04-marketplace-overview/market-entry-staff-lounge.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">market-entry-staff-lounge</div>
+        <div class="label">右下入口·伙计休息室</div>
+        <div class="dims">130×128px · 04-marketplace-overview · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="04-marketplace-overview">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/04-marketplace-overview/market-entry-guide-book.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">market-entry-guide-book</div>
+        <div class="label">右下入口·玩法指南</div>
+        <div class="dims">130×120px · 04-marketplace-overview · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="04-marketplace-overview">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/04-marketplace-overview/market-customer-speech-bubble.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">market-customer-speech-bubble</div>
+        <div class="label">坊市食客头顶烤肉台词气泡</div>
+        <div class="dims">206×80px · 04-marketplace-overview · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="04-marketplace-overview">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/04-marketplace-overview/market-bottom-nav-bar.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">market-bottom-nav-bar</div>
+        <div class="label">底部六大主模块导航栏整条</div>
+        <div class="dims">1024×156px · 04-marketplace-overview · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="04-marketplace-overview">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/04-marketplace-overview/market-nav-01-baihuo.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">market-nav-01-baihuo</div>
+        <div class="label">底部导航图标1·百货</div>
+        <div class="dims">130×138px · 04-marketplace-overview · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="04-marketplace-overview">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/04-marketplace-overview/market-nav-02-shangyejie.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">market-nav-02-shangyejie</div>
+        <div class="label">底部导航图标2·商业街</div>
+        <div class="dims">138×138px · 04-marketplace-overview · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="04-marketplace-overview">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/04-marketplace-overview/market-nav-03-guanka.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">market-nav-03-guanka</div>
+        <div class="label">底部导航图标3·关卡</div>
+        <div class="dims">136×138px · 04-marketplace-overview · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="04-marketplace-overview">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/04-marketplace-overview/market-nav-04-huoban.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">market-nav-04-huoban</div>
+        <div class="label">底部导航图标4·伙伴</div>
+        <div class="dims">134×138px · 04-marketplace-overview · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="04-marketplace-overview">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/04-marketplace-overview/market-nav-05-xiancaige.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">market-nav-05-xiancaige</div>
+        <div class="label">底部导航图标5·贤才阁</div>
+        <div class="dims">136×138px · 04-marketplace-overview · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="04-marketplace-overview">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/04-marketplace-overview/market-nav-06-beibao.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">market-nav-06-beibao</div>
+        <div class="label">底部导航图标6·背包</div>
+        <div class="dims">136×138px · 04-marketplace-overview · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/basic-business-modal-full.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">basic-business-modal-full</div>
+        <div class="label">美食摊业务九宫格弹窗（含底栏页签）</div>
+        <div class="dims">692×972px · 05-basic-business-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/basic-business-modal-panel.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">basic-business-modal-panel</div>
+        <div class="label">美食摊业务九宫格主面板主体</div>
+        <div class="dims">684×892px · 05-basic-business-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/modal-header-title-bar.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">modal-header-title-bar</div>
+        <div class="label">弹窗顶部标题栏（美食摊业务）</div>
+        <div class="dims">324×68px · 05-basic-business-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/modal-btn-close-x.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">modal-btn-close-x</div>
+        <div class="label">弹窗右上角深棕X关闭按钮</div>
+        <div class="dims">36×38px · 05-basic-business-modal · 透明抠图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/modal-tab-basic-active.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">modal-tab-basic-active</div>
+        <div class="label">底部页签·基础业务（金色激活态）</div>
+        <div class="dims">224×76px · 05-basic-business-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/modal-tab-expand-inactive.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">modal-tab-expand-inactive</div>
+        <div class="label">底部页签·拓展业务（米白未激活态）</div>
+        <div class="dims">224×76px · 05-basic-business-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/card-dish-01-skewer.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">card-dish-01-skewer</div>
+        <div class="label">业务卡#1·孜然烤肉串（烤炉1阶·1级解锁）</div>
+        <div class="dims">198×230px · 05-basic-business-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/card-dish-02-plum-soup.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">card-dish-02-plum-soup</div>
+        <div class="label">业务卡#2·冰镇酸梅汤（汤瓮1阶·20级解锁）</div>
+        <div class="dims">198×230px · 05-basic-business-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/card-dish-03-scallion-noodles.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">card-dish-03-scallion-noodles</div>
+        <div class="label">业务卡#3·铁板葱油炒面（铁板1阶·40级解锁）</div>
+        <div class="dims">198×230px · 05-basic-business-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/card-dish-04-plum-pastry.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">card-dish-04-plum-pastry</div>
+        <div class="label">业务卡#4·桂花梅花酥（烘炉1阶·60级解锁）</div>
+        <div class="dims">198×230px · 05-basic-business-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/card-dish-05-chicken-wing-rice.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">card-dish-05-chicken-wing-rice</div>
+        <div class="label">业务卡#5·炙烤鸡翅包饭（烤炉2阶·80级解锁）</div>
+        <div class="dims">198×230px · 05-basic-business-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/card-dish-06-peach-gum-dew.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">card-dish-06-peach-gum-dew</div>
+        <div class="label">业务卡#6·桂花桃胶甘露（汤瓮2阶·110级解锁）</div>
+        <div class="dims">198×230px · 05-basic-business-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/card-dish-07-seafood-noodles.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">card-dish-07-seafood-noodles</div>
+        <div class="label">业务卡#7·铁板三鲜炒面（铁板2阶·130级解锁）</div>
+        <div class="dims">198×258px · 05-basic-business-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/card-dish-08-egg-yolk-puff.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">card-dish-08-egg-yolk-puff</div>
+        <div class="label">业务卡#8·金丝蛋黄酥（烘炉2阶·150级解锁）</div>
+        <div class="dims">198×258px · 05-basic-business-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/card-dish-09-roasted-lamb-rack.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">card-dish-09-roasted-lamb-rack</div>
+        <div class="label">业务卡#9·秘制烤羊排（烤炉3阶·180级解锁）</div>
+        <div class="dims">198×258px · 05-basic-business-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/icon-dish-01-skewer.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">icon-dish-01-skewer</div>
+        <div class="label">菜品图标#1·孜然烤肉串（透明抠图）</div>
+        <div class="dims">137×131px · 05-basic-business-modal · 透明抠图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/icon-dish-02-plum-soup.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">icon-dish-02-plum-soup</div>
+        <div class="label">菜品图标#2·冰镇酸梅汤（透明抠图）</div>
+        <div class="dims">164×121px · 05-basic-business-modal · 透明抠图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/icon-dish-03-scallion-noodles.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">icon-dish-03-scallion-noodles</div>
+        <div class="label">菜品图标#3·铁板葱油炒面（透明抠图）</div>
+        <div class="dims">170×117px · 05-basic-business-modal · 透明抠图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/icon-dish-04-plum-pastry.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">icon-dish-04-plum-pastry</div>
+        <div class="label">菜品图标#4·桂花梅花酥（透明抠图）</div>
+        <div class="dims">143×120px · 05-basic-business-modal · 透明抠图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/icon-dish-05-chicken-wing-rice.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">icon-dish-05-chicken-wing-rice</div>
+        <div class="label">菜品图标#5·炙烤鸡翅包饭（透明抠图）</div>
+        <div class="dims">167×127px · 05-basic-business-modal · 透明抠图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/icon-dish-06-peach-gum-dew.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">icon-dish-06-peach-gum-dew</div>
+        <div class="label">菜品图标#6·桂花桃胶甘露（透明抠图）</div>
+        <div class="dims">169×136px · 05-basic-business-modal · 透明抠图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/icon-dish-07-seafood-noodles.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">icon-dish-07-seafood-noodles</div>
+        <div class="label">菜品图标#7·铁板三鲜炒面（透明抠图）</div>
+        <div class="dims">170×124px · 05-basic-business-modal · 透明抠图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/icon-dish-08-egg-yolk-puff.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">icon-dish-08-egg-yolk-puff</div>
+        <div class="label">菜品图标#8·金丝蛋黄酥（透明抠图）</div>
+        <div class="dims">170×129px · 05-basic-business-modal · 透明抠图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/icon-dish-09-roasted-lamb-rack.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">icon-dish-09-roasted-lamb-rack</div>
+        <div class="label">菜品图标#9·秘制烤羊排（透明抠图）</div>
+        <div class="dims">170×134px · 05-basic-business-modal · 透明抠图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/btn-dish-card-upgrade-green.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">btn-dish-card-upgrade-green</div>
+        <div class="label">业务卡内绿色铜币升级按钮</div>
+        <div class="dims">154×42px · 05-basic-business-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="06-income-boost-toast">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/06-income-boost-toast/toast-income-boost-banner.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">toast-income-boost-banner</div>
+        <div class="label">收入提升聚宝盆金色飘字横幅</div>
+        <div class="dims">530×142px · 06-income-boost-toast · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="06-income-boost-toast">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/06-income-boost-toast/toast-icon-treasure-bowl.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">toast-icon-treasure-bowl</div>
+        <div class="label">收入提升左侧金元宝聚宝盆图标</div>
+        <div class="dims">150×136px · 06-income-boost-toast · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="06-income-boost-toast">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/06-income-boost-toast/toast-order-bubble-settled.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">toast-order-bubble-settled</div>
+        <div class="label">食客点单结算+5420铜币气泡框</div>
+        <div class="dims">246×154px · 06-income-boost-toast · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="06-income-boost-toast">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/06-income-boost-toast/hud-btn-auto-running.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">hud-btn-auto-running</div>
+        <div class="label">左上角自动中竹简算盘图标</div>
+        <div class="dims">126×130px · 06-income-boost-toast · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="07-auto-manage-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/07-auto-manage-modal/auto-manage-speech-bubble.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">auto-manage-speech-bubble</div>
+        <div class="label">小厨娘顶部台词气泡（我可以帮你经营美食摊哦~）</div>
+        <div class="dims">308×176px · 07-auto-manage-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="07-auto-manage-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/07-auto-manage-modal/auto-manage-preview-card.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">auto-manage-preview-card</div>
+        <div class="label">自动经营小厨娘看店预览主画框</div>
+        <div class="dims">744×390px · 07-auto-manage-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="07-auto-manage-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/07-auto-manage-modal/auto-manage-income-ribbon.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">auto-manage-income-ribbon</div>
+        <div class="label">预计收入7720铜币/秒金色绸带条</div>
+        <div class="dims">616×66px · 07-auto-manage-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="07-auto-manage-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/07-auto-manage-modal/auto-manage-btn-start.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">auto-manage-btn-start</div>
+        <div class="label">开启自动经营发光金按钮</div>
+        <div class="dims">340×104px · 07-auto-manage-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="08-shop-expand-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/08-shop-expand-modal/shop-expand-modal-panel.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">shop-expand-modal-panel</div>
+        <div class="label">店铺拓展弹窗完整面板</div>
+        <div class="dims">728×916px · 08-shop-expand-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="08-shop-expand-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/08-shop-expand-modal/shop-expand-illust-exterior.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">shop-expand-illust-exterior</div>
+        <div class="label">美食摊店铺外观升级预览插画框</div>
+        <div class="dims">654×398px · 08-shop-expand-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="08-shop-expand-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/08-shop-expand-modal/shop-expand-stats-box.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">shop-expand-stats-box</div>
+        <div class="label">拓展等级/店铺收入/等级上限数值对比框</div>
+        <div class="dims">650×202px · 08-shop-expand-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="08-shop-expand-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/08-shop-expand-modal/shop-expand-scroll-cost.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">shop-expand-scroll-cost</div>
+        <div class="label">拓展契书消耗数量图标条（26/75）</div>
+        <div class="dims">137×51px · 08-shop-expand-modal · 透明抠图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="08-shop-expand-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/08-shop-expand-modal/shop-expand-btn-confirm.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">shop-expand-btn-confirm</div>
+        <div class="label">店铺拓展底部金色拓展按钮</div>
+        <div class="dims">308×94px · 08-shop-expand-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="09-expand-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/09-expand-business-modal/expand-business-modal-full.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">expand-business-modal-full</div>
+        <div class="label">拓展业务炊具升级弹窗（含底栏页签）</div>
+        <div class="dims">704×978px · 09-expand-business-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="09-expand-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/09-expand-business-modal/expand-business-modal-panel.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">expand-business-modal-panel</div>
+        <div class="label">拓展业务炊具升级主面板主体</div>
+        <div class="dims">698×903px · 09-expand-business-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="09-expand-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/09-expand-business-modal/modal-tab-basic-inactive.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">modal-tab-basic-inactive</div>
+        <div class="label">底部页签·基础业务（米白未激活态）</div>
+        <div class="dims">224×70px · 09-expand-business-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="09-expand-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/09-expand-business-modal/modal-tab-expand-active.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">modal-tab-expand-active</div>
+        <div class="label">底部页签·拓展业务（金色激活态）</div>
+        <div class="dims">224×70px · 09-expand-business-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="09-expand-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/09-expand-business-modal/card-upgrade-01-grill.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">card-upgrade-01-grill</div>
+        <div class="label">炊具拓展横卡1·炭火烤炉升级（Lv.1➔Lv.2）</div>
+        <div class="dims">631×182px · 09-expand-business-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="09-expand-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/09-expand-business-modal/card-upgrade-02-urn.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">card-upgrade-02-urn</div>
+        <div class="label">炊具拓展横卡2·酸梅汤瓮升级（Lv.1➔Lv.2）</div>
+        <div class="dims">631×170px · 09-expand-business-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="09-expand-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/09-expand-business-modal/card-upgrade-03-griddle.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">card-upgrade-03-griddle</div>
+        <div class="label">炊具拓展横卡3·铁板炒锅升级（Lv.1➔Lv.2）</div>
+        <div class="dims">631×174px · 09-expand-business-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="09-expand-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/09-expand-business-modal/card-upgrade-04-oven.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">card-upgrade-04-oven</div>
+        <div class="label">炊具拓展横卡4·点心烘炉升级（Lv.1➔Lv.2）</div>
+        <div class="dims">631×174px · 09-expand-business-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="09-expand-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/09-expand-business-modal/appliance-01-grill-lv1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">appliance-01-grill-lv1</div>
+        <div class="label">炊具图标·炭火烤炉 Lv.1（小型生铁炭槽·透明抠图）</div>
+        <div class="dims">112×121px · 09-expand-business-modal · 透明抠图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="09-expand-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/09-expand-business-modal/appliance-01-grill-lv2.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">appliance-01-grill-lv2</div>
+        <div class="label">炊具图标·炭火烤炉 Lv.2（加宽厚铸铁烤架+木托盘瓷罐·透明抠图）</div>
+        <div class="dims">186×158px · 09-expand-business-modal · 透明抠图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="09-expand-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/09-expand-business-modal/appliance-02-urn-lv1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">appliance-02-urn-lv1</div>
+        <div class="label">炊具图标·酸梅汤瓮 Lv.1（粗陶瓦罐配木勺·透明抠图）</div>
+        <div class="dims">119×134px · 09-expand-business-modal · 透明抠图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="09-expand-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/09-expand-business-modal/appliance-02-urn-lv2.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">appliance-02-urn-lv2</div>
+        <div class="label">炊具图标·酸梅汤瓮 Lv.2（青瓷大肚冰镇汤瓮配铜龙头木底座·透明抠图）</div>
+        <div class="dims">173×156px · 09-expand-business-modal · 透明抠图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="09-expand-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/09-expand-business-modal/appliance-03-griddle-lv1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">appliance-03-griddle-lv1</div>
+        <div class="label">炊具图标·铁板炒锅 Lv.1（简易薄铁板·透明抠图）</div>
+        <div class="dims">117×116px · 09-expand-business-modal · 透明抠图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="09-expand-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/09-expand-business-modal/appliance-03-griddle-lv2.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">appliance-03-griddle-lv2</div>
+        <div class="label">炊具图标·铁板炒锅 Lv.2（加厚铸铁三面挡油铁板灶配双木柄铁铲·透明抠图）</div>
+        <div class="dims">186×158px · 09-expand-business-modal · 透明抠图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="09-expand-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/09-expand-business-modal/appliance-04-oven-lv1.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">appliance-04-oven-lv1</div>
+        <div class="label">炊具图标·点心烘炉 Lv.1（单层红砖小烘炉·透明抠图）</div>
+        <div class="dims">115×144px · 09-expand-business-modal · 透明抠图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="09-expand-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/09-expand-business-modal/appliance-04-oven-lv2.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">appliance-04-oven-lv2</div>
+        <div class="label">炊具图标·点心烘炉 Lv.2（双层灰瓦红砖炭火烘炉配铁烤架炉门·透明抠图）</div>
+        <div class="dims">186×160px · 09-expand-business-modal · 透明抠图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="09-expand-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/09-expand-business-modal/icon-upgrade-arrow-gold.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">icon-upgrade-arrow-gold</div>
+        <div class="label">炊具升级金色右箭头图标</div>
+        <div class="dims">42×50px · 09-expand-business-modal · 透明抠图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="09-expand-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/09-expand-business-modal/pill-income-plus-20.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">pill-income-plus-20</div>
+        <div class="label">收入+20%浅黄胶囊标签</div>
+        <div class="dims">168×40px · 09-expand-business-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="09-expand-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/09-expand-business-modal/btn-appliance-upgrade-green.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">btn-appliance-upgrade-green</div>
+        <div class="label">炊具升级150万铜币绿色按钮</div>
+        <div class="dims">202×60px · 09-expand-business-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="10-unlock-business-congrats">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/10-unlock-business-congrats/unlock-toast-green-banner.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">unlock-toast-green-banner</div>
+        <div class="label">顶部绿色收入提升飘字横幅</div>
+        <div class="dims">468×134px · 10-unlock-business-congrats · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="10-unlock-business-congrats">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/10-unlock-business-congrats/unlock-title-congrats.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">unlock-title-congrats</div>
+        <div class="label">恭喜金色发光大标题</div>
+        <div class="dims">222×104px · 10-unlock-business-congrats · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="10-unlock-business-congrats">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/10-unlock-business-congrats/unlock-illust-chicken-wing-lacquer-box.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">unlock-illust-chicken-wing-lacquer-box</div>
+        <div class="label">解锁新业务·鸡翅包饭描金漆盒主插画</div>
+        <div class="dims">306×214px · 10-unlock-business-congrats · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="10-unlock-business-congrats">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/10-unlock-business-congrats/unlock-info-dark-panel.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">unlock-info-dark-panel</div>
+        <div class="label">成功解锁新业务暗金说明框</div>
+        <div class="dims">674×264px · 10-unlock-business-congrats · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="11-staff-management-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/11-staff-management-modal/staff-modal-panel.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">staff-modal-panel</div>
+        <div class="label">美食摊员工管理弹窗完整面板</div>
+        <div class="dims">690×954px · 11-staff-management-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="11-staff-management-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/11-staff-management-modal/staff-header-stats-bar.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">staff-header-stats-bar</div>
+        <div class="label">店铺收入加成+445%与员工4/4人统计条</div>
+        <div class="dims">630×56px · 11-staff-management-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="11-staff-management-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/11-staff-management-modal/staff-card-01-qiantai.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">staff-card-01-qiantai</div>
+        <div class="label">员工岗位卡1·前台（伙伴：薯贝儿 +95%）</div>
+        <div class="dims">630×226px · 11-staff-management-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="11-staff-management-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/11-staff-management-modal/staff-card-02-tuixiao.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">staff-card-02-tuixiao</div>
+        <div class="label">员工岗位卡2·新品推销（伙伴：唐沫白 +160%）</div>
+        <div class="dims">630×226px · 11-staff-management-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="11-staff-management-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/11-staff-management-modal/staff-card-03-zhizuo.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">staff-card-03-zhizuo</div>
+        <div class="label">员工岗位卡3·餐品制作（伙伴：糖小莓 +90%）</div>
+        <div class="dims">630×226px · 11-staff-management-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="11-staff-management-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/11-staff-management-modal/staff-card-04-huojia-header.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">staff-card-04-huojia-header</div>
+        <div class="label">员工岗位卡4·货架补充橙金标题条</div>
+        <div class="dims">630×54px · 11-staff-management-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="11-staff-management-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/11-staff-management-modal/staff-portrait-01-shubeier.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">staff-portrait-01-shubeier</div>
+        <div class="label">员工拍立得头像1·薯贝儿（前台）</div>
+        <div class="dims">192×204px · 11-staff-management-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="11-staff-management-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/11-staff-management-modal/staff-portrait-02-tangmubai.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">staff-portrait-02-tangmubai</div>
+        <div class="label">员工拍立得头像2·唐沫白（新品推销）</div>
+        <div class="dims">192×204px · 11-staff-management-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="11-staff-management-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/11-staff-management-modal/staff-portrait-03-tangxiaomei.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">staff-portrait-03-tangxiaomei</div>
+        <div class="label">员工拍立得头像3·糖小莓（餐品制作）</div>
+        <div class="dims">192×204px · 11-staff-management-modal · 组件切图</div>
+      </div>
+    </div>
+    <div class="card" data-screen="05-basic-business-modal">
+      <div class="thumb checker"><img src="assets/sprites/screens-slices/05-basic-business-modal/modal-common-shell-blank.webp" loading="lazy"></div>
+      <div class="meta">
+        <div class="id">modal-common-shell-blank</div>
+        <div class="label">通用宣纸弹窗空白底板（已清空内部九宫格，可直接用于HTML动态渲染弹窗内容）</div>
+        <div class="dims">684×892px · 05-basic-business-modal · 组件切图</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    function filterScreen(scr, btn) {
+      document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.card').forEach(c => {
+        c.style.display = (scr === 'ALL' || c.dataset.screen === scr) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

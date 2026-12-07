@@ -1,0 +1,29 @@
+(function (root) {
+    'use strict';
+    const U = root.GeminiUI, P = root.PROFILE_UI_ASSETS, assets = Object.fromEntries(P.assets.map(a => [a.id, a])), old = { render: U.renderModule, height: U.logicalHeight, market: U.market };
+    const outfits = ['heroine-outfit-01-celadon', 'heroine-outfit-02-teal-bamboo', 'heroine-outfit-03-peach-crimson'];
+    const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const pos = r => `left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px`;
+    const text = (value, r, cls = '') => `<div class="confirmed-text ${cls}" style="${pos(r)}">${value}</div>`;
+    const actionArt = { '装饰未开放': 'decor', '个人荣誉未开放': 'honor', '设置未开放': 'settings', '邀请码未开放': 'invite', '每日补贴未开放': 'subsidy', '璀璨赠礼未开放': 'gift' };
+    const button = (label, a, v, r, cls = '', disabled = false) => `<button class="confirmed-button ${cls}" data-action="${a}" data-value="${esc(v)}" aria-label="${esc(label)}" style="${pos(r)}" ${disabled ? 'disabled' : ''}>${actionArt[label] ? `<img class="r28-profile-action r37-medallion-icon" src="assets/ui-unified-r37/profile-${actionArt[label]}.webp" alt="" draggable="false">` : ""}<span class="confirmed-a11y">${esc(label)}</span></button>`;
+    function heroine(ctx, cls = '', draft = false) { const a = ctx.s.appearance?.[draft ? 'draft' : 'saved'], index = [1, 2, 3].includes(a?.outfit) ? a.outfit : 1, id = outfits[index - 1]; return `<img class="${cls}" data-heroine-outfit="${index}" src="${P.base + assets[id].file}" alt="女主 · ${['翠影流芳', '苍竹幽兰', '绯云织锦'][index - 1]}" draggable="false">`; }
+    function face(ctx, r, cls = '') { return `<div class="confirmed-face ${cls}" style="${pos(r)}" aria-hidden="true">${ExtraScreens.portrait(ctx)}</div>`; }
+    function progress(key, value, total, label, r) { const fraction = Math.min(1, Math.max(0, value / Math.max(total, 1))); return `<button class="confirmed-profile-progress ${key}" style="${pos(r)}" data-action="module-profile-promote" aria-label="${label} ${value}/${total}"><span role="progressbar" aria-label="${label}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${Math.min(value, total)}"><i style="width:${fraction * 100}%"></i><b>${root.GameUI.number(value)}/${root.GameUI.number(total)}</b></span></button>`; }
+    function profile(ctx) {
+        const { s, M } = ctx, mod = M.modules.init(s), q = M.modules.promotion(s), current = q?.current || MODULE_DATA.tables.userLevel.find(r => r.id === mod.identityLevel), rate = M.income(s); let body = `<img class="confirmed-profile-background" data-profile-asset="profile-empty-stage-full-bg" src="${P.base + assets['profile-empty-stage-full-bg'].file}" alt="个人主页月洞门舞台"><div class="confirmed-profile-hero">${ExtraScreens.portrait(ctx)}</div>`;
+        body += `<img class="confirmed-art" src="assets/dynamic-ui-r28/profile-info-panel.webp" style="${pos([0, 990, 1024, 546])}" alt=""><img class="confirmed-art r37-vip-emblem" src="assets/ui-unified-r37/profile-vip-emblem.webp" style="${pos([38, 122, 182, 244])}" alt="" draggable="false">`;
+        body += face(ctx, [72, 1048, 170, 170]) + text(esc(s.name), [275, 1039, 320, 64], 'confirmed-profile-name') + text('名帖：试玩录', [275, 1110, 325, 51], 'confirmed-profile-meta') + text('生辰：未设置', [275, 1165, 325, 51], 'confirmed-profile-meta') + text('商会：未加入', [639, 1110, 354, 51], 'confirmed-profile-meta') + text('坊市：城南坊', [639, 1165, 354, 51], 'confirmed-profile-meta');
+        body += text(`身份 ${mod.identityLevel}级`, [60, 1231, 298, 38], 'confirmed-profile-rank') + text('—', [68, 166, 122, 42], 'confirmed-profile-vip r37-vip-dash') + text('未开放', [64, 208, 130, 36], 'confirmed-profile-vip r37-vip-label') + text('阅历', [60, 1290, 95, 40], 'r28-profile-label') + text('收入', [60, 1344, 95, 40], 'r28-profile-label');
+        body += progress('profile-exp', s.exp, current.needExp, '晋升阅历', [159, 1295, 493, 29]) + progress('profile-income', rate, current.needIncome, '晋升收入', [159, 1349, 493, 30]);
+        body += button('女主换装', 'screen-open', 'wardrobe', [22, 390, 130, 132]) + button('头像与换装', 'screen-open', 'wardrobe', [58, 1034, 198, 196]) + button('查看身份加成', 'module-open', 'identity-levels', [22, 676, 130, 132]) + `<button class="confirmed-button r41-profile-back" data-action="module-close" data-value="" aria-label="返回" style="${pos([22, 1398, 116, 116])}"><img src="assets/ui-unified-r37/stall-back-button.webp" alt="" draggable="false"></button>`;
+        const action = q?.canPromote && mod.identityLevel === 1 ? 'module-promote' : 'module-profile-promote'; body += `<button class="confirmed-button confirmed-profile-promote" data-action="${action}" data-value="" data-can-promote="${!!q?.canPromote}" style="${pos([697, 1276, 270, 127])}" aria-label="升级身份" ${q ? '' : 'disabled'}><span>升级</span></button>`;
+        for (const [label, r] of [['装饰', [30, 524, 132, 134]], ['个人荣誉', [30, 820, 132, 132]], ['设置', [862, 540, 132, 134]], ['邀请码', [862, 680, 132, 132]], ['每日补贴', [862, 820, 132, 132]], ['璀璨赠礼', [848, 116, 144, 156]]]) body += button(label + '未开放', 'profile-unavailable', '', r, 'confirmed-profile-unavailable', true) + text('未开放', [r[0] + Math.round((r[2] - 148) / 2), r[1] + r[3] - 34, 148, 36], 'confirmed-profile-unavailable-label');
+        return `<div class="confirmed-viewport confirmed-profile"><div class="confirmed-canvas">${body}</div></div>`;
+    }
+    U.heroine = heroine;
+    U.renderModule = ctx => ctx.M.modules.current(ctx.s)?.name === 'identity' ? profile(ctx) : old.render(ctx);
+    U.logicalHeight = (s, M) => M.modules.current(s)?.name === 'identity' ? 1125 : old.height(s, M);
+    U.market = ctx => { const html = old.market(ctx); if (html === null) return null; const end = html.lastIndexOf('</div></div>'); return html.slice(0, end) + face(ctx, [25, 20, 107, 107], 'confirmed-market-face') + html.slice(end); };
+    root.CONFIRMED_UI_BUILD = '20261112-r08';
+})(globalThis);

@@ -1,0 +1,4 @@
+.income-rate-banner{position:absolute;left:178.71px;top:51.27px;width:388.18px;height:104px;z-index:56;pointer-events:none;font-family:"KaiTi","STKaiti",OriginalBody,serif}
+.income-rate-banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.income-rate-values{position:absolute;left:126px;right:7px;top:13px;bottom:9px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;background:#eab746;border-radius:7px;color:#fff8cf;text-shadow:1px 2px #7c542b;white-space:nowrap}
+.income-rate-values b{font-size:25px;line-height:1.2}.income-rate-values span{font-size:21px;line-height:1.2}

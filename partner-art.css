@@ -1,0 +1,21 @@
+/* Partner 21001 is an independent transparent character layer, not a card. */
+.partner-art-figure{position:relative;display:block;overflow:visible;background:transparent;border:0;border-radius:0;box-shadow:none;box-sizing:border-box;padding:0;gap:0;pointer-events:none}
+.partner-art-figure>img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.partner-stamp.partner-art-figure{width:360px;height:540px;margin:15px auto}
+.module-screen>.partner-stamp.partner-art-figure{position:absolute;left:165px;top:120px;width:420px;height:620px;margin:0}
+.module-screen[data-module="hero"] .hero-extras{top:650px;left:auto;right:35px}
+.module-paper>.partner-stamp.partner-art-figure{top:120px}
+.promotion-result .partner-stamp.partner-art-figure{width:220px;height:330px;margin:18px auto}
+.module-screen[data-module="promotion-plot"]>.partner-stamp.partner-art-figure{left:105px;top:145px;width:540px;height:740px}
+.module-screen[data-module="promotion-plot"]:has(.narrative-overlay)>.partner-stamp.partner-art-figure{visibility:hidden}
+.partner-option .partner-stamp.partner-art-figure{width:190px;height:260px;margin:0 auto 4px}
+.obtain-portrait.partner-art-figure{left:85px;right:auto;top:210px;width:580px;height:770px;margin:0}
+.module-screen:is([data-module="promotion-obtain"],[data-module="obtain-history"]) .obtain-stats{top:990px;font-size:25px;line-height:1.35}
+.module-screen:is([data-module="promotion-obtain"],[data-module="obtain-history"]) .obtain-stats h2{font-size:31px;margin:7px}
+.module-screen:is([data-module="promotion-obtain"],[data-module="obtain-history"]) .obtain-stats p{margin:12px 0}
+.module-screen[data-module="promotion-obtain"]:has(.task-reward-tray) .obtain-portrait.partner-art-figure{top:375px;height:610px}
+.partner-art-face{position:relative;overflow:hidden;display:block;background:#e9d6ad;box-sizing:border-box}
+.partner-art-face>img{position:absolute!important;max-width:none!important;width:370%!important;height:auto!important;left:-138%;top:-8%;object-fit:initial!important}
+.roster-icon.partner-art-face{width:210px;height:210px;padding:0;margin:16px auto 24px;border-radius:50%;border:5px double #b89d67}
+.confirmed-job-portrait .partner-art-face{width:100%;height:100%}
+.confirmed-job-portrait .partner-art-face>img{width:390%!important;left:-148%;top:-9%}

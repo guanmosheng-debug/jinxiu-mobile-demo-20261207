@@ -1,0 +1,176 @@
+{
+  "source": "F:/game research/facaidao/production/demo-feedback-20261203-r35/gemini-ui-food",
+  "assets": [
+    {
+      "id": "gazette-paper-panel",
+      "file": "gazette-paper-panel.webp",
+      "sha256": "cdf9882e5f0441ecd1a59010e7aa478897c683f0c89abdd947813edb05993813",
+      "pixelSize": [
+        768,
+        1215
+      ],
+      "source": "Gemini native generate_image via image-generator subagent (9b18bb43-0cf0-4cd5-bf36-4b4edc8b5397, artifact gazette_paper_panel_raw_v2_1796288616404.jpg) + deterministic local alpha extraction (zero AI redraw)"
+    },
+    {
+      "id": "gazette-masthead-ornament",
+      "file": "gazette-masthead-ornament.webp",
+      "sha256": "9d8a1ba1f9af1fb88680c282b205948a59fded5071480dce7ea3fba3f82b9616",
+      "pixelSize": [
+        1352,
+        483
+      ],
+      "source": "Gemini native generate_image via image-generator subagent (f409a08d-b025-4b5a-a543-355ef7c72e90, artifact gazette_masthead_ornament_raw_1796288593660.jpg) + deterministic local alpha extraction (zero AI redraw)"
+    },
+    {
+      "id": "gazette-vermilion-seal",
+      "file": "gazette-vermilion-seal.webp",
+      "sha256": "d2c610e2a83d823230c01b3e008ebbb674804bfa5844e6c512e482658f02fc80",
+      "pixelSize": [
+        850,
+        847
+      ],
+      "source": "Gemini native generate_image via image-generator subagent (062c8e02-d4d8-41bc-816e-3f00381e4a99, artifact gazette_vermilion_seal_raw_v2_1796288625241.jpg) + deterministic local alpha extraction (zero AI redraw)"
+    },
+    {
+      "id": "gazette-primary-btn-green",
+      "file": "gazette-primary-btn-green.webp",
+      "sha256": "cf99a537d50ec80aff417e0f8d18d2db0cea0f392e0e12fc5855067d52e7851b",
+      "pixelSize": [
+        1126,
+        501
+      ],
+      "source": "Gemini native generate_image via image-generator subagent (a2644b3b-8916-41c3-a32f-29b81ea19311, artifact gazette_primary_btn_green_raw_1796288594849.jpg) + deterministic local alpha extraction (zero AI redraw)"
+    },
+    {
+      "id": "brother-reward-bg",
+      "file": "brother-reward-bg-750x1334.webp",
+      "sha256": "8b850769682581a2a4963314790f9cc9728e6525424a1072408ec3216c9c2857",
+      "pixelSize": [
+        750,
+        1334
+      ],
+      "source": "Gemini native generate_image via image-generator subagent (24ccc77e-ace1-4cb2-aa0b-044d198f1818, artifact brother_reward_backdrop_1796288713715.jpg) + deterministic local post-processing (zero AI redraw)"
+    },
+    {
+      "id": "brother-reward-card-frame",
+      "file": "brother-reward-card-frame.webp",
+      "sha256": "de339f458a14bbff1004aa47e0bb28c2b6751e4bbe87e0d39fff2920fc22e226",
+      "pixelSize": [
+        762,
+        1053
+      ],
+      "source": "Gemini native generate_image via image-generator subagent (11451f3c-a059-4e81-8708-f565209c5071, artifact brother_reward_card_frame_v3_1796288765389.jpg) + deterministic local post-processing (zero AI redraw)"
+    },
+    {
+      "id": "brother-reward-ornament",
+      "file": "brother-reward-ornament.webp",
+      "sha256": "8ac5a58b52141bc7f703ea64d05a182303f3550a71afad4d11777934b822592f",
+      "pixelSize": [
+        1356,
+        501
+      ],
+      "source": "Gemini native generate_image via image-generator subagent (bde1903f-9f3d-4fda-80ae-6abe96deb1c2, artifact promotion_header_ornament_1796288713709.jpg) + deterministic local post-processing (zero AI redraw)"
+    },
+    {
+      "id": "brother-reward-claim-btn-green",
+      "file": "brother-reward-claim-btn-green.webp",
+      "sha256": "651dfc70211ac6b2608dad848cbc497a93bfbc1e0337b41ba2158839c7871b0f",
+      "pixelSize": [
+        1166,
+        467
+      ],
+      "source": "Gemini native generate_image via image-generator subagent (b4d5f5a0-cca8-42d4-a424-9d849f82b92b, artifact brother_promote_claim_button_v2_1796288732709.jpg) + deterministic local post-processing (zero AI redraw)"
+    },
+    {
+      "id": "food-skewer-cooked",
+      "file": "food-skewer-cooked.webp",
+      "sha256": "ef1e21110fe908917af12bcf6ed0ba8479b55c51905cd0d5bad7a1aa15488d22",
+      "pixelSize": [
+        917,
+        864
+      ],
+      "source": "Gemini native generate_image via image-generator subagent (135086c2-76d9-4602-a2bf-9a8316bf6598, artifact cooked_cumin_bbq_skewer_v2_1796288884782.jpg) + deterministic local alpha extraction & shared-bbox crop"
+    },
+    {
+      "id": "food-skewer-raw",
+      "file": "food-skewer-raw.webp",
+      "sha256": "fc729ecca4e545db5dff7d4cf39dbd6297024297ce74a42655705ada3a807a41",
+      "pixelSize": [
+        917,
+        864
+      ],
+      "source": "Gemini native image-to-image edit via image-generator subagent (135086c2-76d9-4602-a2bf-9a8316bf6598, artifact raw_meat_skewer_1796288973838.jpg) directly from food-skewer-cooked + deterministic local alpha extraction & shared-bbox crop"
+    },
+    {
+      "id": "food-wing-rice-cooked",
+      "file": "food-wing-rice-cooked.webp",
+      "sha256": "6d5c311ae333af51b809d8e714449341c8995eff5c986490eaeffd2374a48038",
+      "pixelSize": [
+        797,
+        769
+      ],
+      "source": "Gemini native generate_image via image-generator subagent (630f9ed9-ccf4-41d2-a3d7-d99a7557f9cc, artifact cooked_chicken_wing_rice_single_v3_1796288902889.jpg) + deterministic local alpha extraction & shared-bbox crop"
+    },
+    {
+      "id": "food-wing-rice-raw",
+      "file": "food-wing-rice-raw.webp",
+      "sha256": "7ff7ae7dbed1f47d94bd644d12e6098d1e1247ae3b0cdfa3784b9e9377fcf772",
+      "pixelSize": [
+        797,
+        769
+      ],
+      "source": "Gemini native image-to-image edit via image-generator subagent (630f9ed9-ccf4-41d2-a3d7-d99a7557f9cc, artifact raw_chicken_wing_rice_single_1796288975659.jpg) directly from food-wing-rice-cooked + deterministic local alpha extraction & shared-bbox crop"
+    },
+    {
+      "id": "food-lamb-chop-cooked",
+      "file": "food-lamb-chop-cooked.webp",
+      "sha256": "47311ccb9e95a37893850599c4b60a2da9ba244202ea83bfafc9cef6f36a40db",
+      "pixelSize": [
+        860,
+        825
+      ],
+      "source": "Gemini native generate_image via image-generator subagent (9d865bc2-ee34-4e71-b834-a13e3c41aae7, artifact roasted_lamb_chop_cooked_1796288870236.jpg) + deterministic local alpha extraction & shared-bbox crop"
+    },
+    {
+      "id": "food-lamb-chop-raw",
+      "file": "food-lamb-chop-raw.webp",
+      "sha256": "f1a3a30485dd8f9d0b731f5ddabccf5c2ed3f10e9b747530cd22fc20a249183d",
+      "pixelSize": [
+        860,
+        825
+      ],
+      "source": "Gemini native image-to-image edit via image-generator subagent (9d865bc2-ee34-4e71-b834-a13e3c41aae7, artifact roasted_lamb_chop_raw_1796289163708.jpg) directly from food-lamb-chop-cooked + deterministic local alpha extraction & shared-bbox crop"
+    },
+    {
+      "id": "tool-fan",
+      "file": "tool-fan.webp",
+      "sha256": "e92748964b456bbd69d3bf7559fb25caaf74b78f9231cee85d50ab66548077e7",
+      "pixelSize": [
+        919,
+        863
+      ],
+      "source": "Gemini native generate_image via image-generator subagent (c44ebcff-0f2d-4b3e-8440-ea75e879702f, artifact standalone_bbq_fan_sprite_v3_1796288899444.jpg) + deterministic local alpha extraction"
+    },
+    {
+      "id": "tool-sauce-brush",
+      "file": "tool-sauce-brush.webp",
+      "sha256": "04f6bb486c08db84ef178816bba94de612019256eab9bd9fa7992025f3e29df7",
+      "pixelSize": [
+        792,
+        794
+      ],
+      "source": "Gemini native generate_image via image-generator subagent (29a1eb10-75f1-490b-85cf-e87c30e84d51, artifact stall_sauce_brush_v3_1796288910402.jpg) + deterministic local alpha extraction"
+    },
+    {
+      "id": "tool-spice-bottle",
+      "file": "tool-spice-bottle.webp",
+      "sha256": "901bd4123a1c4b9f5e2bbb46c81d4a688eb3d6016ffbbcab6fa3d840ce240e8a",
+      "pixelSize": [
+        733,
+        697
+      ],
+      "source": "Gemini native generate_image via image-generator subagent (65d0db08-c490-45b6-99fb-2a23c0ca46bd, artifact spice_shaker_bottle_v1_1796288902845.jpg) + deterministic local alpha extraction"
+    }
+  ],
+  "approval": "Producer adopted UI/food candidates for runtime review; user visual acceptance pending"
+}

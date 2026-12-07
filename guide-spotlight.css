@@ -1,0 +1,8 @@
+.guide-spotlight{position:absolute;inset:0;z-index:850;pointer-events:none;touch-action:none}
+.guide-spotlight>i{position:absolute;display:block;margin:0}
+.guide-dimmer{background:rgba(0,0,0,.64);pointer-events:auto;touch-action:none}
+.guide-aperture{outline:6px solid #00e5ff;box-shadow:0 0 0 10px #172b36,0 0 20px 7px #00d9ee90;pointer-events:none}
+.guide-hint{outline:6px solid #00e5ff!important;outline-offset:4px!important;box-shadow:0 0 0 10px #172b36,0 0 20px 8px #00d9ee90!important}
+.guide-spotlight svg{overflow:visible}.guide-action-aperture{filter:drop-shadow(0 0 5px #00e5ff)}
+#viewport:has(.guide-spotlight) #debugTools{visibility:hidden;pointer-events:none}
+#viewport:has(.guide-hint) #debugTools{visibility:hidden;pointer-events:none}

@@ -1,0 +1,184 @@
+.stall-screen{position:absolute;inset:0;overflow:hidden;color:#684e35;font-family:"Microsoft YaHei",serif;background:#f7edd3}.stall-screen button{touch-action:manipulation}.stall-scene{position:absolute;inset:0 0 300px;overflow:hidden}.stall-background{position:absolute;left:0;top:0;width:750px;height:1125px;object-fit:contain}.stall-customer{position:absolute;width:345px;height:560px;top:252px;z-index:2;transition:opacity .4s,transform .4s}.stall-customer.slot-0{left:-38px}.stall-customer.slot-1{left:223px;top:270px}.stall-customer.slot-2{left:477px;top:250px}.stall-customer-body{position:absolute;left:0;top:0;width:345px;height:700px;overflow:hidden}.stall-customer-body img{width:345px;height:690px;object-fit:contain;object-position:center top}.stall-customer.is-arriving{opacity:0;transform:translateX(65px)}.stall-customer.is-leaving{opacity:.4;transform:translateY(10px)}.stall-counter{position:absolute;left:0;top:660px;width:750px;height:390px;background-image:url(assets/stall-v14/stall-background.webp);background-size:750px 1125px;background-position:0 -560px;z-index:3;pointer-events:none}.stall-order{position:absolute;top:-135px;left:52px;width:230px;height:123px;z-index:3}.stall-order-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.stall-order-needs{position:absolute;inset:15px 18px 24px;display:flex;align-items:center;justify-content:center;gap:13px}.stall-need{position:relative;width:75px;height:77px;display:flex;align-items:center;justify-content:center}.stall-need .stall-food{max-width:76px;max-height:76px;object-fit:contain}.stall-need b{position:absolute;right:-5px;top:-3px;border:2px solid #fff8e5;border-radius:50%;background:#ce5b45;color:white;font-size:22px;min-width:30px;height:30px;text-align:center;line-height:25px;box-shadow:0 1px 1px #764d2c}.stall-need.is-served{opacity:.3}.stall-order.is-complete{width:105px;height:105px;left:115px}.stall-food-box{position:absolute;left:411px;top:670px;width:132px;height:142px;object-fit:contain;z-index:5}.stall-workstation{position:absolute;background:none;border:0;padding:0;z-index:6;filter:drop-shadow(0 3px 3px #593a2c25)}.stall-station-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.stall-workstation.station-1{left:250px;top:817px;width:350px;height:188px}.stall-workstation.station-2{left:-7px;top:560px;width:245px;height:250px}.stall-workstation.station-3{left:-6px;top:815px;width:277px;height:160px}.stall-workstation.station-4{left:533px;top:587px;width:224px;height:380px}.stall-workstation.is-locked .stall-station-art{filter:saturate(.35) brightness(.76)}.stall-stock{position:absolute;left:50%;bottom:1px;transform:translateX(-50%);min-width:72px;padding:4px 9px;border:1px solid #efd4a0;border-radius:14px;color:#fff9e5;background:#62492dd9;box-shadow:0 2px 4px #3821163d;font-size:18px;white-space:nowrap}.stall-stock i{font-style:normal}.stall-stock em{font-size:17px;font-style:normal;padding-left:8px;color:#ffe49a}.stall-workstation.is-cooking .stall-stock{background:#8b6339}.stall-workstation.is-cooking:after{content:"";position:absolute;left:37%;top:15%;width:24%;height:35%;border-radius:50%;background:linear-gradient(transparent,#fff7);filter:blur(9px);animation:stall-steam 1.3s ease-out infinite;pointer-events:none}.stall-fan-hand{position:absolute;left:133px;top:879px;width:247px;height:193px;object-fit:contain;z-index:7;pointer-events:none;transform-origin:20% 80%}.stall-fan-hand.is-fanning{animation:stall-fan .65s ease-in-out infinite alternate}.stall-art-button{position:absolute;border:0;background:none;padding:0;color:#4c442d;z-index:10}.stall-art-button>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.stall-art-button>span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"KaiTi","STKaiti",serif;font-size:35px;font-weight:bold;text-shadow:0 1px #ffffb6}.stall-art-button:active{transform:translateY(2px);filter:brightness(.93)}.stall-art-button:disabled{filter:saturate(.4);opacity:.65}.stall-auto{left:13px;top:9px;width:111px;height:111px}.stall-auto>span{top:83px;bottom:-4px;background:#66522fdd;border:1px solid #f5ddb4;border-radius:8px;color:#fff9e7;font:23px "Microsoft YaHei";text-shadow:none}.stall-business{left:653px;top:784px;width:88px;height:105px}.stall-employee{left:649px;top:895px;width:95px;height:111px}.stall-business>span,.stall-employee>span{inset:auto -5px -1px;height:31px;color:#fff;font:700 27px "Microsoft YaHei";text-shadow:2px 2px 1px #654b2a,-1px -1px #654b2a}.stall-shopbar{position:absolute;left:0;top:1062px;width:750px;height:65px;background:linear-gradient(#8d7c62,#695a49);border-block:3px solid #d6c7a6;display:flex;align-items:center;gap:14px;color:#fff5d9;z-index:9}.stall-shop-title{position:relative;width:238px;height:65px;flex-shrink:0}.stall-shop-title img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}.stall-shop-title span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:bold 35px "KaiTi",serif;color:white;text-shadow:2px 2px #8c582d}.stall-shopbar>b{font-size:29px;white-space:nowrap}.stall-info{padding:0;border:0;background:none;color:#f3e9cd;font-size:28px}.stall-shop-income{margin-left:auto;margin-right:12px;display:flex;align-items:center;gap:9px;font-size:23px;white-space:nowrap}.stall-shop-income img{width:37px;height:39px;object-fit:contain}.stall-management{position:absolute;left:0;top:1127px;width:750px;height:207px;background:#fff8e5;z-index:8}.stall-panel-frame{position:absolute;inset:0;border:13px solid transparent;border-image:url(assets/stall-v14/stall-management-frame-default-v1.webp) 58 fill stretch;pointer-events:none}.stall-income-card{position:absolute;left:31px;top:28px;width:365px;height:93px;padding:10px 15px;border-radius:13px;background:#d9ceb23b;font-size:21px}.stall-income-card p{margin:1px 0 10px;white-space:nowrap}.stall-income-card strong{font-weight:500;color:#4a9d7b}.stall-expand{left:420px;top:24px;width:149px;height:75px}.stall-upgrade{left:584px;top:24px;width:151px;height:75px}.stall-expand>span{right:10px;top:5px}.stall-upgrade>span{font-size:34px}.stall-expand-cost,.stall-upgrade-cost{position:absolute;top:103px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:23px;color:#559d7a;height:33px}.stall-expand-cost{left:416px;width:159px}.stall-upgrade-cost{left:588px;width:143px}.stall-expand-cost img{width:31px;height:32px;object-fit:contain}.stall-upgrade-cost img{width:29px;height:31px;object-fit:contain}.stall-shop-level{position:absolute;left:422px;top:151px;font-size:22px;font-weight:600}.stall-shop-level b{color:#8b9c77}.stall-ten{position:absolute;left:583px;top:145px;width:155px;height:38px;border:2px solid #95ba8b;border-radius:23px;background:#3f7248;color:#fff6df;font-size:21px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0}.stall-ten i{width:24px;height:24px;border:2px solid #e9ebc8;border-radius:50%;font-size:20px;line-height:19px;font-style:normal}.stall-back{left:12px;top:1236px;width:84px;height:84px}.stall-noodle-icon{display:inline-flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:50%;background:#b87835;color:#ffe1a0;font:bold 28px "KaiTi",serif}.shop .business-panel{border-radius:25px;border:4px solid #c2b27f;box-shadow:0 15px 70px #3e2a2988}.shop .business-panel h1{color:#74552c}.shop .business-rows article{border-color:#dec99c}.shop .business-panel .green-button{border-radius:18px;background:linear-gradient(#bddf99,#83af73);border-color:#66935d;color:#324b2c}.shop .guide-tip{z-index:28}.shop .guide-tip span{background:#fff7e5;border-color:#c48e42;color:#76562c}.shop .guided{z-index:25!important;outline:4px solid #f3cd5a;outline-offset:3px}.shop .stall-workstation.guided{filter:drop-shadow(0 0 8px #ffe88c)}@keyframes stall-steam{to{transform:translateY(-35px) scale(1.4);opacity:0}}@keyframes stall-fan{to{transform:rotate(-10deg)}}@media(prefers-reduced-motion:reduce){.stall-screen *{animation:none!important;transition:none!important}}
+
+/* Debug entry remains in the isolated review flow; it is hidden on the normal game page. */
+#screenAudit{display:none!important}
+.stall-customer-body img{position:absolute;left:-42px;width:429px;height:858px;max-width:none}
+
+.stall-unopened-recipe{display:inline-flex;align-items:center;justify-content:center;font-size:16px;line-height:1.4;width:70px;height:60px;background:#dac8a7;border:2px solid #b99c6e;border-radius:14px;color:#856d49}.stall-ten:disabled{opacity:.65}
+.stall-customer.slot-2 .stall-order{left:35px}
+
+/* Producer feedback r01: independent text, unlock visibility and feedback states. */
+@font-face{font-family:StallBrush;src:local("STXingkai"),local("华文行楷");font-display:swap}
+.stall-shop-title span{font-family:StallBrush,"KaiTi","STKaiti",serif;font-size:42px;font-weight:700;letter-spacing:2px;color:#fffdf0;-webkit-text-stroke:4px #87502a;paint-order:stroke fill;text-shadow:0 3px 1px #70451c}
+
+
+.stall-customer.is-satisfied,.stall-customer.is-leaving{opacity:1;transform:none}
+.stall-customer.is-leaving .stall-customer-body{transform:translateY(650px);transition:transform .35s ease-in}
+.stall-customer.is-leaving .stall-order{visibility:hidden}
+.stall-order.is-complete{width:135px;height:135px;top:-145px;left:100px;overflow:visible}
+.stall-customer.slot-2 .stall-order.is-complete{left:83px}
+.stall-customer-review{position:absolute;left:-46px;right:-46px;top:132px;text-align:center;white-space:nowrap;color:#fff9cd;-webkit-text-stroke:3px #805024;paint-order:stroke fill;font:700 29px "KaiTi",serif;text-shadow:0 3px 5px #593f28;animation:stall-review-pop .2s ease-out}
+@keyframes stall-review-pop{from{transform:translateY(12px) scale(.85)}to{transform:none}}
+.stall-cook-track{position:absolute;left:0;right:0;bottom:-10px;height:7px;border-radius:6px;background:#60462d;overflow:hidden}
+.stall-cook-track>b{display:block;height:100%;background:linear-gradient(#ffefaf,#f8c654)}
+.stall-expand>span{inset:0;font-size:35px}
+#stage .guided{box-shadow:0 0 0 4px #fff5bc,0 0 22px 8px #ffc940!important;outline:4px solid #ffdc58!important;filter:none!important;animation:guidepulse .65s infinite alternate}
+.build-progress{position:absolute;top:149px;left:45px;right:45px;height:23px;border:3px solid #946d3e;border-radius:15px;background:#e8dac2;overflow:hidden}
+.build-progress i{display:block;height:100%;background:linear-gradient(#fce89f,#dba54d)}
+
+/* Approved page is 1024x1536 (2:3). Use its proportions on this screen only. */
+.stall-scene{bottom:285px}
+.stall-customer{top:210px}.stall-customer.slot-1{top:228px}.stall-customer.slot-2{top:208px}
+.stall-counter{top:557px;height:300px}
+.stall-food-box{left:419px;top:522px}
+.stall-workstation.station-1{left:268px;top:663px;width:365px;height:187px}
+.stall-workstation.station-2{left:-7px;top:444px;width:245px;height:205px}
+.stall-workstation.station-3{left:-6px;top:653px;width:280px;height:150px}
+.stall-workstation.station-4{left:548px;top:430px;width:210px;height:390px}
+.stall-fan-hand{left:140px;top:720px;width:250px;height:160px}
+.stall-business{left:659px;top:625px;width:82px;height:88px}
+.stall-employee{left:659px;top:717px;width:83px;height:91px}
+.stall-shopbar{top:840px;height:54px;gap:14px}
+.stall-shop-title{height:54px;width:235px}
+.stall-shop-title span{font-size:38px}
+.stall-management{top:894px;height:231px}
+.stall-income-card{top:35px;height:102px}
+.stall-expand,.stall-upgrade{top:21px;height:85px}
+.stall-expand-cost,.stall-upgrade-cost{top:114px}
+.stall-shop-level{top:164px}.stall-ten{top:157px}
+.stall-back{top:1018px;width:90px;height:90px}
+.stall-order{top:-85px;left:80px;width:177px;height:108px}
+.stall-customer.slot-0 .stall-order{left:97px}
+.stall-customer.slot-2 .stall-order{left:5px}
+.stall-order-needs{inset:10px 12px 20px;gap:8px}
+.stall-need{width:57px;height:65px}
+.stall-need .stall-food{max-width:60px;max-height:65px}
+.stall-need b{font-size:18px;min-width:24px;height:24px;line-height:20px}
+.stall-order.is-complete{top:-50px;left:90px;width:110px;height:110px}
+.stall-customer.slot-0 .stall-order.is-complete{left:97px}
+.stall-customer.slot-2 .stall-order.is-complete{left:5px}
+.stall-customer-review{top:110px;left:-30px;right:-30px;font-size:25px}
+
+/* Dedicated rounded gold button. Stretch its center only, retaining circular corners. */
+.stall-expand{border:18px solid transparent;border-image:url(assets/stall-v14/stall-expand-button-default-v2.webp) 110 fill stretch}
+.stall-expand>img{visibility:hidden}
+.stall-customer.is-leaving .stall-order{visibility:visible}
+.stall-customer.is-departed .stall-customer-body{transform:translateY(650px);transition:none}
+.stall-customer.is-departed .stall-order{display:none}
+
+/* r02: both controls share actual painted dimensions, not merely hit boxes. */
+.stall-expand,.stall-upgrade{width:149px;height:85px;border:18px solid transparent;border-image-repeat:stretch}
+.stall-expand{border-image-source:url(assets/stall-v14/stall-expand-button-default-v2.webp);border-image-slice:110 fill}
+.stall-upgrade{border-image-source:url(assets/stall-v14/stall-upgrade-button-default-v1.webp);border-image-slice:40 fill}
+.stall-upgrade{border-image-outset:2.5px}
+.stall-expand>img,.stall-upgrade>img{visibility:hidden}
+.stall-expand>span,.stall-upgrade>span{inset:0;font-size:35px}
+/* Static shop name: use the approved plaque fragment, including its exact glyphs.
+   This is one named component; all currency, level and gameplay remain live UI. */
+.stall-shop-title{background-image:url(assets/stall-v14/shop-visual-reference.webp);background-size:750px 1125px;background-position:0 -840px;background-repeat:no-repeat}
+.stall-shop-title .stall-title-accessible{position:absolute;inset:auto;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Cookware guidance stays within the scene; it must not cover the task HUD. */
+.stall-scene{isolation:isolate}
+
+/* r13: separate cookware and the current grill recipe. */
+.stall-recipe-grill{position:absolute;inset:0;pointer-events:none}.stall-recipe-grill .stall-station-art{width:100%;height:100%;object-fit:contain}.stall-recipe-grill .stall-grill-food{position:absolute;top:5%;width:29%;height:58%;object-fit:contain;max-width:none;max-height:none}.stall-grill-food.food-0{left:11%;transform:rotate(-8deg)}.stall-grill-food.food-1{left:35%}.stall-grill-food.food-2{left:59%;transform:rotate(8deg)}
+
+/* r16: retain the reference oven orientation and its partial right-edge framing. */
+.station-4 .stall-oven-reference{left:-14px;width:288px;height:390px;max-width:none;object-fit:contain;object-position:left bottom}
+
+/* r17: pastry oven rests on the rear worktop; the front grill stays in front. */
+.stall-workstation.station-4{left:566px;top:355px;width:184px;height:310px;z-index:4}
+.station-4 .stall-oven-reference{left:0;width:229px;height:310px}
+.station-4 .stall-stock{bottom:12px;left:23%}
+
+/* r21: multi-stage cooking sequence frames, stock states, culinary FX, and dish flight. */
+.stall-workstation.is-cooking{filter:drop-shadow(0 5px 14px #ff7b1c66)}
+.stall-workstation.station-2.is-cooking{filter:drop-shadow(0 5px 14px #d94b3866)}
+.stall-workstation.station-1.is-cooking.step-2 .stall-station-art,.stall-workstation.station-3.is-cooking.step-1 .stall-station-art,.stall-workstation.station-3.is-cooking.step-2 .stall-station-art{animation:stall-sizzle-bounce .24s ease-in-out infinite alternate}
+.stall-workstation.station-4.is-cooking.step-2 .stall-station-art{animation:stall-oven-pulse .36s ease-in-out infinite alternate}
+.stall-fan-hand.is-fanning{animation:stall-fan-vivid .28s ease-in-out infinite alternate}
+@keyframes stall-fan-vivid{0%{transform:rotate(4deg) translateY(0)}100%{transform:rotate(-16deg) translate(-5px,-4px) scale(1.03)}}
+@keyframes stall-sizzle-bounce{0%{transform:translateY(0) scale(1)}100%{transform:translateY(-2.5px) scale(1.012)}}
+@keyframes stall-oven-pulse{0%{filter:brightness(1)}100%{filter:brightness(1.09) saturate(1.08)}}
+.stall-cook-fx{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .15s;z-index:2}
+.stall-workstation.is-cooking .stall-cook-fx{opacity:1}
+.stall-cook-fx i{position:absolute;display:block;pointer-events:none}
+.stall-cook-fx .fx-glow{inset:18% 12% 16%;border-radius:50%;background:radial-gradient(circle,#ff993355 0%,#ff550022 55%,transparent 75%);animation:stall-fx-glow .45s ease-in-out infinite alternate}
+.fx-type-2 .fx-glow{inset:38% 8% 8% 36%;background:radial-gradient(circle,#ff6b5544 0%,#ffd28022 55%,transparent 75%)}
+.fx-type-4 .fx-glow{inset:52% 18% 10% 18%;background:radial-gradient(circle,#ff8c1a77 0%,#ff3b0033 60%,transparent 78%)}
+@keyframes stall-fx-glow{from{transform:scale(.94);opacity:.7}to{transform:scale(1.08);opacity:1}}
+.stall-cook-fx .fx-steam{width:34px;height:48px;border-radius:50%;background:radial-gradient(circle,#ffffffcc 0%,#fff6e055 55%,transparent 75%);filter:blur(4px);animation:stall-steam-rise .85s ease-out infinite}
+.stall-cook-fx .fx-steam.s1{left:30%;top:12%}
+.stall-cook-fx .fx-steam.s2{left:54%;top:8%;animation-delay:.38s}
+.fx-type-2 .fx-steam{background:radial-gradient(circle,#e8f8ffcc 0%,#ffffff44 60%,transparent 78%);height:34px}
+.fx-type-2 .fx-steam.s1{left:48%;top:46%}
+.fx-type-2 .fx-steam.s2{left:68%;top:36%}
+.fx-type-4 .fx-steam.s1{left:28%;top:32%}
+.fx-type-4 .fx-steam.s2{left:46%;top:28%}
+@keyframes stall-steam-rise{0%{transform:translateY(8px) scale(.75);opacity:0}35%{opacity:.88}100%{transform:translateY(-28px) scale(1.35);opacity:0}}
+.stall-cook-fx .fx-particle{width:8px;height:8px;border-radius:50%;background:#ffcf52;box-shadow:0 0 6px #ff6d1c;animation:stall-spark-fly .55s ease-out infinite}
+.stall-cook-fx .fx-particle.p1{left:34%;top:26%}
+.stall-cook-fx .fx-particle.p2{left:49%;top:20%;background:#ff662b;animation-delay:.18s}
+.stall-cook-fx .fx-particle.p3{left:62%;top:28%;background:#9be356;animation-delay:.34s}
+.fx-type-2 .fx-particle{background:#fff5d6;box-shadow:0 0 6px #ff7b6b}
+.fx-type-2 .fx-particle.p1{left:50%;top:58%}
+.fx-type-2 .fx-particle.p2{left:62%;top:52%}
+.fx-type-2 .fx-particle.p3{left:74%;top:46%}
+.fx-type-4 .fx-particle.p1{left:32%;top:68%}
+.fx-type-4 .fx-particle.p2{left:44%;top:64%}
+.fx-type-4 .fx-particle.p3{left:54%;top:70%}
+@keyframes stall-spark-fly{0%{transform:translate(0,6px) scale(.6);opacity:0}30%{opacity:1}100%{transform:translate(var(--dx,6px),-24px) scale(1.1);opacity:0}}
+.stall-cook-stage{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);padding:2px 10px;border:1.5px solid #ffe7a3;border-radius:11px;background:linear-gradient(180deg,#9c4221ee,#6b2912ee);color:#fff7d6;font:700 15px/1.25 "Microsoft YaHei",sans-serif;white-space:nowrap;box-shadow:0 2px 6px #2d140888;z-index:4;pointer-events:none;animation:stall-stage-pop .18s ease-out}
+.station-4 .stall-cook-stage{left:23%;bottom:48px}
+/* r22: one fixed appliance, five independent crisp food layers. */
+.stall-layered-cooking{position:absolute;inset:0;pointer-events:none}.stall-layered-cooking>.stall-station-art{animation:none!important;filter:none!important}
+.stall-food-layer{position:absolute;left:12%;top:2%;width:76%;height:56%}.stall-food-unit{position:absolute;left:calc(var(--unit)*17%);top:8%;width:30%;height:90%;transform:rotate(-12deg);transition:filter .1s linear,opacity .12s linear}.stall-food-unit>.stall-food{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;filter:none}.stall-food-unit.is-empty-slot{visibility:hidden}
+.lane-2 .stall-food-layer{inset:0;width:100%;height:100%}.lane-2 .stall-food-unit{width:20%;height:18%;transform:none;left:57%;top:54%}.lane-2 .unit-1{left:78%}.lane-2 .unit-2{left:36%;top:74%}.lane-2 .unit-3{left:57%;top:74%}.lane-2 .unit-4{left:78%;top:74%}
+.station-2 .stall-stock{left:19%;bottom:3px}
+.lane-3 .stall-food-layer{top:0;left:5%;width:80%;height:62%}.lane-3 .stall-food-unit{width:36%;transform:rotate(-8deg)}
+.lane-4 .stall-food-layer{top:25%;left:6%;width:73%;height:20%}.lane-4 .stall-food-unit{width:37%;transform:none}
+.stall-workstation.is-cooking .stall-food-unit{filter:brightness(calc(.78 + var(--cook-progress)*.22)) saturate(calc(.6 + var(--cook-progress)*.4));animation:stall-food-turn .55s ease-in-out infinite alternate;animation-delay:calc(var(--unit)*-.09s)}
+.stall-workstation.station-3.is-cooking .stall-food-unit{animation-name:stall-food-toss}.stall-workstation.station-4.is-cooking .stall-food-unit{animation-name:stall-food-rise;animation-duration:1.1s}
+.stall-workstation.station-2.is-cooking .stall-food-unit{animation:none;transform:none}
+.stall-noodle-action{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;clip-path:polygon(7% 0,95% 0,95% 70%,87% 79%,10% 79%,3% 58%);pointer-events:none;filter:none}.stall-noodle-action.is-empty-slot{visibility:hidden}
+.stall-workstation.station-2.is-cooking,.stall-workstation.station-3.is-cooking{filter:none}.stall-workstation:is(.station-2,.station-3).is-cooking:after{content:none}
+.stall-workstation.is-cooking{filter:none}.stall-cook-fx .fx-steam{filter:none;opacity:.22;width:10px;height:28px;background:linear-gradient(transparent,#fff,transparent)}.stall-cook-fx .fx-glow{display:none}
+.stall-auto-toggle{position:absolute;left:20px;top:92px;z-index:10;border:2px solid #987b4e;border-radius:14px;padding:8px 15px;background:#fff4db;color:#6c5438;font-size:22px}
+@keyframes stall-food-turn{from{transform:translateY(0) rotate(-12deg)}to{transform:translateY(-3px) rotate(-6deg)}}
+@keyframes stall-food-toss{from{transform:translateY(2px) rotate(-9deg)}to{transform:translateY(-10px) rotate(6deg)}}
+@keyframes stall-food-rise{from{transform:scale(.96)}to{transform:scale(1.02)}}
+@media(prefers-reduced-motion:reduce){.stall-workstation.is-cooking .stall-food-unit{animation:none}}
+@keyframes stall-stage-pop{from{transform:translateX(-50%) scale(.86);opacity:.5}to{transform:translateX(-50%) scale(1);opacity:1}}
+.stall-recipe-grill .stall-grill-food{transition:opacity .2s,transform .2s,filter .2s}
+.stall-recipe-grill .stall-grill-food.is-empty-slot{opacity:0;transform:scale(.72)}
+.stall-recipe-grill.is-cooking-grill.step-0 .stall-grill-food{filter:saturate(.7) brightness(1.12);transform:scale(.92)}
+.stall-recipe-grill.is-cooking-grill.step-1 .stall-grill-food{filter:saturate(.95) brightness(1.04)}
+.stall-recipe-grill.is-cooking-grill.step-2 .stall-grill-food{filter:saturate(1.22) contrast(1.06);animation:stall-sizzle-bounce .22s ease-in-out infinite alternate}
+.stall-recipe-grill.is-cooking-grill.step-3 .stall-grill-food{filter:saturate(1.15) drop-shadow(0 0 6px #ffb347aa)}
+.stall-flying-dish{position:absolute;width:68px;height:68px;z-index:12;pointer-events:none;animation:stall-dish-flight .22s cubic-bezier(.2,.8,.3,1) forwards}
+.stall-flying-dish .stall-food{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 8px #3d221088)}
+.stall-flying-dish.from-station-1{left:415px;top:710px}
+.stall-flying-dish.from-station-2{left:95px;top:515px}
+.stall-flying-dish.from-station-3{left:110px;top:695px}
+.stall-flying-dish.from-station-4{left:610px;top:475px}
+.stall-flying-dish.to-slot-0{--tx:140px;--ty:175px}
+.stall-flying-dish.to-slot-1{--tx:365px;--ty:195px}
+.stall-flying-dish.to-slot-2{--tx:535px;--ty:175px}
+@keyframes stall-dish-flight{0%{transform:scale(.85);opacity:.95}80%{opacity:1}100%{left:var(--tx,365px);top:var(--ty,195px);transform:scale(1.08);opacity:0}}
+/* r28 candidate: only the isolated qa=1&cookingPreview=r28 route creates these nodes. */
+.r28-candidate-label{position:absolute;left:210px;top:360px;font:18px/1.5 sans-serif;color:#733b20;background:#fff4dce8;padding:3px 9px;z-index:10;pointer-events:none}
+.stall-workstation .r28-motion .stall-food-unit{animation:none!important;filter:none;transition:none;transform-origin:50% 70%}
+.r28-motion .stall-food-unit>.stall-food,.r28-fill{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.r28-motion.lane-1 .stall-food-unit{width:29%;left:calc(var(--unit)*17%);height:95%}
+.r28-motion.lane-4 .stall-food-unit{width:19%;left:calc(var(--unit)*20%);height:100%}
+.r28-motion.lane-4 .stall-food-layer{top:44%;left:8%;width:72%;height:18%}
+.r28-motion[data-motion-good="100109"] .stall-food-unit{width:19%;left:calc(var(--unit)*20%)}
+.r28-motion.lane-3 .stall-food-layer{left:7%;top:5%;width:84%;height:58%}
+.r28-motion.lane-3 .stall-food-unit{left:calc(var(--unit)*19%);top:36%;width:20%;height:52%}
+.r28-motion.lane-3 .stall-food-unit.r28-in-pan{left:4%;top:0;width:90%;height:100%}
+.r28-tool{position:absolute;object-fit:contain;pointer-events:none;visibility:hidden}
+.r28-pour{width:6%;height:25%;transform-origin:50% 100%}
+.r28-chopstick{left:40%;top:-4%;width:48%;height:24%;transform-origin:80% 50%}
+.r28-motion.lane-2 .stall-food-unit{transform:none}
+@media(prefers-reduced-motion:reduce){.r28-motion .r28-tool{transform:none!important}.r28-motion .stall-food-unit{transform:none!important}}
+

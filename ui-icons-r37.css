@@ -1,0 +1,94 @@
+/* r38 Zhuma Rouge Shop (竹马胭脂铺) frameless differentiated icon set & 9-slice button unification.
+   No wardrobe/character portrait overrides. */
+
+/* 1. Market Map: frameless Zhuma sticker icons with crisp warm elevation */
+.market-feature>img{width:96px;height:96px;object-fit:contain;object-position:center;clip-path:none!important;filter:drop-shadow(0 3px 4px rgba(74,29,31,.24))}
+.market-income>img,.market-staff>img{width:96px;height:96px;object-fit:contain!important;object-position:center!important;clip-path:none!important;filter:drop-shadow(0 3px 4px rgba(74,29,31,.24))}
+.market-feature b{margin-top:-6px;position:relative;z-index:2}
+.market-navigation img{width:82px;height:82px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(74,29,31,.22))}
+
+/* 2. Shop main: clean auto-manage medallion & info icon */
+.stall-auto-toggle.stall-auto{left:14px;top:10px;width:96px;height:96px;border:0;border-radius:0;padding:0;background:none;color:#fff9e7}
+.stall-auto-toggle.stall-auto>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.stall-auto-toggle.stall-auto>span{position:absolute;left:-4px;right:-4px;top:74px;bottom:auto;height:28px;line-height:26px;background:#66522fe8;border:1.5px solid #f5ddb4;border-radius:10px;color:#fff9e7;font:700 20px "Microsoft YaHei",sans-serif;text-shadow:none}
+.stall-auto-toggle.stall-auto[aria-pressed="true"]>span{background:#3e7647;border-color:#d8f3b2}
+.stall-info{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer}
+.stall-info>img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+
+/* 3. Income Boost Banner: blank scroll ribbon, clear of currency pills & debug bar */
+.income-rate-banner{left:175px;top:248px;width:400px;height:130px}
+.income-rate-banner>img{object-fit:contain}
+.income-rate-values{left:126px;right:34px;top:24px;bottom:18px;background:transparent!important;border-radius:0;color:#623916;text-shadow:0 1px 0 #fff8df}
+.income-rate-values b{font-size:24px;font-weight:700;color:#5a3110}
+.income-rate-values span{font-size:20px;font-weight:700;color:#2e7b49}
+
+/* 4. Modals & shared close / lock / profile icons */
+.confirmed-close.r37-close-btn{background:transparent!important;border:0;border-radius:0;padding:0;display:grid;place-items:center}
+.confirmed-close.r37-close-btn>img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.task-dock-close{background:transparent!important;border:0!important;padding:0;display:grid;place-items:center}
+.task-dock-close>img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.confirmed-job-lock-img{width:118px;height:118px;object-fit:contain;pointer-events:none}
+.confirmed-profile .r28-profile-action.r37-medallion-icon{object-fit:contain!important;transform:scale(1.06);filter:drop-shadow(0 2px 3px rgba(74,29,31,.22))}
+.confirmed-profile .r37-vip-emblem{object-fit:contain!important;transform:scale(1.1);filter:drop-shadow(0 3px 5px rgba(74,29,31,.2))}
+.confirmed-profile .confirmed-profile-unavailable{background:transparent!important}
+.confirmed-profile .confirmed-profile-unavailable-label{background:#fff4dfea!important;border:1.5px solid #bfa06c;border-radius:12px;color:#7a5e3c;font-weight:700}
+
+/* 5. Partner Detail: unified circular dossier & 4-icon bottom subnav */
+.partner-ui-dossier{width:86px;height:86px}
+.r37-partner-subnav{height:124px;display:flex!important;align-items:center;justify-content:space-between;padding:6px 26px 8px;background:linear-gradient(#fff5dcf5,#edd6ad);border-top:3px solid #c2a77f;box-sizing:border-box}
+.r37-partner-subnav button{position:static!important;width:124px!important;height:108px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:none;padding:0;color:#67492d;font:700 22px OriginalBody,"Microsoft YaHei",sans-serif;cursor:pointer}
+.r37-partner-subnav button img{position:static!important;width:74px!important;height:74px!important;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(74,29,31,.2))}
+.r37-partner-subnav button:disabled:not(.is-current){filter:grayscale(.75);opacity:.52}
+.r37-partner-subnav button.is-current{opacity:1!important;filter:drop-shadow(0 0 6px #ffcf4d);color:#9a5014}
+
+/* 6. Workshop Stage: unified circular medallions, clean ladle & 6-icon bottom nav */
+.r37-stage-icon{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.r37-stage-icon .stage-medallion-img{width:94px;height:94px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 3px 5px #3d281444)}
+.r37-stage-icon .stage-icon-label{margin-top:-10px;padding:1px 10px;border-radius:12px;background:#fff5dfee;border:2px solid #b5925d;color:#624222;font:700 20px "KaiTi","Microsoft YaHei",serif;white-space:nowrap;pointer-events:none}
+.r37-stage-icon:disabled .stage-medallion-img{filter:saturate(.45) opacity(.88)}
+.stage-canvas .stage-unavailable{background:#67553de8;color:#fff2cf;border-radius:10px;font-size:17px}
+.r37-stage-back{background:transparent!important;border:0!important;padding:0!important;display:grid;place-items:center}
+.r37-stage-back>img{width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 3px 6px #3d281444)}
+.stage-bottom-bar-bg{position:absolute;background:linear-gradient(#fff5dcf5,#edd6ad);border-top:4px solid #c2a77f;pointer-events:none}
+.r37-stage-nav{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#67492d;font:700 28px OriginalBody,"Microsoft YaHei",sans-serif}
+.r37-stage-nav img{width:100px;height:100px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(74,29,31,.22))}
+.r37-stage-nav:disabled:not(.is-current){filter:grayscale(.8);opacity:.5}
+.r37-stage-nav.is-current{opacity:1!important;filter:drop-shadow(0 0 8px #ffcf4d);color:#9a5014}
+.r37-ladle-bubble{object-fit:contain!important;filter:drop-shadow(0 3px 6px #4a311833)}
+
+/* 7. Workshop Map: hand-painted blossom trees, medallion acquire scroll & back icon */
+.wmap-tree-art{position:absolute;height:auto;opacity:.82;pointer-events:none}
+.wmap-acquire-scroll{width:108px!important;height:108px!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;display:grid;place-items:center}
+.wmap-acquire-scroll>img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 10px #5e4a2a55)}
+.r37-wmap-back{display:inline-flex;align-items:center;gap:10px;padding:6px 22px 6px 8px!important;border-radius:44px!important}
+.r37-wmap-back>img{width:54px;height:54px;object-fit:contain;pointer-events:none}
+
+/* 8. Unified 9-slice green primary & gold secondary button skins across all screens */
+.r35-button,.r35-reward .r35-button{background:none!important;background-image:none!important;border:18px solid transparent!important;border-image:url(assets/stall-v14/stall-upgrade-button-default-v1.webp) 40 fill stretch!important;border-radius:0!important;box-shadow:none!important;color:#304c28!important;text-shadow:0 1px #fbffe2;padding:6px 22px!important;min-height:94px}
+.r35-button.r35-secondary{border-image:url(assets/stall-v14/stall-expand-button-default-v2.webp) 110 fill stretch!important;color:#654524!important;text-shadow:0 1px #fff9}
+.partner-ui .partner-ui-upgrade{background:none!important;border:16px solid transparent!important;border-image:url(assets/stall-v14/stall-upgrade-button-default-v1.webp) 40 fill stretch!important;color:#304c28!important;text-shadow:0 1px #fbffe2}
+.partner-ui .partner-ui-button:not(.partner-ui-upgrade){background:none!important;border:14px solid transparent!important;border-image:url(assets/stall-v14/stall-expand-button-default-v2.webp) 110 fill stretch!important;color:#654524!important;text-shadow:0 1px #fff9;padding:4px 16px!important}
+.stage-node.is-current .stage-inline-action{background:none!important;border:16px solid transparent!important;border-image:url(assets/stall-v14/stall-upgrade-button-default-v1.webp) 40 fill stretch!important;border-radius:0!important;color:#304c28!important;text-shadow:0 1px #fbffe2}
+.confirmed-overlay img[src*="auto-start.webp"]{display:none}
+.confirmed-overlay .r28-auto-confirm{background:none!important;border:20px solid transparent!important;border-image:url(assets/stall-v14/stall-upgrade-button-default-v1.webp) 40 fill stretch!important;color:#304c28!important;text-shadow:0 1px #fbffe2}
+
+/* 9. Precision text alignment & anti-overlap fixes (r37b) */
+.confirmed-button.confirmed-confirm,.confirmed-button.confirmed-gold{display:flex;align-items:center;justify-content:center;line-height:1!important;border-width:15px!important;font-size:42px!important}
+.confirmed-staff .confirmed-confirm{font-size:36px!important;border-width:12px!important}
+.confirmed-small.confirmed-confirm.r37-dish-unlock{border-width:7px!important;font-size:23px!important;line-height:1!important;padding:0!important}
+.confirmed-business .r37-expand-summary{background:#fffaf0!important;font-size:26px!important}
+.confirmed-business .r37-expand-disabled{background:#ebe4d6!important;border:2px solid #c6b79c!important;color:#7e715e!important;font-size:29px!important;border-radius:16px!important}
+.confirmed-expansion .confirmed-gold:disabled{opacity:1!important;filter:saturate(.18) brightness(.95)!important;background-color:#e9dfc9!important}
+.r37-target-guide-label{font-size:24px!important;font-weight:700;color:#6c4824;pointer-events:none}
+.confirmed-profile .r37-vip-dash{font-size:30px!important;line-height:1;color:#8d6536}
+.confirmed-profile .r37-vip-label{font-size:24px!important;line-height:1;font-weight:700;color:#8d6536}
+.stage-node-track{display:flex;align-items:center;justify-content:center}
+.stage-node-track span{line-height:1!important}
+.stall-ten-condition{left:583px!important;width:155px;top:198px!important;text-align:center;font-size:17px!important;line-height:1.1}
+.stall-workstation.station-3 .stall-stock{bottom:24px}
+.partner-ui .r28-partner-card .partner-ui-card-name{top:14px!important;font-size:24px!important;line-height:1.2}
+.partner-ui .r28-partner-card .partner-ui-card-meta{bottom:6px!important;padding:4px 0!important;font-size:21px!important;line-height:1.25}
+.partner-ui .partner-ui-upgrade{display:flex;align-items:center;justify-content:center;line-height:1!important;border-width:14px!important;font-size:30px!important}
+.partner-ui .partner-ui-button:not(.partner-ui-upgrade){display:inline-flex;align-items:center;justify-content:center;line-height:1!important;border-width:11px!important;padding:2px 14px!important}
+.skill-list .module-button{min-width:128px;min-height:58px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;line-height:1}
+.acq30-title{text-shadow:0 0 6px #fff8e4,0 1px 2px #fff8e4!important}

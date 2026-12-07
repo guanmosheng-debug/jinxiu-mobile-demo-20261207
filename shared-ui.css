@@ -1,0 +1,83 @@
+/* Approved shared UI. One skin and one task policy across map, shop and modules. */
+.stall-wallet{position:absolute;top:16px;height:65px;z-index:10}
+.stall-wallet.jade{left:222px;width:220px}
+.stall-wallet.copper{left:451px;width:285px}
+.stall-wallet-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.stall-wallet-icon{position:absolute;left:0;top:-4px;width:65px;height:68px;object-fit:contain}
+.stall-wallet b{position:absolute;left:61px;right:52px;inset-block:0;display:flex;align-items:center;justify-content:center;font-size:24px;white-space:nowrap;color:#76552c;font-weight:600}
+.stall-wallet button{position:absolute;right:3px;top:7px;width:48px;height:49px;border:0;background:transparent;border-radius:50%}
+.stall-main-task{position:absolute;left:9px;top:978px;width:441px;height:84px;background:none;border:0;padding:0;z-index:12;color:#65502d;text-align:left}
+.stall-task-base{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.stall-task-scroll{position:absolute;left:3px;top:-6px;width:62px;height:89px;object-fit:contain}
+.stall-task-title{position:absolute;left:69px;right:52px;top:9px;font-size:23px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:28px}
+.stall-task-progress{position:absolute;left:31px;right:30px;top:47px;height:22px;background:#c8d4b0;border:3px solid #6b7553;border-radius:13px;overflow:hidden;text-align:center}
+.stall-task-progress>i{position:absolute;inset:0 auto 0 0;background:linear-gradient(#a6e57f,#76bd5c);border-radius:8px}
+.stall-task-progress>b{position:relative;display:block;color:white;text-shadow:0 1px #638446;font-size:18px;line-height:16px}
+.stall-task-verb{position:absolute;right:30px;top:10px;font-size:18px;line-height:25px;color:#9b6e2f}
+.stall-main-task.ready{filter:drop-shadow(0 0 7px #ffdf71)}
+
+.stall-main-task{border:3px solid #bda57c;border-radius:48px;background:linear-gradient(#fffbed,#f8f0d8);box-shadow:inset 0 0 0 3px #fff9e8}
+
+.stall-task-base{display:none}
+
+.stall-task-scroll{left:4px;top:-9px;width:65px;height:92px;z-index:1}
+
+.stall-task-title{left:81px;right:70px;top:5px;font-size:23px;line-height:30px}
+
+.stall-task-progress{left:79px;right:28px;top:44px;height:24px}
+
+.stall-task-verb{top:7px;right:23px}
+
+.stall-main-task.ready{border-color:#ffce4c;background:linear-gradient(#fff6bc,#ffdf79);outline:3px solid #fff0ac;outline-offset:2px;animation:stall-reward-glow .8s ease-in-out infinite alternate;filter:none}
+
+.stall-main-task.ready:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 15%,#fff9 40%,transparent 65%);background-size:250% 100%;animation:stall-reward-shine 1.6s linear infinite;pointer-events:none}
+
+.stall-main-task.ready .stall-task-verb{color:#a04319;font-weight:900;font-size:23px;text-shadow:0 1px white}
+
+/* Floating rewards use the resident task component, anchored at the same lower-left inset. */
+.task-reward-dock{position:absolute;left:9px;bottom:280px;width:330px;height:61px;z-index:50;pointer-events:none}
+.task-reward-dock>.game-task{left:0;top:0;pointer-events:auto}
+.task-dock-close{position:absolute;left:calc(100% + 12px);top:0;width:61px;height:61px;border:2px solid #bda57c;border-radius:50%;background:#fffbed;color:#805d3d;font-size:36px;line-height:1;pointer-events:auto}
+.task-dock-close:focus-visible{outline:4px solid #ffe184;outline-offset:3px}
+
+.game-task--inline{top:784px;width:330px;height:61px}
+
+.game-task--inline .stall-task-scroll{left:2px;top:-8px;width:49px;height:69px}
+
+.game-task--inline .stall-task-title{left:60px;right:54px;top:2px;font-size:18px;line-height:24px}
+
+.game-task--inline .stall-task-progress{left:60px;right:20px;top:32px;height:18px;border-width:2px}
+
+.game-task--inline .stall-task-progress>b{font-size:14px;line-height:14px}
+
+.game-task--inline .stall-task-verb{right:17px;top:4px;font-size:14px;line-height:20px}
+
+.game-task--inline.ready .stall-task-verb{font-size:18px}
+@keyframes stall-reward-glow{from{box-shadow:0 0 10px 4px #ffd04b,inset 0 0 0 3px #fff9df}to{box-shadow:0 0 26px 10px #ffcf42,0 0 45px #ffec9b,inset 0 0 0 3px #fff9df}}
+@keyframes stall-reward-shine{from{background-position:140% 0}to{background-position:-110% 0}}
+.map>.game-task{top:1068px}
+.map .stall-wallet.jade{left:276px;width:213px;top:30px}
+.map .stall-wallet.copper{left:497px;width:241px;top:30px}
+.map .stall-wallet b{font-size:23px}
+.game-back{background:none;border:0;padding:0;box-shadow:none;touch-action:manipulation}
+.game-back>img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.game-back.module-back{width:90px;height:90px}
+.game-back.stall-back{position:absolute;left:12px;top:1018px;width:90px;height:90px;z-index:10}
+.game-back:active{transform:translateY(2px);filter:brightness(.93)}
+/* Preserve each screen's geometry and label; reuse the approved nine-slice skins. */
+:where(.gold-button,.small-gold,.green-button){position:relative}
+:is(.module-button,.gold-button,.small-gold,.green-button){isolation:isolate;background:none;border-color:transparent;box-shadow:none;color:#65502d;text-shadow:0 1px #fff9}
+:is(.module-button,.gold-button,.small-gold,.green-button)::before{content:"";position:absolute;inset:-3px;border:16px solid transparent;border-image:url(assets/stall-v14/stall-expand-button-default-v2.webp) 110 fill stretch;z-index:-1;pointer-events:none}
+:is(.green-button,.scene-research:not(.is-build))::before{border-image-source:url(assets/stall-v14/stall-upgrade-button-default-v1.webp);border-image-slice:40 fill}
+:is(.module-button,.gold-button,.small-gold,.green-button):disabled{filter:saturate(.25);opacity:.6}
+.game-task:focus-visible,.game-back:focus-visible,.stall-wallet button:focus-visible{outline:4px solid #ffe184;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.game-task,.game-task:after{animation:none!important}}
+/* Compact module reminder clears the central research button and bottom navigation. */
+.module-screen .task-reward-dock{left:9px;bottom:188px;width:252px;height:62px}
+.module-screen .task-reward-dock>.game-task{width:252px;height:62px;top:0}
+.module-screen .task-dock-close{left:258px;top:0;width:40px;height:40px;font-size:26px}
+.module-screen .task-reward-dock .stall-task-title{font-size:17px;left:52px;right:47px;line-height:24px}
+.module-screen .task-reward-dock .stall-task-scroll{width:43px;height:65px;top:-5px}
+.module-screen .task-reward-dock .stall-task-progress{left:52px;right:14px}
+#stage.module-screen .task-reward-dock{left:9px;bottom:188px;width:252px;height:62px}
+#stage.module-screen .task-reward-dock>.game-task{width:252px;height:62px;left:0;top:0;bottom:auto}

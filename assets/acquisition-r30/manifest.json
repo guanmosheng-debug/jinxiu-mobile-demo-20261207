@@ -1,0 +1,157 @@
+{
+  "version": "acquisition-r30",
+  "status": "approved-prepare-running-integrated-html",
+  "layoutFeedback": "r29形式是对的; preserve original split positions",
+  "approved": true,
+  "runtimeIntegrated": true,
+  "sourcePages": [
+    "business-main-v14",
+    "17-stage-workshop-v2"
+  ],
+  "background": {
+    "file": "characters-scene-clean.webp",
+    "sha256": "c6e6335385ab09e6679c44a77bba9e226a5f0f4b8135e44919862b49bc779d9a",
+    "status": "approved-page-composition-temporary-combined-scene-not-final-layered-character-delivery",
+    "containsUI": false
+  },
+  "components": [
+    {
+      "id": "primary",
+      "source": "facaidao/prototypes/pitch-html-v04-20261111/assets/stall-v14/stall-upgrade-button-default-v1.webp",
+      "file": "reused/primary.webp",
+      "sha256": "7ad1963f9f659d7e7e7ce57691d7bcd8423c4b6e91a495bb89445b05ce4a825d",
+      "identicalToSource": true,
+      "width": 343,
+      "height": 166,
+      "alphaMin": 0,
+      "alphaMax": 253,
+      "use": "Original PNG with border-image 40 fill stretch inherited from confirmed-ui.css confirmed-confirm; margins visually checked in this review",
+      "nineSlice": {
+        "source": "existing confirmed-ui.css .confirmed-confirm",
+        "slice": 40,
+        "borderWidth": 12,
+        "status": "approved-page-composition"
+      },
+      "newPageApproved": true
+    },
+    {
+      "id": "gold",
+      "source": "facaidao/prototypes/pitch-html-v04-20261111/assets/stall-v14/stall-expand-button-default-v2.webp",
+      "file": "reused/gold.webp",
+      "sha256": "bc6eb6431a184d070224a234eb000f5680c54ed4796716bee0030c155073429b",
+      "identicalToSource": true,
+      "width": 997,
+      "height": 414,
+      "alphaMin": 0,
+      "alphaMax": 254,
+      "use": "whole original PNG, aspect-preserving scale",
+      "nineSlice": null,
+      "newPageApproved": true
+    },
+    {
+      "id": "panel",
+      "source": "facaidao/prototypes/pitch-html-v04-20261111/assets/stall-v14/stall-management-frame-default-v1.webp",
+      "file": "reused/panel.webp",
+      "sha256": "a5d21a1831d44bbca0b34a240733e10cc1df6edc5de71f3bbed62015ba41724c",
+      "identicalToSource": true,
+      "width": 764,
+      "height": 178,
+      "alphaMin": 0,
+      "alphaMax": 254,
+      "use": "whole original PNG, aspect-preserving scale",
+      "nineSlice": null,
+      "newPageApproved": true
+    },
+    {
+      "id": "bubble",
+      "source": "facaidao/prototypes/pitch-html-v04-20261111/assets/stall-v14/stall-order-bubble-default-v1.webp",
+      "file": "reused/bubble.webp",
+      "sha256": "e6a979e66f9f39691ce05ed1afc70a2affed54e83d8715ccf95b362cb47c982b",
+      "identicalToSource": true,
+      "width": 406,
+      "height": 217,
+      "alphaMin": 0,
+      "alphaMax": 254,
+      "use": "whole original PNG, aspect-preserving scale",
+      "nineSlice": null,
+      "newPageApproved": true
+    },
+    {
+      "id": "back",
+      "source": "facaidao/prototypes/pitch-html-v04-20261111/assets/stall-v14/stall-back-button-default-v1.webp",
+      "file": "reused/back.webp",
+      "sha256": "3db86d7cc3bba3a20b47c5e9533f053840218d72395948ea4fe2859e78a13db0",
+      "identicalToSource": true,
+      "width": 187,
+      "height": 189,
+      "alphaMin": 0,
+      "alphaMax": 254,
+      "use": "whole original PNG, aspect-preserving scale",
+      "nineSlice": null,
+      "newPageApproved": true
+    },
+    {
+      "id": "coin",
+      "source": "facaidao/prototypes/pitch-html-v04-20261111/assets/stall-v14/stall-copper-icon-default-v1.webp",
+      "file": "reused/coin.webp",
+      "sha256": "4e653c36d9262982f19d7af452efedbf37577e631853088675b52600011a8657",
+      "identicalToSource": true,
+      "width": 157,
+      "height": 158,
+      "alphaMin": 0,
+      "alphaMax": 254,
+      "use": "whole original PNG, aspect-preserving scale",
+      "nineSlice": null,
+      "newPageApproved": true
+    },
+    {
+      "id": "toggle",
+      "source": "facaidao/prototypes/pitch-html-v04-20261111/assets/dynamic-ui-r28/partner-ten-level-unchecked.webp",
+      "file": "reused/toggle.webp",
+      "sha256": "7c02978e577a13f90a99f4fe7d55d6ef6b7f85b964f4d47f53c9148118ce3bc1",
+      "identicalToSource": true,
+      "width": 149,
+      "height": 35,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "use": "whole original PNG, aspect-preserving scale",
+      "nineSlice": null,
+      "newPageApproved": true
+    },
+    {
+      "id": "track",
+      "source": "facaidao/prototypes/pitch-html-v04-20261111/assets/dynamic-ui-r28/stage-header.webp",
+      "file": "reused/track.webp",
+      "sha256": "1c6353f8156224b746305ee4724d9b5f2d5fbd0e2490440c994ff4a85b2edf72",
+      "identicalToSource": true,
+      "width": 498,
+      "height": 124,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "use": "CSS view crop [225,68,253,31] of blank brown rail only; contextual header/portrait not moved",
+      "nineSlice": null,
+      "newPageApproved": true
+    }
+  ],
+  "text": "separate HTML nodes; no baked sample labels",
+  "missing": [
+    "final approved character layers",
+    "source map redraw result",
+    "approved round skip/encouragement states if required"
+  ],
+  "note": "User approved preparation/running on 2026-11-17: 好的 接入吧. HTML runtime integrated and checked at 375/390. Map, success, real settlement and Cocos binding are outside this adoption.",
+  "approval": {
+    "date": "2026-11-17",
+    "user": "好的 接入吧",
+    "scope": [
+      "prepare-components-review.webp",
+      "running-components-review.webp"
+    ],
+    "excludes": [
+      "map",
+      "success",
+      "real settlement"
+    ]
+  },
+  "runtimeValidation": "passed-html-375-390"
+}

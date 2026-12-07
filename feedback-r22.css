@@ -1,0 +1,9 @@
+/* r24: dedicated Gemini skins restored. Keep r22 functional layout corrections. */
+.partner-ui-detail-stats{top:820px}.partner-ui-portrait{height:705px}.partner-ui-detail-links{flex-wrap:wrap}.partner-ui-detail-links button{font-size:22px!important}
+.stall-ten-condition{position:absolute;left:508px;top:204px;font-size:18px;color:#897654}
+.guide-spotlight svg{display:block;pointer-events:none}
+.restore-growth-live{font-size:28px;line-height:1.6;padding:15px}
+.restore-business-growth{font-size:16px;line-height:1.2;background:#fff5e5;color:#735033;pointer-events:none}
+#stage.module-screen:has(.stage-ui) .task-reward-dock{bottom:130px}
+#stage.module-screen:has(.stage-ui):has(.task-reward-dock) .stage-chat{visibility:hidden}
+#stage.module-screen:has(.module-paper) .task-reward-dock{bottom:110px}

@@ -1,0 +1,670 @@
+{
+  "status": "scoped runtime repair; original candidates preserved",
+  "assets": [
+    {
+      "id": "stage-header",
+      "source": "game-ui-design-workflow\\specs\\fashion-city-reskin-20261110\\assets\\dynamic-ui-r22\\sources\\stage-top-normalized.webp",
+      "crop": [
+        8,
+        8,
+        498,
+        124
+      ],
+      "native_size": [
+        498,
+        124
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "extraction": [
+        [
+          "round",
+          [
+            7,
+            6,
+            487,
+            119
+          ],
+          29
+        ],
+        [
+          "ellipse",
+          [
+            7,
+            0,
+            129,
+            123
+          ],
+          0
+        ]
+      ],
+      "sha256": "1c6353f8156224b746305ee4724d9b5f2d5fbd0e2490440c994ff4a85b2edf72"
+    },
+    {
+      "id": "stage-resources",
+      "source": "game-ui-design-workflow\\specs\\fashion-city-reskin-20261110\\assets\\dynamic-ui-r22\\sources\\stage-top-normalized.webp",
+      "crop": [
+        518,
+        0,
+        262,
+        140
+      ],
+      "native_size": [
+        262,
+        140
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "extraction": [
+        [
+          "round",
+          [
+            25,
+            18,
+            247,
+            68
+          ],
+          25
+        ],
+        [
+          "round",
+          [
+            26,
+            77,
+            247,
+            127
+          ],
+          25
+        ],
+        [
+          "ellipse",
+          [
+            9,
+            14,
+            69,
+            76
+          ],
+          0
+        ],
+        [
+          "ellipse",
+          [
+            0,
+            60,
+            61,
+            119
+          ],
+          0
+        ],
+        [
+          "ellipse",
+          [
+            13,
+            76,
+            68,
+            132
+          ],
+          0
+        ]
+      ],
+      "sha256": "8c47fc023459f27c7f90e10850df791f842685237716de671356e52b19168b98"
+    },
+    {
+      "id": "profile-info-panel",
+      "source": "game-ui-design-workflow\\specs\\fashion-city-reskin-20261110\\assets\\dynamic-ui-r22\\components\\profile-info-panel.webp",
+      "crop": null,
+      "native_size": [
+        1024,
+        546
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "extraction": "original pixels, fixed-layout opaque component",
+      "sha256": "e7461ff4167ac1d5cc35cfaf08c184552253429508a9a032b1292aaa0e7493fc"
+    },
+    {
+      "id": "profile-vip-emblem",
+      "source": "game-ui-design-workflow\\specs\\fashion-city-reskin-20261110\\assets\\dynamic-ui-r22\\components\\profile-vip-emblem.webp",
+      "crop": null,
+      "native_size": [
+        182,
+        244
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "extraction": "original pixels, fixed-layout opaque component",
+      "sha256": "117fe4af4aca7390db788300529593e636d48a3688f45f0e5603426a35bed356"
+    },
+    {
+      "id": "partner-card-01",
+      "source": "game-ui-design-workflow\\specs\\fashion-city-reskin-20261110\\assets\\dynamic-ui-r22\\components\\partner-card-01.webp",
+      "crop": null,
+      "native_size": [
+        304,
+        392
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "extraction": "original pixels, fixed-layout opaque component",
+      "sha256": "235ef4036c0a78ab5c3e60975a5878c8c9a069a025c6e3c3ca565b718a8b0de5"
+    },
+    {
+      "id": "partner-upgrade-button",
+      "source": "game-ui-design-workflow\\specs\\fashion-city-reskin-20261110\\assets\\dynamic-ui-r22\\components\\partner-upgrade-button.webp",
+      "crop": null,
+      "native_size": [
+        149,
+        85
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "extraction": "original pixels, fixed-layout opaque component",
+      "sha256": "f5b108fd70976a6977377530a7a1e1d88ab7762a32a91b10aec0fd59bf26ebfb"
+    },
+    {
+      "id": "partner-ten-level-toggle",
+      "source": "game-ui-design-workflow\\specs\\fashion-city-reskin-20261110\\assets\\dynamic-ui-r22\\components\\partner-ten-level-toggle.webp",
+      "crop": null,
+      "native_size": [
+        149,
+        35
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "extraction": "original pixels, fixed-layout opaque component",
+      "sha256": "24d95789f7a7dd4f3be08bf7566f0e28a870cb2d0e24764dbd2cec743f1924ae"
+    },
+    {
+      "id": "auto-preview",
+      "source": "game-ui-design-workflow\\specs\\fashion-city-reskin-20261110\\assets\\dynamic-ui-r22\\components\\auto-preview.webp",
+      "crop": null,
+      "native_size": [
+        766,
+        390
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "extraction": {
+        "method": "local sprite contour extraction; original interior pixels preserved",
+        "shapes": [
+          [
+            "round",
+            [
+              2,
+              2,
+              764,
+              388
+            ],
+            25
+          ]
+        ]
+      },
+      "sha256": "449aba1f180f4ed826d7d14cb5eb78a1ef2e21ab771ecfcfbf70f95bf35c91cf"
+    },
+    {
+      "id": "auto-speech",
+      "source": "game-ui-design-workflow\\specs\\fashion-city-reskin-20261110\\assets\\dynamic-ui-r22\\components\\auto-speech.webp",
+      "crop": null,
+      "native_size": [
+        328,
+        184
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "extraction": {
+        "method": "local sprite contour extraction; original interior pixels preserved",
+        "shapes": [
+          [
+            "round",
+            [
+              12,
+              4,
+              321,
+              156
+            ],
+            23
+          ],
+          [
+            "poly",
+            [
+              [
+                232,
+                149
+              ],
+              [
+                257,
+                149
+              ],
+              [
+                230,
+                179
+              ]
+            ],
+            0
+          ]
+        ]
+      },
+      "sha256": "3cea7825c0bfe06f85ef4a48e7dd18395c6946ad72c3091d47ef8074ba963c46"
+    },
+    {
+      "id": "auto-income-ribbon",
+      "source": "game-ui-design-workflow\\specs\\fashion-city-reskin-20261110\\assets\\dynamic-ui-r22\\components\\auto-income-ribbon.webp",
+      "crop": null,
+      "native_size": [
+        634,
+        66
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "extraction": {
+        "method": "local sprite contour extraction; original interior pixels preserved",
+        "shapes": [
+          [
+            "poly",
+            [
+              [
+                8,
+                1
+              ],
+              [
+                626,
+                1
+              ],
+              [
+                615,
+                31
+              ],
+              [
+                627,
+                62
+              ],
+              [
+                8,
+                62
+              ],
+              [
+                19,
+                32
+              ]
+            ],
+            0
+          ]
+        ]
+      },
+      "sha256": "25e04bb5092a78f5d0634f6a5f91d501b7bc4b257a180cff6cf1f71cff20b199"
+    },
+    {
+      "id": "auto-start",
+      "source": "game-ui-design-workflow\\specs\\fashion-city-reskin-20261110\\assets\\dynamic-ui-r22\\components\\auto-start.webp",
+      "crop": null,
+      "native_size": [
+        358,
+        106
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "extraction": {
+        "method": "local sprite contour extraction; original interior pixels preserved",
+        "shapes": [
+          [
+            "round",
+            [
+              5,
+              4,
+              353,
+              103
+            ],
+            50
+          ]
+        ]
+      },
+      "sha256": "63c9b3f8b1ce2e2fcfe73fc26959d7f7b7ba1c75b960f052393ffce5fc06d10f"
+    },
+    {
+      "id": "target-header-arrow",
+      "source": "game-ui-design-workflow\\specs\\fashion-city-reskin-20261110\\assets\\dynamic-ui-r22\\components\\target-header-arrow.webp",
+      "crop": null,
+      "native_size": [
+        402,
+        108
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "extraction": {
+        "method": "local sprite contour extraction; original interior pixels preserved",
+        "shapes": [
+          [
+            "poly",
+            [
+              [
+                75,
+                106
+              ],
+              [
+                147,
+                94
+              ],
+              [
+                212,
+                86
+              ],
+              [
+                270,
+                76
+              ],
+              [
+                300,
+                64
+              ],
+              [
+                322,
+                49
+              ],
+              [
+                351,
+                42
+              ],
+              [
+                337,
+                34
+              ],
+              [
+                337,
+                31
+              ],
+              [
+                384,
+                21
+              ],
+              [
+                390,
+                77
+              ],
+              [
+                375,
+                65
+              ],
+              [
+                371,
+                60
+              ],
+              [
+                349,
+                83
+              ],
+              [
+                320,
+                99
+              ],
+              [
+                290,
+                107
+              ]
+            ],
+            0
+          ]
+        ]
+      },
+      "sha256": "47a5358a8eded694ff593507debb828be5875212e430b74f7642903f146f39da"
+    },
+    {
+      "id": "business-panel",
+      "source": "game-ui-design-workflow\\specs\\fashion-city-reskin-20261110\\assets\\dynamic-ui-r22\\components\\business-modal-frame.webp",
+      "crop": null,
+      "native_size": [
+        692,
+        916
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "extraction": [
+        [
+          "round",
+          [
+            2,
+            2,
+            690,
+            914
+          ],
+          30
+        ]
+      ],
+      "sha256": "fd88bb2dcbc5b5fdc68dcacc0e6012074f4b6d03e21531894867c51791c5de4d"
+    },
+    {
+      "id": "target-panel",
+      "source": "game-ui-design-workflow\\specs\\fashion-city-reskin-20261110\\assets\\dynamic-ui-r22\\components\\target-modal-frame.webp",
+      "crop": null,
+      "native_size": [
+        824,
+        932
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "extraction": [
+        [
+          "round",
+          [
+            3,
+            45,
+            821,
+            930
+          ],
+          30
+        ],
+        [
+          "ellipse",
+          [
+            733,
+            0,
+            817,
+            84
+          ],
+          0
+        ]
+      ],
+      "sha256": "42f4a541ec517313adcbb1378611840e2a33b8be7a20e23150a5582bad76c5dd"
+    },
+    {
+      "id": "profile-upgrade",
+      "source": "game-ui-design-workflow\\specs\\fashion-city-reskin-20261110\\assets\\dynamic-ui-r22\\sources\\profile12-clean.webp",
+      "crop": [
+        694,
+        1276,
+        280,
+        127
+      ],
+      "native_size": [
+        280,
+        127
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "extraction": [
+        [
+          "round",
+          [
+            3,
+            4,
+            275,
+            122
+          ],
+          54
+        ]
+      ],
+      "sha256": "ffd9edc77745c35dce4bd408a51591f5b792ffc66b2bcd998a7bc468ac49ac20"
+    },
+    {
+      "id": "partner-ten-level-unchecked",
+      "source": "C:\\Users\\admin\\Documents\\game research\\facaidao\\production\\gemini-resume-20261116\\01-ui\\toggle-unchecked-source.webp",
+      "crop": [
+        39,
+        110,
+        2118,
+        584
+      ],
+      "native_size": [
+        149,
+        35
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "7c02978e577a13f90a99f4fe7d55d6ef6b7f85b964f4d47f53c9148118ce3bc1",
+      "generation": "Huayu image.gpt-image-2.5-sunburst.edit task40e7e299-a60e-4785-a99d-5cc1a7f7d2f6; remove baked check only",
+      "states": "unchecked, checked via live tick, locked via disabled filter",
+      "status": "scoped original skin repair; visually checked"
+    },
+    {
+      "id": "profile-action-decor",
+      "source": "game-ui-design-workflow\\specs\\fashion-city-reskin-20261110\\assets\\dynamic-ui-r22\\components\\profile-action-decor.webp",
+      "native_size": [
+        130,
+        136
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "sha256": "cc679da01eec01605d2a2f566f1e32fb88d7f239ab1f9d182ec5fd8bf7ded8c7",
+      "status": "textless original-position status control crop; original surrounding scene retained, not portable alpha ornament"
+    },
+    {
+      "id": "profile-action-honor",
+      "source": "game-ui-design-workflow\\specs\\fashion-city-reskin-20261110\\assets\\dynamic-ui-r22\\components\\profile-action-honor.webp",
+      "native_size": [
+        130,
+        132
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "sha256": "2a0a9b85c5b0626fa6a114393d5a6e794f04774243cb0e28c30e8ca3bf4e0a3e",
+      "status": "textless original-position status control crop; original surrounding scene retained, not portable alpha ornament"
+    },
+    {
+      "id": "profile-action-settings",
+      "source": "game-ui-design-workflow\\specs\\fashion-city-reskin-20261110\\assets\\dynamic-ui-r22\\components\\profile-action-settings.webp",
+      "native_size": [
+        130,
+        134
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "sha256": "24c9dbbde41bc54959c5771b8b6b881f569766d9fd3f54898d72958a22851a39",
+      "status": "textless original-position status control crop; original surrounding scene retained, not portable alpha ornament"
+    },
+    {
+      "id": "profile-action-invite",
+      "source": "game-ui-design-workflow\\specs\\fashion-city-reskin-20261110\\assets\\dynamic-ui-r22\\components\\profile-action-invite.webp",
+      "native_size": [
+        130,
+        132
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "sha256": "15dc60caaf92d625167dbb537598b4cdd057de2a361313507858048d2548da57",
+      "status": "textless original-position status control crop; original surrounding scene retained, not portable alpha ornament"
+    },
+    {
+      "id": "profile-action-subsidy",
+      "source": "game-ui-design-workflow\\specs\\fashion-city-reskin-20261110\\assets\\dynamic-ui-r22\\components\\profile-action-subsidy.webp",
+      "native_size": [
+        130,
+        132
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "sha256": "91534673f5050bc73f3ca705d268f2ea1dff890388cb29275fec2c5600f6ac8f",
+      "status": "textless original-position status control crop; original surrounding scene retained, not portable alpha ornament"
+    },
+    {
+      "id": "profile-action-gift",
+      "source": "game-ui-design-workflow\\specs\\fashion-city-reskin-20261110\\assets\\dynamic-ui-r22\\components\\profile-action-gift.webp",
+      "native_size": [
+        140,
+        158
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "sha256": "f80d44e83a767149e482ae0a6e03569843cdac38fc39b854f469ccbca1f17d14",
+      "status": "textless original-position status control crop; original surrounding scene retained, not portable alpha ornament"
+    },
+    {
+      "id": "stage-waterwheel-blank",
+      "source": "C:\\Users\\admin\\Documents\\game research\\facaidao\\production\\gemini-resume-20261116\\01-ui\\ring-clean-source.webp",
+      "crop": [
+        62,
+        42,
+        1192,
+        1172
+      ],
+      "native_size": [
+        142,
+        142
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "e36523633150c73796ebcb84086fa78669ff49ed6a5d172ce472ceccab32c21e",
+      "generation": "Huayu Sunburst task0a9cc094-2aec-48db-b0ca-8c5d9f061f76; remove 68/120 only",
+      "text_anchor": {
+        "rect": [
+          22,
+          113,
+          100,
+          30
+        ],
+        "bind": "p.now_progress/p.total_progress",
+        "font": 22,
+        "color": "#fff3c7",
+        "background": "transparent"
+      },
+      "status": "scoped original skin repair; visually checked"
+    }
+  ],
+  "text_policy": "all live values are DOM; no raster sample values",
+  "scaling": "stage/profile/confirmed native 1024 canvas × .732421875 then viewport scale; partner native logical 750",
+  "slice": "full only, no unreviewed 9slice"
+}

@@ -1,0 +1,1962 @@
+/* ==========================================================================
+   《锦绣商途》r41 全站 UI 统一收口补丁（不动换装 wardrobe / GM / 玩法数值）
+   核心视觉语言（对齐 ui-unified-r37 竹马风 icon）：
+   - 统一主字体：内置「阿里妈妈方圆体 VF」(ZhumaRound) + 等宽数字 tabular-nums
+   - 统一描边色：深梅棕 #4b232a + 底部 3D 按压厚度 + 顶部奶油釉面高光
+   - 全站按钮、旧白框面板、icon 对齐、弹窗防遮挡与 A 类世界观全面收口
+   ========================================================================== */
+
+@font-face {
+  font-family: "ZhumaRound";
+  src: url('assets/fonts/a98111bf-8e95-40ee-b7fa-4c038b4d668e.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* ── 1. 全站字体基线统一（保留换装 r38-wardrobe、月旦评报头与美食摊招牌原风味） ── */
+#stage:not(:has(.r38-wardrobe)),
+.confirmed-viewport:not(.r38-wardrobe),
+.partner-ui,
+.stage-ui,
+.market-shell,
+.stall-screen,
+.r35-promotion,
+.wmap-ui,
+.acq30-ui,
+.module-screen:not(:has(.r38-wardrobe)),
+.narrative-overlay {
+  font-family: "ZhumaRound", OriginalBody, "Microsoft YaHei", sans-serif !important;
+}
+
+.r35-paper h1 {
+  font-family: "KaiTi", "STKaiti", "ZhumaRound", serif !important;
+}
+
+/* ── 2. 全局弹窗/二级页自动收起浮动任务条（保留坊市地图、美食摊主屏、工坊主屏） ── */
+#stage.module-screen:not([data-module="workshop"])>.task-reward-dock,
+#stage.module-screen:not([data-module="workshop"])>.task-reward-tray,
+#stage:has(.confirmed-business, .confirmed-overlay, .confirmed-viewport, .kit-modal, .r35-promotion, .wmap-ui, .acq30-ui, .r41-build-modal, .original-build)>.task-reward-dock,
+#stage:has(.confirmed-business, .confirmed-overlay, .confirmed-viewport, .kit-modal, .r35-promotion, .wmap-ui, .acq30-ui, .r41-build-modal, .original-build)>.task-reward-tray {
+  display: none !important;
+}
+
+#stage:has(.task-reward-tray) .confirmed-business .confirmed-canvas,
+#stage:has(.task-reward-tray) .confirmed-overlay .confirmed-canvas {
+  top: 0 !important;
+}
+
+/* 离线/通用遮罩在 1334px 屏全高覆盖，消除底部断层黑线 */
+.confirmed-overlay .confirmed-veil {
+  top: -220px !important;
+  height: 2200px !important;
+}
+
+/* ── 3. 全站竹马风 3D 立体按钮系统（750 画布 + 1024 画布双尺度匹配） ── */
+/* 清除 shared-ui.css 旧 9-slice 伪元素重影 */
+.sign-button::before,
+.small-gold::before,
+.r35-gate-scene .gate-button::before,
+.r35-button::before,
+.partner-ui .partner-ui-button::before,
+.skill-list .module-button::before,
+.selection-bottom .module-button::before,
+.source-experience .module-button::before,
+.chapter-partner-tabs .module-button::before,
+.obtain-actions .module-button::before,
+.module-bottom .module-button::before,
+.narrative-overlay .narrative-skip::before {
+  display: none !important;
+}
+
+/* 3A. 750 画布 · 主行动按钮（翡翠青绿 3D） */
+.stall-upgrade,
+.r35-button:not(.r35-secondary),
+.r35-reward .r35-button,
+.r35-gate-scene .gate-button,
+.sign-button,
+.r41-build-confirm,
+.r41-open-btn,
+.partner-ui .partner-ui-upgrade,
+.skill-list .module-button,
+.selection-bottom .confirm-button,
+.obtain-actions .confirm-button,
+.module-bottom .confirm-button,
+.acq30-action[data-action="module-negotiate"] {
+  background: linear-gradient(180deg, #b8ec8f 0%, #83cf6d 52%, #67b659 100%) !important;
+  background-image: linear-gradient(180deg, #b8ec8f 0%, #83cf6d 52%, #67b659 100%) !important;
+  border: 3.5px solid #4b232a !important;
+  border-image: none !important;
+  border-radius: 24px !important;
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 240, 0.56),
+    inset 0 -4px 0 rgba(48, 108, 52, 0.34),
+    0 5px 0 #3f7443,
+    0 8px 0 #4b232a,
+    0 11px 14px rgba(75, 35, 42, 0.22) !important;
+  color: #fffef5 !important;
+  font-family: "ZhumaRound", OriginalBody, sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: 2px;
+  text-shadow:
+    0 2px 0 #356338,
+    1.5px 0 0 #356338,
+    -1.5px 0 0 #356338,
+    0 -1px 0 #356338 !important;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.stall-upgrade>span,
+.acq30-action[data-action="module-negotiate"] .acq30-text {
+  color: #fffef5 !important;
+  font-family: "ZhumaRound", OriginalBody, sans-serif !important;
+  font-weight: 800 !important;
+  text-shadow:
+    0 2px 0 #356338,
+    1.5px 0 0 #356338,
+    -1.5px 0 0 #356338,
+    0 -1px 0 #356338 !important;
+}
+
+.stall-upgrade:active:not(:disabled),
+.r35-button:not(.r35-secondary):active:not(:disabled),
+.r35-gate-scene .gate-button:active:not(:disabled),
+.sign-button:active:not(:disabled),
+.r41-build-confirm:active:not(:disabled),
+.r41-open-btn:active:not(:disabled),
+.partner-ui .partner-ui-upgrade:active:not(:disabled),
+.skill-list .module-button:active:not(:disabled),
+.selection-bottom .confirm-button:active:not(:disabled),
+.obtain-actions .confirm-button:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 240, 0.45), 0 2px 0 #3f7443, 0 5px 0 #4b232a !important;
+}
+
+/* 3B. 750 画布 · 次级按钮（蜂蜜鹅黄金 3D） */
+.stall-expand,
+.small-gold,
+.r35-button.r35-secondary,
+.partner-ui-roster-actions .partner-ui-button,
+.selection-bottom .module-button:not(.confirm-button),
+.source-experience .module-button,
+.chapter-partner-tabs .module-button,
+.obtain-actions .module-button:not(.confirm-button),
+.narrative-overlay .narrative-skip,
+.acq30-action[aria-label="鼓舞"],
+.acq30-action[aria-label="跳过"] {
+  background: linear-gradient(180deg, #ffeca4 0%, #f8c857 55%, #e8ab3b 100%) !important;
+  background-image: linear-gradient(180deg, #ffeca4 0%, #f8c857 55%, #e8ab3b 100%) !important;
+  border: 3.5px solid #4b232a !important;
+  border-image: none !important;
+  border-radius: 22px !important;
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 244, 0.66),
+    inset 0 -4px 0 rgba(168, 96, 22, 0.28),
+    0 5px 0 #b87424,
+    0 8px 0 #4b232a,
+    0 10px 14px rgba(75, 35, 42, 0.2) !important;
+  color: #512921 !important;
+  font-family: "ZhumaRound", OriginalBody, sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.5px;
+  text-shadow: 0 1.5px 0 rgba(255, 248, 220, 0.88) !important;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.stall-expand>span,
+.acq30-action[aria-label="鼓舞"] .acq30-text,
+.acq30-action[aria-label="跳过"] .acq30-text {
+  color: #512921 !important;
+  font-family: "ZhumaRound", OriginalBody, sans-serif !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1.5px 0 rgba(255, 248, 220, 0.88) !important;
+}
+
+.acq30-action[data-action="module-negotiate"]>.acq30-art,
+.acq30-action[aria-label="鼓舞"]>.acq30-art,
+.acq30-action[aria-label="跳过"]>.acq30-art {
+  display: none !important;
+}
+
+/* 3C. 1024 画布 · 主行动按钮（翡翠青绿 3D，等比加粗描边） */
+.confirmed-button.confirmed-confirm,
+.confirmed-overlay .r28-auto-confirm,
+.confirmed-profile .confirmed-profile-promote,
+.stage-node.is-current .stage-inline-action,
+.stage-canvas .stage-research:not(.stage-inline-action) {
+  background: linear-gradient(180deg, #b8ec8f 0%, #83cf6d 52%, #67b659 100%) !important;
+  border: 4.5px solid #4b232a !important;
+  border-image: none !important;
+  border-radius: 28px !important;
+  box-shadow:
+    inset 0 6px 0 rgba(255, 255, 240, 0.56),
+    inset 0 -5px 0 rgba(48, 108, 52, 0.34),
+    0 7px 0 #3f7443,
+    0 11px 0 #4b232a,
+    0 15px 18px rgba(75, 35, 42, 0.24) !important;
+  color: #fffef5 !important;
+  font-family: "ZhumaRound", OriginalBody, sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: 3px;
+  text-shadow:
+    0 2.5px 0 #356338,
+    2px 0 0 #356338,
+    -2px 0 0 #356338,
+    0 -1.5px 0 #356338 !important;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.confirmed-button.confirmed-confirm:active:not(:disabled),
+.confirmed-overlay .r28-auto-confirm:active:not(:disabled),
+.confirmed-profile .confirmed-profile-promote:active:not(:disabled),
+.stage-node.is-current .stage-inline-action:active:not(:disabled) {
+  transform: translateY(5px);
+  box-shadow: inset 0 4px 0 rgba(255, 255, 240, 0.45), 0 3px 0 #3f7443, 0 6px 0 #4b232a !important;
+}
+
+/* 1024 画布 · 次级/禁用金色按钮 */
+.confirmed-button.confirmed-gold {
+  background: linear-gradient(180deg, #ffeca4 0%, #f8c857 55%, #e8ab3b 100%) !important;
+  border: 4.5px solid #4b232a !important;
+  border-image: none !important;
+  border-radius: 28px !important;
+  box-shadow: inset 0 5px 0 rgba(255, 255, 244, 0.62), 0 6px 0 #b87424, 0 10px 0 #4b232a !important;
+  color: #512921 !important;
+  font-family: "ZhumaRound", OriginalBody, sans-serif !important;
+  font-weight: 800 !important;
+}
+
+/* 全站禁用按钮统一可读灰青态（严格排除透明热区 .confirmed-hit 与图标位 .confirmed-profile-unavailable） */
+:is(.confirmed-button:not(.confirmed-hit):not(.confirmed-profile-unavailable), .stage-inline-action, .r35-button, .skill-list .module-button, .acq30-action):disabled {
+  background: linear-gradient(180deg, #e5dfd1 0%, #cfc6b4 100%) !important;
+  border-color: #6b584d !important;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.45), 0 4px 0 #9d917e, 0 7px 0 #6b584d !important;
+  color: #6c5a4c !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+  filter: none !important;
+  opacity: 0.92 !important;
+}
+
+/* ── 4. 坊市地契（01）与推开大门（02） ── */
+.deed {
+  font-family: "ZhumaRound", OriginalBody, sans-serif !important;
+  color: #512921;
+}
+
+.deed h1 {
+  font-family: "ZhumaRound", OriginalBody, sans-serif !important;
+  font-weight: 800 !important;
+  color: #512921;
+}
+
+.deed input {
+  background: #fffcf3 !important;
+  border: 3px solid #8a5b42 !important;
+  border-radius: 16px !important;
+  box-shadow: inset 0 3px 6px rgba(95, 62, 34, 0.12);
+  font-family: "ZhumaRound", OriginalBody, sans-serif !important;
+  color: #512921 !important;
+  padding: 0 18px !important;
+}
+
+.sign-tools small {
+  font-size: 20px !important;
+  color: #7a583f !important;
+}
+
+.sign-button {
+  min-height: 82px !important;
+  font-size: 32px !important;
+}
+
+.small-gold {
+  min-height: 54px !important;
+  padding: 6px 20px !important;
+  font-size: 22px !important;
+}
+
+/* 推开大门：「城南坊市」落入木匾额正中，主按钮改翠绿 3D */
+.r35-gate-scene .r35-gate-caption {
+  top: 462px !important;
+  font-family: "ZhumaRound", OriginalBody, sans-serif !important;
+  font-size: 32px !important;
+  font-weight: 800 !important;
+  letter-spacing: 8px;
+  color: #56321d !important;
+  text-shadow: 0 1.5px 0 rgba(255, 236, 194, 0.78) !important;
+}
+
+.r35-gate-scene .gate-button {
+  width: 390px !important;
+  left: 180px !important;
+  height: 84px !important;
+  font-size: 34px !important;
+}
+
+/* ── 5. 城南坊市地图（03）与翻新/开业弹窗（05/06） ── */
+/* 非开业态无底栏时释放底部 160px 空绿带 */
+#stage.map:not(:has(.market-navigation)) .market-camera,
+#stage.build .market-camera,
+#stage.open-card .market-camera {
+  bottom: 0 !important;
+}
+
+.market-shell .market-name {
+  font-weight: 800;
+  color: #512921;
+}
+
+.market-camera-controls button {
+  border: 2.5px solid #4b232a !important;
+  background: #fff8e7f2 !important;
+  color: #512921 !important;
+  font-family: "ZhumaRound", OriginalBody, sans-serif !important;
+  font-weight: 700 !important;
+  box-shadow: 0 3px 0 #c9ae89, 0 5px 0 #4b232a;
+}
+
+.market-navigation {
+  border-top: 3.5px solid #4b232a !important;
+}
+
+.market-navigation button {
+  font-family: "ZhumaRound", OriginalBody, sans-serif !important;
+  font-weight: 800 !important;
+  color: #512921 !important;
+}
+
+.market-feature b {
+  border: 2px solid #4b232a !important;
+  color: #512921 !important;
+  font-weight: 800 !important;
+}
+
+.market-income small {
+  font-size: 20px !important;
+  font-weight: 700;
+  color: #5c3728;
+  border: 1.5px solid #bfa074;
+}
+
+/* 新版竹马风翻新弹窗（05-build-modal，彻底移除 DEPARTMENT STORE 与美元绿钞） */
+.r41-build-modal {
+  position: absolute;
+  left: 60px;
+  top: 230px;
+  width: 630px;
+  padding: 28px 34px 36px;
+  box-sizing: border-box;
+  z-index: 26;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(180deg, #fffcf3 0%, #f9ecd2 100%);
+  border: 4px solid #4b232a;
+  border-radius: 34px;
+  box-shadow:
+    inset 0 6px 0 #ffffff,
+    inset 0 0 0 10px #f3dfb8,
+    inset 0 0 0 13px #c8a26a,
+    0 9px 0 #c9a777,
+    0 13px 0 #4b232a,
+    0 24px 40px rgba(48, 22, 18, 0.36);
+}
+
+.r41-build-head {
+  width: 100%;
+  text-align: center;
+  padding-bottom: 12px;
+  border-bottom: 2.5px dashed #d4b27d;
+}
+
+.r41-build-head h1 {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  color: #512921;
+}
+
+.r41-build-art {
+  width: 390px;
+  height: 290px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse, #fff4d6 0%, rgba(255, 244, 214, 0) 72%);
+}
+
+.r41-build-art img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(75, 35, 42, 0.2));
+}
+
+.r41-build-income {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 26px;
+  background: #fffdf6;
+  border: 2.5px solid #9a6c4e;
+  border-radius: 20px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #5c3728;
+}
+
+.r41-build-income img,
+.r41-build-cost img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.r41-build-income b {
+  color: #27885c;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.r41-build-cost {
+  width: 100%;
+  padding: 16px 20px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #fff5e0;
+  border: 2.5px solid #d5b37c;
+  border-radius: 20px;
+  font-size: 27px;
+  font-weight: 700;
+  color: #7c4228;
+}
+
+.r41-build-cost b {
+  color: #c24b2c;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.r41-build-confirm {
+  width: 280px;
+  height: 82px;
+  font-size: 34px;
+  cursor: pointer;
+}
+
+/* 新版改造完成开业卡片（06-open-card） */
+.opening-card.r41-open-card {
+  background: linear-gradient(180deg, #fffcf3 0%, #f9ecd2 100%) !important;
+  border: 4px solid #4b232a !important;
+  border-radius: 28px !important;
+  box-shadow: inset 0 4px 0 #ffffff, 0 7px 0 #c9a777, 0 11px 0 #4b232a, 0 16px 26px rgba(48, 22, 18, 0.28) !important;
+  color: #512921 !important;
+  padding: 24px 28px !important;
+  align-items: center;
+}
+
+.r41-open-btn {
+  width: 176px;
+  height: 80px;
+  flex-shrink: 0;
+  font-size: 32px;
+  cursor: pointer;
+}
+
+/* ── 6. 美食摊主屏（07/08）全按钮切齐 + 烤炉标签与字号修正 ── */
+.stall-expand,
+.stall-upgrade {
+  width: 148px !important;
+  height: 76px !important;
+  top: 22px !important;
+  border-radius: 22px !important;
+}
+
+.stall-expand>span,
+.stall-upgrade>span {
+  font-size: 33px !important;
+  letter-spacing: 3px;
+}
+
+.stall-expand-cost,
+.stall-upgrade-cost {
+  top: 112px !important;
+  font-size: 24px !important;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.stall-shop-level {
+  font-size: 24px !important;
+  font-weight: 800 !important;
+  color: #512921;
+}
+
+.stall-ten {
+  background: linear-gradient(180deg, #3c6952, #2b4e3c) !important;
+  border: 2.5px solid #4b232a !important;
+  border-radius: 20px !important;
+  font-family: "ZhumaRound", OriginalBody, sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 21px !important;
+  height: 40px !important;
+  top: 150px !important;
+}
+
+.stall-ten-condition {
+  top: 196px !important;
+  font-size: 20px !important;
+  font-weight: 700;
+  color: #765238;
+}
+
+/* 炭火烤炉 0/5 向上提 14px，不再紧贴/削切下方棕栏 */
+.stall-workstation.station-1 .stall-stock {
+  bottom: 14px !important;
+}
+
+.stall-stock {
+  font-size: 20px !important;
+  font-weight: 700;
+  border: 2px solid #f2d59d !important;
+  background: rgba(75, 42, 28, 0.88) !important;
+}
+
+.stall-shopbar>b,
+.stall-shop-income {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.stall-income-card {
+  font-size: 23px !important;
+  font-weight: 700;
+  color: #5c3728;
+}
+
+.stall-business>span,
+.stall-employee>span {
+  font-family: "ZhumaRound", OriginalBody, sans-serif !important;
+  font-weight: 800 !important;
+}
+
+/* ── 7. 基础/拓展业务弹窗（09/10）严格收框 + 遮除底图棕色 X 重影 ── */
+.confirmed-business .r28-business-title {
+  font-size: 44px !important;
+  font-weight: 800 !important;
+  letter-spacing: 4px;
+  color: #512921 !important;
+}
+
+.confirmed-business .confirmed-summary {
+  font-size: 27px !important;
+  font-weight: 700;
+  color: #653e2e;
+  font-variant-numeric: tabular-nums;
+}
+
+.confirmed-business .r37-close-btn {
+  left: 774px !important;
+  top: 256px !important;
+  width: 78px !important;
+  height: 78px !important;
+  padding: 4px !important;
+  border-radius: 50% !important;
+  background: #fff4df !important;
+}
+
+.confirmed-business .confirmed-lock-label {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  height: 33px !important;
+  line-height: 31px !important;
+  color: #6e442f !important;
+  background: #fff5df !important;
+  border: 2.5px solid #9a6c4e;
+  border-radius: 17px !important;
+  box-shadow: inset 0 2px 0 #ffffff;
+}
+
+.confirmed-business .confirmed-small.confirmed-confirm.r37-dish-unlock {
+  border-width: 3px !important;
+  border-radius: 19px !important;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 240, 0.52), 0 3px 0 #3f7443, 0 5px 0 #4b232a !important;
+  font-size: 23px !important;
+  letter-spacing: 1px;
+  text-shadow: 0 1.5px 0 #356338 !important;
+}
+
+.confirmed-business .r28-dish-name {
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  color: #512921 !important;
+  width: 184px !important;
+  margin-left: 3px;
+  height: 29px !important;
+  line-height: 29px !important;
+  transform: translateY(-10px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.confirmed-business .restore-business-growth {
+  font-size: 23px !important;
+  font-weight: 700 !important;
+  color: #6b4331 !important;
+  width: 184px !important;
+  margin-left: 3px;
+  height: 28px !important;
+  line-height: 28px !important;
+  transform: translateY(-10px);
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.confirmed-business .restore-business-growth .r40-mini-coin {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.confirmed-business .restore-business-growth strong {
+  color: #2a8b60 !important;
+  font-weight: 800;
+  margin-left: 3px;
+  line-height: 1;
+}
+
+.confirmed-business .confirmed-tab {
+  top: 1120px !important;
+  height: 54px !important;
+  font-size: 29px !important;
+  font-weight: 800 !important;
+  color: #5c3329 !important;
+  background: linear-gradient(180deg, #fffaf0 0%, #f5e2c2 100%) !important;
+  border: 3.5px solid #4b232a !important;
+  border-radius: 18px !important;
+  box-shadow: inset 0 3px 0 #ffffff, 0 4px 0 #c9ae89, 0 7px 0 #4b232a !important;
+  width: 152px !important;
+}
+
+.confirmed-business .confirmed-tab[data-value="expand"] {
+  left: 516px !important;
+}
+
+.confirmed-business .confirmed-tab.selected {
+  background: linear-gradient(180deg, #ffd778 0%, #f2a93b 100%) !important;
+  color: #fffdf5 !important;
+  box-shadow: inset 0 4px 0 rgba(255, 255, 240, 0.58), 0 4px 0 #b86f21, 0 7px 0 #4b232a !important;
+  text-shadow: 0 2px 0 #8d4f16, 1.5px 0 0 #8d4f16, -1.5px 0 0 #8d4f16 !important;
+}
+
+.confirmed-business .r37-expand-disabled {
+  font-size: 27px !important;
+  font-weight: 700 !important;
+  height: 56px !important;
+  transform: none !important;
+  background: #ece5d8 !important;
+  border: 2.5px solid #9d8b74 !important;
+  border-radius: 18px !important;
+}
+
+/* ── 8. 店铺拓展（11）、自动经营（12）、离线收益（13） ── */
+.confirmed-expansion .confirmed-paper {
+  background: transparent !important;
+  font-weight: 700;
+  color: #7c593d;
+}
+
+.confirmed-expansion .confirmed-expand-stats {
+  background: #fff8e8 !important;
+  border: 2.5px solid #d7b887;
+  border-radius: 22px !important;
+  color: #512921;
+  font-weight: 700;
+}
+
+.confirmed-overlay .r28-auto-speech {
+  flex-direction: column;
+  gap: 6px;
+  color: #512921;
+}
+
+.confirmed-overlay .r28-auto-speech b {
+  font-size: 36px;
+  font-weight: 800;
+  color: #512921;
+}
+
+.confirmed-overlay .r28-auto-speech small {
+  font-size: 22px;
+  font-weight: 600;
+  color: #7c563a;
+}
+
+.confirmed-overlay .r41-offline-time {
+  background: #fdf4e1 !important;
+  font-size: 30px !important;
+  font-weight: 700;
+  color: #5c3728;
+}
+
+.confirmed-overlay .r41-offline-note {
+  background: #fdf4e1 !important;
+  font-size: 30px !important;
+  font-weight: 700;
+  color: #6b452d;
+}
+
+.confirmed-overlay .r41-offline-pill {
+  background: linear-gradient(180deg, #ffdf8c 0%, #f0aa42 100%) !important;
+  border: 3.5px solid #4b232a !important;
+  border-radius: 22px !important;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 240, 0.55), 0 4px 0 #b86f21 !important;
+  color: #512921 !important;
+  font-size: 42px !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1.5px 0 rgba(255, 248, 220, 0.85);
+}
+
+.confirmed-overlay .r41-offline-foot {
+  left: 256px !important;
+  width: 512px !important;
+  height: 46px !important;
+  background: #fdf4e1 !important;
+  border-radius: 10px;
+  font-size: 25px !important;
+  font-weight: 700;
+  color: #7d5b42;
+}
+
+/* ── 9. 美食摊员工弹窗（14）：古风进度条 + 竹马按钮 ── */
+.confirmed-staff .confirmed-job {
+  border: 2.5px solid #8c6048 !important;
+  border-radius: 18px !important;
+}
+
+.confirmed-staff .confirmed-job-ribbon {
+  font-size: 34px !important;
+  font-weight: 800 !important;
+}
+
+.confirmed-staff .confirmed-job-live {
+  font-size: 26px !important;
+  font-weight: 600;
+}
+
+.confirmed-staff .confirmed-job-progress {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 220px;
+  height: 18px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid #8a6443;
+  background: #e9dcc2;
+}
+
+.confirmed-staff .confirmed-job-progress::-webkit-progress-bar {
+  background: #e9dcc2;
+  border-radius: 12px;
+}
+
+.confirmed-staff .confirmed-job-progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #f3be53, #e08d32);
+  border-radius: 10px;
+}
+
+.confirmed-staff .confirmed-job-progress-label {
+  font-size: 24px !important;
+  font-weight: 700;
+  color: #6b4a33;
+}
+
+.confirmed-staff .confirmed-confirm {
+  font-size: 34px !important;
+  height: 76px !important;
+}
+
+/* ── 10. 个人主页（16）：校准侧栏 6 枚 icon 对齐底圆 + 统一红弯箭头返回钮 ── */
+.confirmed-profile .confirmed-profile-name {
+  color: #512921 !important;
+  font-weight: 800 !important;
+}
+
+.confirmed-profile .confirmed-profile-meta {
+  color: #6b4333 !important;
+  font-weight: 700;
+}
+
+.confirmed-profile .confirmed-profile-rank {
+  line-height: 38px !important;
+  font-weight: 800 !important;
+}
+
+.confirmed-profile .r28-profile-action.r37-medallion-icon {
+  transform: scale(1.12) !important;
+  object-fit: contain !important;
+}
+
+.confirmed-profile .confirmed-profile-unavailable-label {
+  background: #fff6e4 !important;
+  border: 3px solid #4b232a !important;
+  border-radius: 16px !important;
+  color: #5c3329 !important;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  height: 36px !important;
+  box-shadow: inset 0 2px 0 #ffffff, 0 3px 0 rgba(75, 35, 42, 0.22);
+  z-index: 4;
+}
+
+.confirmed-profile .r37-vip-dash {
+  display: none !important;
+}
+
+.confirmed-profile .r37-vip-label {
+  top: 204px !important;
+  height: 44px !important;
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  color: #6b3b28 !important;
+}
+
+.confirmed-profile .confirmed-profile-promote {
+  height: 112px !important;
+  top: 1280px !important;
+}
+
+.confirmed-profile .confirmed-profile-promote>span {
+  font-size: 46px !important;
+  font-weight: 800 !important;
+  color: #fffef5 !important;
+  letter-spacing: 4px;
+  text-shadow: 0 2.5px 0 #356338, 2px 0 0 #356338, -2px 0 0 #356338, 0 -1.5px 0 #356338 !important;
+}
+
+.confirmed-profile .r41-profile-back {
+  background: radial-gradient(circle, #f7ebd2 64%, transparent 70%) !important;
+  border: 0 !important;
+  padding: 2px !important;
+  display: grid;
+  place-items: center;
+}
+
+.confirmed-profile .r41-profile-back>img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* ── 11. 收入目标（24）：头像特写居中 + 清晰字号与竹马主钮 ── */
+.confirmed-target .r28-target-face>.layered-appearance,
+.confirmed-target .r28-target-face>.layered-appearance.r38-rig {
+  position: absolute !important;
+  width: 350% !important;
+  height: auto !important;
+  aspect-ratio: 1272 / 1896 !important;
+  left: 50% !important;
+  top: -21% !important;
+  transform: translateX(-50%) !important;
+  overflow: visible !important;
+}
+
+.confirmed-target .r28-target-face>.layered-appearance.r38-rig>img[data-r38-layer] {
+  animation: none !important;
+}
+
+.confirmed-target .confirmed-income-goal {
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.confirmed-target .confirmed-income-current {
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1.5px 0 rgba(75, 35, 42, 0.55);
+}
+
+.confirmed-target .confirmed-reward-value {
+  transform: translateY(-10px);
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  color: #512921 !important;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1.5px 0 #fff9e6, 0 0 6px #fff9e6;
+}
+
+.confirmed-target .confirmed-button.confirmed-confirm {
+  height: 92px !important;
+  font-size: 40px !important;
+}
+
+/* ── 12. 全部旧白框/线框页（身份加成/技能/经验来源/选人/经验箱）统一升级竹马宣纸 3D 框 ── */
+#stage[data-module="identity-levels"] .module-paper>svg.sprite,
+#stage[data-module="identity-exp"] .module-paper>svg.sprite,
+#stage[data-module="identity-income"] .module-paper>svg.sprite,
+#stage[data-module="skills"] .module-paper>svg.sprite,
+#stage[data-module="sources"] .module-paper>svg.sprite,
+#stage[data-module="select"]>.source-node {
+  display: none !important;
+}
+
+#stage[data-module="identity-levels"] .module-paper,
+#stage[data-module="identity-exp"] .module-paper,
+#stage[data-module="identity-income"] .module-paper,
+#stage[data-module="skills"] .module-paper,
+#stage[data-module="sources"] .module-paper,
+#stage[data-module="chest"] .screen-card {
+  left: 34px !important;
+  top: 118px !important;
+  width: 682px !important;
+  height: 1020px !important;
+  background: linear-gradient(180deg, #fffcf3 0%, #f9ecd2 100%) !important;
+  border: 4px solid #4b232a !important;
+  border-image: none !important;
+  border-radius: 34px !important;
+  box-sizing: border-box !important;
+  box-shadow:
+    inset 0 6px 0 #ffffff,
+    inset 0 0 0 10px #f3dfb8,
+    inset 0 0 0 13px #c8a26a,
+    0 9px 0 #c9a777,
+    0 13px 0 #4b232a,
+    0 20px 32px rgba(75, 35, 42, 0.24) !important;
+}
+
+#stage[data-module="identity-levels"] .module-paper>.module-title,
+#stage[data-module="skills"] .module-paper>.module-title,
+#stage[data-module="sources"] .module-paper>.module-title,
+#stage[data-module="chest"]>.module-title {
+  top: 26px;
+  left: 44px;
+  right: 44px;
+  padding-bottom: 14px;
+  border-bottom: 2.5px dashed #d4b27d;
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  color: #512921;
+  text-shadow: 0 2px 0 #fff9eb;
+}
+
+#stage[data-module="chest"]>.module-title {
+  top: 144px;
+  left: 78px;
+  right: 78px;
+}
+
+#stage[data-module="chest"] .screen-card {
+  right: auto !important;
+  bottom: auto !important;
+  padding: 130px 44px 44px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+#stage[data-module="chest"] .placeholder-symbol {
+  width: 150px;
+  height: 150px;
+  border-radius: 34px;
+  border: 4px solid #4b232a;
+  background: linear-gradient(180deg, #ffe8a3, #efc15b);
+  box-shadow: inset 0 4px 0 rgba(255, 255, 245, 0.65), 0 5px 0 #b87424, 0 8px 0 #4b232a;
+  font-family: "ZhumaRound", OriginalBody, sans-serif !important;
+  font-size: 76px !important;
+  font-weight: 800;
+  color: #512921;
+  display: grid;
+  place-items: center;
+  margin-top: 26px;
+}
+
+#stage[data-module="identity-levels"] .profile-help {
+  left: 38px;
+  right: 38px;
+  top: 118px;
+  bottom: 36px;
+  overflow-y: auto;
+  padding: 6px 6px 16px;
+  box-sizing: border-box;
+}
+
+#stage[data-module="identity-levels"] .profile-help>h2 {
+  margin: 0 0 20px;
+  padding: 13px 22px;
+  background: linear-gradient(180deg, #ffeaa4 0%, #f5c65b 100%);
+  border: 3px solid #4b232a;
+  border-radius: 20px;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 245, 0.65), 0 4px 0 #c68d34, 0 7px 0 #4b232a;
+  font-size: 31px;
+  font-weight: 800;
+  color: #512921;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+#stage[data-module="identity-levels"] .profile-help>article {
+  background: #fffdf6;
+  border: 2.5px solid #8a5b42;
+  border-radius: 20px;
+  padding: 17px 22px;
+  margin-bottom: 18px;
+  box-shadow: inset 0 3px 0 #ffffff, 0 4px 0 #dfc59c;
+}
+
+#stage[data-module="identity-levels"] .profile-help>article>b {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 29px;
+  font-weight: 800;
+  color: #512921;
+}
+
+#stage[data-module="identity-levels"] .profile-help>article>p {
+  margin: 6px 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #6f4835;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 经营技能（31）卡片化布局 */
+#stage[data-module="skills"] .skill-list {
+  left: 38px;
+  right: 38px;
+  top: 122px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#stage[data-module="skills"] .skill-list article {
+  background: #fffdf6;
+  border: 2.5px solid #8a5b42;
+  border-radius: 20px;
+  padding: 18px 20px;
+  box-shadow: inset 0 3px 0 #ffffff, 0 4px 0 #dfc59c;
+}
+
+#stage[data-module="skills"] .skill-number {
+  background: linear-gradient(180deg, #ffe38f, #ebad3c);
+  border: 3px solid #4b232a;
+  color: #512921;
+  font-weight: 800;
+}
+
+#stage[data-module="skills"] .skill-list h2 {
+  font-weight: 800;
+  color: #512921;
+}
+
+#stage[data-module="skills"] .skill-list .module-button {
+  min-width: 126px;
+  min-height: 60px;
+  font-size: 26px;
+  padding: 0 20px;
+}
+
+/* 伙伴经验来源（32）卡片化布局 */
+#stage[data-module="sources"] .source-experience {
+  left: 44px;
+  right: 44px;
+  top: 136px;
+  text-align: center;
+}
+
+#stage[data-module="sources"] .source-experience h2 {
+  margin: 0 0 24px;
+  padding: 14px 24px;
+  background: linear-gradient(180deg, #ffeaa4 0%, #f5c65b 100%);
+  border: 3px solid #4b232a;
+  border-radius: 20px;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 245, 0.65), 0 4px 0 #c68d34, 0 7px 0 #4b232a;
+  font-size: 32px;
+  font-weight: 800;
+  color: #512921;
+}
+
+#stage[data-module="sources"] .source-experience p {
+  background: #fffdf6;
+  border: 2.5px solid #8a5b42;
+  border-radius: 18px;
+  padding: 18px 22px;
+  margin: 0 0 16px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #5c3728;
+  text-align: left;
+  box-shadow: 0 3px 0 #dfc59c;
+}
+
+#stage[data-module="sources"] .source-experience .module-button {
+  margin: 34px auto 0;
+  min-width: 240px;
+  height: 76px;
+  font-size: 30px;
+}
+
+/* 选择伙伴（15-select）彻底去除 DEPARTMENT STORE 白粉底，改用竹马奶油 3D 框 */
+#stage[data-module="select"]::before {
+  content: "选择伙伴";
+  position: absolute;
+  left: 34px;
+  top: 118px;
+  width: 682px;
+  height: 1020px;
+  padding-top: 30px;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  color: #512921;
+  background: linear-gradient(180deg, #fffcf3 0%, #f9ecd2 100%);
+  border: 4px solid #4b232a;
+  border-radius: 34px;
+  box-shadow:
+    inset 0 6px 0 #ffffff,
+    inset 0 0 0 10px #f3dfb8,
+    inset 0 0 0 13px #c8a26a,
+    0 9px 0 #c9a777,
+    0 13px 0 #4b232a,
+    0 20px 32px rgba(75, 35, 42, 0.24);
+  z-index: 1;
+}
+
+#stage[data-module="select"] .staff-preview {
+  top: 226px !important;
+  left: 84px !important;
+  right: 84px !important;
+  z-index: 3;
+  padding: 12px 20px;
+  background: #eef7e6;
+  border: 2.5px solid #6b9e63;
+  border-radius: 18px;
+  font-size: 27px !important;
+  font-weight: 800;
+  color: #2f6c3f !important;
+}
+
+#stage[data-module="select"] .partner-option {
+  top: 318px !important;
+  left: 225px !important;
+  width: 300px !important;
+  height: 520px !important;
+  z-index: 3;
+  border: 3.5px solid #4b232a !important;
+  border-radius: 26px !important;
+  background: linear-gradient(180deg, #fffdf6 0%, #faebd0 100%) !important;
+  box-shadow: inset 0 4px 0 #ffffff, 0 6px 0 #c9a777, 0 9px 0 #4b232a !important;
+}
+
+#stage[data-module="select"] .partner-option.selected {
+  outline: 5px solid #f2b741 !important;
+}
+
+#stage[data-module="select"] .selection-bottom {
+  left: 110px !important;
+  right: 110px !important;
+  bottom: 228px !important;
+  z-index: 4;
+  justify-content: center;
+  gap: 28px !important;
+}
+
+#stage[data-module="select"] .selection-bottom button {
+  flex: 1;
+  height: 76px;
+  font-size: 29px;
+}
+
+/* 模块返回按钮统一规整落位（不压住竹马宣纸框底边） */
+#stage:is([data-module="identity-levels"], [data-module="skills"], [data-module="sources"], [data-module="select"], [data-module="chest"])>.module-back {
+  left: 34px !important;
+  bottom: 52px !important;
+  z-index: 18;
+}
+
+.chapter-partner-tabs {
+  bottom: 54px !important;
+  left: 160px !important;
+  right: 36px !important;
+}
+
+/* ── 13. 伙伴签约回看（28）：告别冷蓝灰现代霓虹背景，改暖金古风舞台 ── */
+#stage:is([data-module="obtain-history"], [data-module="promotion-obtain"]) {
+  background: radial-gradient(ellipse at 50% 34%, #fff6dd 0%, #ecd4a2 58%, #cfb07a 100%) !important;
+}
+
+#stage:is([data-module="obtain-history"], [data-module="promotion-obtain"])>.source-node {
+  display: none !important;
+}
+
+#stage:is([data-module="obtain-history"], [data-module="promotion-obtain"])::before {
+  content: "伙伴签约";
+  position: absolute;
+  left: 50%;
+  top: 66px;
+  transform: translateX(-50%);
+  padding: 12px 44px;
+  background: linear-gradient(180deg, #ffeaa4 0%, #f3be4e 100%);
+  border: 4px solid #4b232a;
+  border-radius: 30px;
+  box-shadow: inset 0 4px 0 rgba(255, 255, 245, 0.7), 0 6px 0 #b87424, 0 10px 0 #4b232a;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: 8px;
+  color: #512921;
+  z-index: 3;
+}
+
+#stage:is([data-module="obtain-history"], [data-module="promotion-obtain"]) .obtain-stats {
+  bottom: 188px !important;
+  left: 72px !important;
+  right: 72px !important;
+  height: auto !important;
+  min-height: 154px !important;
+  padding: 20px 26px 24px !important;
+  box-sizing: border-box !important;
+  background: linear-gradient(180deg, #fffdf6 0%, #faedd4 100%) !important;
+  border: 3.5px solid #4b232a !important;
+  border-radius: 26px !important;
+  box-shadow: inset 0 4px 0 #ffffff, 0 5px 0 #c9a777, 0 8px 0 #4b232a !important;
+  color: #512921 !important;
+}
+
+#stage:is([data-module="obtain-history"], [data-module="promotion-obtain"]) .obtain-stats h2 {
+  color: #512921 !important;
+  font-weight: 800 !important;
+  margin: 0 0 8px !important;
+}
+
+#stage:is([data-module="obtain-history"], [data-module="promotion-obtain"]) .obtain-stats p {
+  color: #6b4333 !important;
+  font-weight: 700 !important;
+  margin: 6px 0 !important;
+}
+
+#stage:is([data-module="obtain-history"], [data-module="promotion-obtain"]) .obtain-actions {
+  bottom: 66px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+#stage:is([data-module="obtain-history"], [data-module="promotion-obtain"]) .obtain-actions .module-button {
+  min-width: 240px;
+  height: 78px;
+  font-size: 30px;
+}
+
+/* ── 14. 伙伴名册（29）与伙伴养成页（30）：修齐底栏 4 图标基线与侧栏等大 ── */
+.partner-ui .r28-partner-card .partner-ui-card-meta {
+  background: rgba(58, 34, 24, 0.82) !important;
+  border-radius: 0 0 10px 10px;
+  padding: 6px 8px !important;
+  color: #fff6dc !important;
+  font-weight: 700;
+}
+
+.partner-ui .partner-ui-roster-actions .partner-ui-button {
+  min-width: 196px;
+  height: 74px;
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  background: linear-gradient(180deg, #ffe28a 0%, #f7be4f 52%, #eda030 100%) !important;
+  border: 3.5px solid #4b232a !important;
+  border-image: none !important;
+  border-radius: 22px !important;
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 240, 0.6),
+    inset 0 -3px 0 rgba(182, 108, 22, 0.28),
+    0 5px 0 #b87424,
+    0 8px 0 #4b232a,
+    0 11px 16px rgba(75, 35, 42, 0.22) !important;
+  color: #512921 !important;
+  text-shadow: 0 1.5px 0 rgba(255, 248, 224, 0.85) !important;
+}
+
+.partner-ui .partner-ui-roster-actions .partner-ui-button::before {
+  display: none !important;
+}
+
+/* 伙伴养成页（30） */
+.partner-ui.r40-hero-detail {
+  background: #3d281c !important;
+}
+
+.r40-hero-backdrop {
+  position: absolute;
+  inset: 0 0 120px 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.r40-hero-backdrop>img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  filter: saturate(0.95) brightness(0.92) blur(1.2px);
+  transform: scale(1.04);
+}
+
+.r40-hero-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 54% 42%, rgba(255, 244, 214, 0.16) 0%, rgba(56, 32, 18, 0.22) 72%, rgba(42, 24, 14, 0.45) 100%),
+    linear-gradient(180deg, rgba(44, 24, 14, 0.24) 0%, rgba(44, 24, 14, 0) 24%, rgba(44, 24, 14, 0) 64%, rgba(42, 23, 14, 0.72) 100%);
+}
+
+.r40-hero-top-left {
+  position: absolute;
+  left: 20px;
+  top: 18px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.r40-hero-quality-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 24px;
+  background: linear-gradient(180deg, #5cc5a0 0%, #2f8a70 100%);
+  border: 3.5px solid #4b232a;
+  border-radius: 26px 8px 26px 8px;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 240, 0.55),
+    inset 0 0 0 3px #f6d586,
+    0 5px 0 #215e4e,
+    0 8px 0 #4b232a,
+    0 11px 16px rgba(48, 22, 18, 0.34);
+  color: #fffef4;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  line-height: 1.05;
+  text-shadow: 0 2px 0 #1c5444, 1.5px 0 0 #1c5444, -1.5px 0 0 #1c5444;
+}
+
+.r40-hero-nameplate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 10px 18px;
+  width: 66px;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #fffaf0 0%, #f7e6c4 100%);
+  border: 3px solid #4b232a;
+  border-radius: 34px;
+  box-shadow: inset 0 3px 0 #ffffff, 0 5px 0 #c7a268, 0 8px 0 #4b232a, 0 12px 18px rgba(48, 22, 18, 0.32);
+}
+
+.r40-hero-name-crest {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffdd7c 0%, #ea9d32 100%);
+  border: 2.5px solid #4b232a;
+  color: #512921;
+  font-size: 22px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 240, 0.65);
+}
+
+.r40-hero-detail .r40-hero-nameplate>h1 {
+  position: static !important;
+  margin: 0;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-size: 32px !important;
+  font-weight: 800 !important;
+  letter-spacing: 5px;
+  line-height: 1.1;
+  color: #512921 !important;
+}
+
+.r40-hero-detail .partner-ui-dossier {
+  top: 24px !important;
+  right: 22px !important;
+  width: 88px !important;
+  height: 88px !important;
+  z-index: 6;
+  filter: drop-shadow(0 4px 6px rgba(48, 22, 18, 0.32));
+}
+
+.r40-hero-detail .partner-ui-portrait {
+  position: absolute !important;
+  left: 96px !important;
+  right: 30px !important;
+  top: 46px !important;
+  height: 888px !important;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 22px rgba(40, 20, 14, 0.32));
+}
+
+/* 左侧快捷栏：视觉等大 + 标签不压图标下半截 */
+.r40-hero-side-rail {
+  position: absolute;
+  left: 18px;
+  bottom: 422px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.r40-hero-side-btn {
+  width: 100px;
+  padding: 2px;
+  border: 0;
+  background: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.r40-hero-side-btn>img {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(48, 22, 18, 0.36));
+}
+
+.r40-hero-side-btn[data-value="heroes"]>img {
+  transform: scale(1.14);
+}
+
+.r40-hero-side-btn>span {
+  margin-top: -2px;
+  padding: 2px 14px;
+  background: #fff6e4;
+  border: 2.5px solid #4b232a;
+  border-radius: 14px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #512921;
+  box-shadow: 0 2px 0 #4b232a;
+  white-space: nowrap;
+}
+
+.r40-hero-side-btn:disabled {
+  filter: grayscale(0.75);
+  opacity: 0.55;
+}
+
+.r40-hero-ribbon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 342px;
+  height: 62px;
+  z-index: 6;
+  padding: 0 24px;
+  box-sizing: border-box;
+  background: linear-gradient(90deg, rgba(46, 26, 18, 0.84) 0%, rgba(56, 33, 22, 0.74) 50%, rgba(46, 26, 18, 0.86) 100%);
+  border-top: 2px solid rgba(246, 214, 152, 0.45);
+  border-bottom: 2px solid rgba(246, 214, 152, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.r40-hero-ability {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: #fff6dc;
+  text-shadow: 0 2px 3px rgba(32, 14, 10, 0.7);
+}
+
+.r40-hero-ability>span {
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffde8a;
+}
+
+.r40-hero-ability>b {
+  font-size: 34px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.r40-hero-detail .r40-hero-exp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+  border: 2.5px solid #f0cc85;
+  border-radius: 22px;
+  background: rgba(84, 48, 28, 0.9);
+  color: #fff8e4 !important;
+  cursor: pointer;
+}
+
+.r40-exp-badge {
+  padding: 2px 10px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffdd7c, #e59a2e);
+  border: 2px solid #4b232a;
+  color: #512921 !important;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.r40-hero-detail .r40-hero-exp-btn>b {
+  font-size: 23px;
+  font-weight: 800;
+  color: #fff8e4 !important;
+  text-shadow: 0 1.5px 2px rgba(32, 14, 10, 0.65);
+  font-variant-numeric: tabular-nums;
+}
+
+.r40-hero-exp-btn>i {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #87cf6e;
+  border: 2px solid #4b232a;
+  color: #fffef5;
+  font-style: normal;
+  font-size: 20px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+
+.r40-hero-detail .partner-ui-detail-stats.r40-hero-card {
+  position: absolute !important;
+  left: 18px !important;
+  right: 18px !important;
+  top: auto !important;
+  bottom: 132px !important;
+  height: 202px;
+  padding: 16px 20px !important;
+  box-sizing: border-box;
+  z-index: 6;
+  display: grid !important;
+  grid-template-columns: 1fr 208px !important;
+  align-items: center;
+  gap: 14px !important;
+  border: 3.5px solid #4b232a !important;
+  border-radius: 26px !important;
+  background: linear-gradient(180deg, #fffdf6 0%, #faeed4 100%) !important;
+  box-shadow: inset 0 4px 0 #ffffff, 0 5px 0 #c9a777, 0 8px 0 #4b232a !important;
+}
+
+.r40-hero-left-info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.r40-hero-lv-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 16px;
+  width: fit-content;
+  background: linear-gradient(90deg, #ffe7a4, #f8d483);
+  border: 2.5px solid #b58443;
+  border-radius: 18px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 245, 0.7);
+}
+
+.r40-hero-lv-row>b {
+  font-size: 27px;
+  font-weight: 800;
+  color: #512921;
+  font-variant-numeric: tabular-nums;
+}
+
+.r40-hero-stars {
+  display: inline-flex;
+  gap: 4px;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.r40-hero-stars i {
+  font-style: normal;
+  color: #b7a68a;
+  text-shadow: 0 1px 0 #fff7e2;
+}
+
+.r40-hero-stars i.on {
+  color: #f39b24;
+  text-shadow: 0 1.5px 0 #7a4212;
+}
+
+.r40-hero-stat-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #5c3728;
+  white-space: nowrap;
+}
+
+.r40-hero-stat-line>img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.r40-hero-stat-line>strong {
+  color: #27885c;
+  font-size: 26px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.r40-hero-post {
+  margin-left: 8px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  background: #ede0c6;
+  border: 1.5px solid #bfa172;
+  color: #7c5c3e;
+  font-style: normal;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.r40-hero-post.is-on {
+  background: #e3f5dd;
+  border-color: #7bb672;
+  color: #2c6d42;
+}
+
+.r40-hero-right-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.r40-hero-detail .partner-ui-upgrade {
+  width: 196px !important;
+  height: 80px !important;
+  min-height: 80px !important;
+  font-size: 35px !important;
+}
+
+.r40-hero-detail .partner-ten {
+  width: 176px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  background: linear-gradient(180deg, #3c6952, #2b4e3c) !important;
+  border: 2.5px solid #4b232a !important;
+  border-radius: 20px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #fff6dc !important;
+  font-size: 21px !important;
+  font-weight: 700 !important;
+}
+
+.r40-hero-detail .partner-ten>i {
+  position: static !important;
+  width: 22px !important;
+  height: 22px !important;
+  border: 2px solid #d9efbe;
+  border-radius: 50%;
+  font-size: 15px !important;
+  line-height: 18px !important;
+  display: grid;
+  place-items: center;
+  visibility: visible !important;
+  color: transparent !important;
+}
+
+.r40-hero-detail .partner-ten[aria-checked="true"]>i {
+  background: #77c663;
+  color: #fff !important;
+}
+
+.r40-hero-detail .partner-ten>span {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  font-size: 21px !important;
+  line-height: 1 !important;
+}
+
+.r40-hero-detail .partner-ten-condition {
+  font-size: 18px !important;
+  color: #7d5b44;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* 伙伴底栏 4 图标严格同一水平基线，高亮卡贴满底边不留缝 */
+.r40-hero-detail .r37-partner-subnav.r40-hero-subnav {
+  height: 122px !important;
+  padding: 0 18px !important;
+  background: linear-gradient(180deg, #fff6e2 0%, #eed7ae 100%) !important;
+  border-top: 3.5px solid #4b232a !important;
+  align-items: stretch !important;
+  justify-content: flex-end !important;
+  gap: 10px;
+}
+
+.r40-hero-detail .r40-hero-subnav .r40-subnav-back {
+  margin-right: auto;
+  width: 112px !important;
+}
+
+.r40-hero-detail .r40-hero-subnav button {
+  width: 132px !important;
+  height: 100% !important;
+  padding: 8px 0 6px !important;
+  box-sizing: border-box;
+  border-radius: 18px 18px 0 0;
+  justify-content: center !important;
+  gap: 4px !important;
+  font-size: 23px !important;
+  font-weight: 800 !important;
+  color: #5c3728 !important;
+}
+
+.r40-hero-detail .r40-hero-subnav button.is-current {
+  background: linear-gradient(180deg, #ffdf86 0%, #f3a93a 100%) !important;
+  border-left: 3px solid #4b232a !important;
+  border-right: 3px solid #4b232a !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: inset 0 4px 0 rgba(255, 255, 240, 0.58) !important;
+  filter: none !important;
+  color: #fffef5 !important;
+  text-shadow: 0 2px 0 #8f5016, 1.5px 0 0 #8f5016, -1.5px 0 0 #8f5016;
+}
+
+/* ── 15. 工坊页（33/34）：icon 错位修复 + 竹马建造按钮 + 清晰字号 ── */
+.stage-canvas .r28-exp-label {
+  font-size: 21px !important;
+  font-weight: 800 !important;
+  color: #fff8d6 !important;
+  text-shadow: 0 2px 0 #7a3b10, 1.5px 0 0 #7a3b10, -1.5px 0 0 #7a3b10 !important;
+}
+
+.stage-canvas .stage-header-income {
+  font-size: 26px !important;
+  font-weight: 800;
+  color: #512921;
+}
+
+.stage-canvas .r37-stage-icon .stage-icon-label {
+  margin-top: -6px !important;
+  padding: 2px 12px !important;
+  background: #fff6e4 !important;
+  border: 2.5px solid #4b232a !important;
+  border-radius: 14px !important;
+  color: #512921 !important;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 2px 0 #4b232a;
+}
+
+.stage-canvas .stage-unavailable {
+  background: #5c3a2b !important;
+  border: 2px solid #f2d49a;
+  color: #fff5dc !important;
+  border-radius: 12px !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+}
+
+.stage-canvas .stage-wheel-progress {
+  background: rgba(75, 35, 42, 0.88) !important;
+  border: 2px solid #f4d694 !important;
+  border-radius: 14px !important;
+  color: #fff7dc !important;
+  font-size: 23px !important;
+  font-weight: 800 !important;
+}
+
+.stage-node {
+  border: 3.5px solid #4b232a !important;
+  border-radius: 22px !important;
+  background: linear-gradient(180deg, #fffdf5 0%, #faeac9 100%) !important;
+  box-shadow: inset 0 3px 0 #ffffff, 0 5px 0 rgba(75, 35, 42, 0.25) !important;
+  color: #512921 !important;
+}
+
+.stage-node.is-current .stage-inline-action {
+  margin-top: 12px !important;
+  min-height: 118px !important;
+  padding: 8px 10px !important;
+  border-radius: 24px !important;
+}
+
+.stage-node.is-current .stage-inline-action b {
+  font-size: 38px !important;
+  line-height: 1.1;
+}
+
+.stage-node.is-current .stage-inline-action small {
+  font-size: 25px !important;
+  line-height: 1.25;
+}
+
+.stage-node.is-current .stage-inline-action .stage-insufficient {
+  font-size: 22px !important;
+  color: #a63322 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75) !important;
+}
+
+.stage-canvas .stage-auto {
+  background: linear-gradient(180deg, #3c6952, #2b4e3c) !important;
+  border: 3px solid #4b232a !important;
+  border-radius: 24px !important;
+  padding: 0 16px !important;
+  font-size: 23px !important;
+  font-weight: 700 !important;
+  color: #fff6dc !important;
+}
+
+.stage-bottom-bar-bg {
+  border-top: 4.5px solid #4b232a !important;
+}
+
+.r37-stage-nav {
+  font-weight: 800 !important;
+  color: #512921 !important;
+}
+
+/* ── 16. 月旦评与晋升奖励（25/26/27） ── */
+.r35-button {
+  min-height: 84px !important;
+  padding: 10px 28px !important;
+  font-size: 30px !important;
+}
+
+/* ── 17. 对白框（20-23）：跳过本段在美食摊避开顶栏铜币余额 ── */
+#stage.shop .narrative-overlay.dialogue-positioned>.narrative-skip {
+  top: 108px !important;
+  right: 22px !important;
+  min-height: 64px !important;
+  padding: 8px 22px !important;
+  font-size: 24px !important;
+}
+
+.narrative-overlay.dialogue-positioned>.narrative-skip {
+  min-height: 66px !important;
+  padding: 8px 22px !important;
+  font-size: 24px !important;
+}
+
+.narrative-overlay.dialogue-positioned>.narrative-card {
+  border: 3.5px solid #4b232a !important;
+  box-shadow: inset 0 4px 0 #ffffff, 0 6px 0 #c9a777, 0 10px 0 #4b232a, 0 14px 26px rgba(36, 21, 14, 0.35) !important;
+  color: #512921 !important;
+}
+
+.narrative-overlay.dialogue-positioned .narrative-heading {
+  border: 3px solid #4b232a !important;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 240, 0.65), 0 4px 0 #b87424 !important;
+  color: #512921 !important;
+}
+
+/* ── 18. 古风关卡地图（36）与收购谈判（37/38） ── */
+.wmap-node-body {
+  border: 3.5px solid #4b232a !important;
+  border-radius: 26px !important;
+  background: linear-gradient(180deg, #fffdf6 0%, #faebd0 100%) !important;
+  box-shadow: inset 0 4px 0 #ffffff, 0 6px 0 #c9a777, 0 9px 0 #4b232a !important;
+}
+
+.wmap-node.is-locked .wmap-node-body {
+  padding-bottom: 34px !important;
+}
+
+.wmap-node.is-locked .wmap-lock {
+  position: absolute !important;
+  top: auto !important;
+  bottom: -20px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  padding: 6px 22px !important;
+  background: #5a3426 !important;
+  border: 2.5px solid #4b232a !important;
+  border-radius: 16px !important;
+  color: #fff6dc !important;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  box-shadow: 0 3px 0 rgba(75, 35, 42, 0.35) !important;
+  white-space: nowrap !important;
+  z-index: 4;
+}
+
+.wmap-topbar-left,
+.wmap-topbar-right {
+  border: 3px solid #4b232a !important;
+  border-radius: 18px !important;
+  background: #fff8e6f2 !important;
+  color: #512921 !important;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #c9a777, 0 6px 0 #4b232a;
+}
+
+.wmap-back.r37-wmap-back {
+  border: 3.5px solid #4b232a !important;
+  background: linear-gradient(180deg, #fffcf2 0%, #f5e2c0 100%) !important;
+  color: #512921 !important;
+  font-weight: 800 !important;
+  box-shadow: inset 0 3px 0 #ffffff, 0 5px 0 #c9a777, 0 8px 0 #4b232a;
+}
+
+.acq30-effect {
+  background: rgba(56, 32, 22, 0.82) !important;
+  border: 2px solid #f0d090;
+  border-radius: 14px;
+  color: #fff6dc !important;
+  font-weight: 700;
+}
+
+.acq30-action.r41-acq-back {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}

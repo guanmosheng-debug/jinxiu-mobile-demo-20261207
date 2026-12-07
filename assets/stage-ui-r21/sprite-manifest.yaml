@@ -1,0 +1,442 @@
+﻿screen: 17-stage-workshop
+source_page: assets/pages/17-stage-workshop-v2.png
+background_clean: assets/sprites/screens-slices/17-stage-workshop/stage-workshop-bg-clean.png
+count: 28
+items:
+- id: stage-top-progress-header
+  screen: 17-stage-workshop
+  source_page: assets/pages/17-stage-workshop-v2.png
+  label: 顶部关卡总进度看板（掌柜头像+收入提升+第15关进度条）
+  file: assets/sprites/screens-slices/17-stage-workshop/stage-top-progress-header.png
+  bbox_1024x1536:
+    x: 10
+    y: 6
+    width: 486
+    height: 124
+  bbox_750x1334:
+    x: 7.3
+    y: 5.2
+    width: 356
+    height: 107.7
+  output_size:
+    width: 486
+    height: 124
+  transparent_cutout: true
+- id: stage-currency-exp-pill
+  screen: 17-stage-workshop
+  source_page: assets/pages/17-stage-workshop-v2.png
+  label: 顶栏经验货币胶囊（经验79.02亿+）
+  file: assets/sprites/screens-slices/17-stage-workshop/stage-currency-exp-pill.png
+  bbox_1024x1536:
+    x: 506
+    y: 8
+    width: 262
+    height: 46
+  bbox_750x1334:
+    x: 370.6
+    y: 6.9
+    width: 191.9
+    height: 40
+  output_size:
+    width: 262
+    height: 46
+  transparent_cutout: true
+- id: stage-currency-copper-pill
+  screen: 17-stage-workshop
+  source_page: assets/pages/17-stage-workshop-v2.png
+  label: 顶栏铜币货币胶囊（铜币382.4兆+）
+  file: assets/sprites/screens-slices/17-stage-workshop/stage-currency-copper-pill.png
+  bbox_1024x1536:
+    x: 506
+    y: 56
+    width: 262
+    height: 50
+  bbox_750x1334:
+    x: 370.6
+    y: 48.6
+    width: 191.9
+    height: 43.4
+  output_size:
+    width: 262
+    height: 50
+  transparent_cutout: true
+- id: stage-btn-map
+  screen: 17-stage-workshop
+  source_page: assets/pages/17-stage-workshop-v2.png
+  label: 左上地图入口圆钮（古风舆图卷轴）
+  file: assets/sprites/screens-slices/17-stage-workshop/stage-btn-map.png
+  bbox_1024x1536:
+    x: 10
+    y: 132
+    width: 104
+    height: 106
+  bbox_750x1334:
+    x: 7.3
+    y: 114.6
+    width: 76.2
+    height: 92.1
+  output_size:
+    width: 104
+    height: 106
+  transparent_cutout: true
+- id: stage-partner-buff-card
+  screen: 17-stage-workshop
+  source_page: assets/pages/17-stage-workshop-v2.png
+  label: 左中伙伴加成竖卡（唐沫白头像+消耗减少-28%+产出增加+10%）
+  file: assets/sprites/screens-slices/17-stage-workshop/stage-partner-buff-card.png
+  bbox_1024x1536:
+    x: 8
+    y: 248
+    width: 118
+    height: 260
+  bbox_750x1334:
+    x: 5.9
+    y: 215.4
+    width: 86.4
+    height: 225.8
+  output_size:
+    width: 118
+    height: 260
+  transparent_cutout: true
+- id: stage-exp-chest-top-right
+  screen: 17-stage-workshop
+  source_page: assets/pages/17-stage-workshop-v2.png
+  label: 右上经验百宝箱（经验+90.87万↑）
+  file: assets/sprites/screens-slices/17-stage-workshop/stage-exp-chest-top-right.png
+  bbox_1024x1536:
+    x: 844
+    y: 10
+    width: 152
+    height: 122
+  bbox_750x1334:
+    x: 618.2
+    y: 8.7
+    width: 111.3
+    height: 106
+  output_size:
+    width: 152
+    height: 122
+  transparent_cutout: true
+- id: stage-btn-cheer
+  screen: 17-stage-workshop
+  source_page: assets/pages/17-stage-workshop-v2.png
+  label: 右侧功能按钮1·激励（古风执扇美人+红点）
+  file: assets/sprites/screens-slices/17-stage-workshop/stage-btn-cheer.png
+  bbox_1024x1536:
+    x: 864
+    y: 140
+    width: 118
+    height: 136
+  bbox_750x1334:
+    x: 632.8
+    y: 121.6
+    width: 86.4
+    height: 118.1
+  output_size:
+    width: 118
+    height: 136
+  transparent_cutout: true
+- id: stage-btn-urgent-order
+  screen: 17-stage-workshop
+  source_page: assets/pages/17-stage-workshop-v2.png
+  label: 右侧功能按钮2·紧急订单（古风账册文书）
+  file: assets/sprites/screens-slices/17-stage-workshop/stage-btn-urgent-order.png
+  bbox_1024x1536:
+    x: 862
+    y: 284
+    width: 122
+    height: 120
+  bbox_750x1334:
+    x: 631.3
+    y: 246.7
+    width: 89.4
+    height: 104.2
+  output_size:
+    width: 122
+    height: 120
+  transparent_cutout: true
+- id: stage-btn-free-funds
+  screen: 17-stage-workshop
+  source_page: assets/pages/17-stage-workshop-v2.png
+  label: 右侧功能按钮3·免费资金（聚宝金元宝盆+角标5）
+  file: assets/sprites/screens-slices/17-stage-workshop/stage-btn-free-funds.png
+  bbox_1024x1536:
+    x: 862
+    y: 408
+    width: 122
+    height: 138
+  bbox_750x1334:
+    x: 631.3
+    y: 354.3
+    width: 89.4
+    height: 119.9
+  output_size:
+    width: 122
+    height: 138
+  transparent_cutout: true
+- id: stage-btn-auto-host
+  screen: 17-stage-workshop
+  source_page: assets/pages/17-stage-workshop-v2.png
+  label: 右下研发托管按钮（古风小书童+红点）
+  file: assets/sprites/screens-slices/17-stage-workshop/stage-btn-auto-host.png
+  bbox_1024x1536:
+    x: 854
+    y: 1150
+    width: 134
+    height: 140
+  bbox_750x1334:
+    x: 625.5
+    y: 998.8
+    width: 98.1
+    height: 121.6
+  output_size:
+    width: 134
+    height: 140
+  transparent_cutout: true
+- id: stage-node-01-tag
+  screen: 17-stage-workshop
+  source_page: assets/pages/17-stage-workshop-v2.png
+  label: 工位①铭牌与满格进度条（① 清泉选料·左上起点）
+  file: assets/sprites/screens-slices/17-stage-workshop/stage-node-01-tag.png
+  bbox_1024x1536:
+    x: 128
+    y: 418
+    width: 198
+    height: 82
+  bbox_750x1334:
+    x: 93.8
+    y: 363
+    width: 145
+    height: 71.2
+  output_size:
+    width: 198
+    height: 82
+  transparent_cutout: true
+- id: stage-node-02-tag
+  screen: 17-stage-workshop
+  source_page: assets/pages/17-stage-workshop-v2.png
+  label: 工位②铭牌与满格进度条（② 水力石磨·左下）
+  file: assets/sprites/screens-slices/17-stage-workshop/stage-node-02-tag.png
+  bbox_1024x1536:
+    x: 68
+    y: 792
+    width: 198
+    height: 82
+  bbox_750x1334:
+    x: 49.8
+    y: 687.8
+    width: 145
+    height: 71.2
+  output_size:
+    width: 198
+    height: 82
+  transparent_cutout: true
+- id: stage-node-03-tag
+  screen: 17-stage-workshop
+  source_page: assets/pages/17-stage-workshop-v2.png
+  label: 工位③当前研发铭牌（③ 铜釜熬汤·正下）
+  file: assets/sprites/screens-slices/17-stage-workshop/stage-node-03-tag.png
+  bbox_1024x1536:
+    x: 408
+    y: 1098
+    width: 198
+    height: 54
+  bbox_750x1334:
+    x: 298.8
+    y: 953.6
+    width: 145
+    height: 46.9
+  output_size:
+    width: 198
+    height: 54
+  transparent_cutout: true
+- id: stage-node-04-tag
+  screen: 17-stage-workshop
+  source_page: assets/pages/17-stage-workshop-v2.png
+  label: 工位④铭牌与进度槽（④ 寒潭冰镇 0/120·右下）
+  file: assets/sprites/screens-slices/17-stage-workshop/stage-node-04-tag.png
+  bbox_1024x1536:
+    x: 748
+    y: 948
+    width: 198
+    height: 84
+  bbox_750x1334:
+    x: 547.9
+    y: 823.3
+    width: 145
+    height: 73
+  output_size:
+    width: 198
+    height: 84
+  transparent_cutout: true
+- id: stage-node-05-tag
+  screen: 17-stage-workshop
+  source_page: assets/pages/17-stage-workshop-v2.png
+  label: 工位⑤铭牌与进度槽（⑤ 泥封打包 0/120·右上终点）
+  file: assets/sprites/screens-slices/17-stage-workshop/stage-node-05-tag.png
+  bbox_1024x1536:
+    x: 660
+    y: 416
+    width: 200
+    height: 82
+  bbox_750x1334:
+    x: 483.4
+    y: 361.3
+    width: 146.5
+    height: 71.2
+  output_size:
+    width: 200
+    height: 82
+  transparent_cutout: true
+- id: stage-rnd-ladle-bubble
+  screen: 17-stage-workshop
+  source_page: assets/pages/17-stage-workshop-v2.png
+  label: 当前研发工位上方古风木勺气泡
+  file: assets/sprites/screens-slices/17-stage-workshop/stage-rnd-ladle-bubble.png
+  bbox_1024x1536:
+    x: 448
+    y: 796
+    width: 108
+    height: 96
+  bbox_750x1334:
+    x: 328.1
+    y: 691.3
+    width: 79.1
+    height: 83.4
+  output_size:
+    width: 108
+    height: 96
+  transparent_cutout: true
+- id: stage-rnd-waterwheel-ring
+  screen: 17-stage-workshop
+  source_page: assets/pages/17-stage-workshop-v2.png
+  label: 研发左侧古风鎏金水车进度环（68/120）
+  file: assets/sprites/screens-slices/17-stage-workshop/stage-rnd-waterwheel-ring.png
+  bbox_1024x1536:
+    x: 264
+    y: 1122
+    width: 142
+    height: 142
+  bbox_750x1334:
+    x: 193.4
+    y: 974.4
+    width: 104
+    height: 123.3
+  output_size:
+    width: 142
+    height: 142
+  transparent_cutout: true
+- id: stage-rnd-main-button
+  screen: 17-stage-workshop
+  source_page: assets/pages/17-stage-workshop-v2.png
+  label: 研发主按钮（海棠折肩卷云青瓷牌·研发 5101亿铜币）
+  file: assets/sprites/screens-slices/17-stage-workshop/stage-rnd-main-button.png
+  bbox_1024x1536:
+    x: 396
+    y: 1148
+    width: 224
+    height: 110
+  bbox_750x1334:
+    x: 290
+    y: 997
+    width: 164.1
+    height: 95.5
+  output_size:
+    width: 224
+    height: 110
+  transparent_cutout: true
+- id: stage-rnd-bonus-seal-40
+  screen: 17-stage-workshop
+  source_page: assets/pages/17-stage-workshop-v2.png
+  label: 研发右侧朱砂描金祥云圆章（加成 40%）
+  file: assets/sprites/screens-slices/17-stage-workshop/stage-rnd-bonus-seal-40.png
+  bbox_1024x1536:
+    x: 616
+    y: 1132
+    width: 128
+    height: 132
+  bbox_750x1334:
+    x: 451.2
+    y: 983.1
+    width: 93.8
+    height: 114.6
+  output_size:
+    width: 128
+    height: 132
+  transparent_cutout: true
+- id: stage-rnd-auto-toggle-pill
+  screen: 17-stage-workshop
+  source_page: assets/pages/17-stage-workshop-v2.png
+  label: 自动研发深青绿勾选胶囊（✔ 自动研发）
+  file: assets/sprites/screens-slices/17-stage-workshop/stage-rnd-auto-toggle-pill.png
+  bbox_1024x1536:
+    x: 414
+    y: 1262
+    width: 186
+    height: 52
+  bbox_750x1334:
+    x: 303.2
+    y: 1096
+    width: 136.2
+    height: 45.2
+  output_size:
+    width: 186
+    height: 52
+  transparent_cutout: true
+- id: stage-task-bar-strip
+  screen: 17-stage-workshop
+  source_page: assets/pages/17-stage-workshop-v2.png
+  label: 左下角等级任务进度条（双轴朱红描金卷轴+等级达到43级 42/43）
+  file: assets/sprites/screens-slices/17-stage-workshop/stage-task-bar-strip.png
+  bbox_1024x1536:
+    x: 12
+    y: 1244
+    width: 368
+    height: 70
+  bbox_750x1334:
+    x: 8.8
+    y: 1080.4
+    width: 269.5
+    height: 60.8
+  output_size:
+    width: 368
+    height: 70
+  transparent_cutout: true
+- id: stage-chat-panel
+  screen: 17-stage-workshop
+  source_page: assets/pages/17-stage-workshop-v2.png
+  label: 左下角半透明商帮聊天框
+  file: assets/sprites/screens-slices/17-stage-workshop/stage-chat-panel.png
+  bbox_1024x1536:
+    x: 12
+    y: 1316
+    width: 368
+    height: 64
+  bbox_750x1334:
+    x: 8.8
+    y: 1142.9
+    width: 269.5
+    height: 55.6
+  output_size:
+    width: 368
+    height: 64
+  transparent_cutout: true
+- id: stage-bottom-nav-bar
+  screen: 17-stage-workshop
+  source_page: assets/pages/17-stage-workshop-v2.png
+  label: 底部六大主模块导航栏整条（百货/商业街/关卡/伙伴/贤才阁/背包）
+  file: assets/sprites/screens-slices/17-stage-workshop/stage-bottom-nav-bar.png
+  bbox_1024x1536:
+    x: 0
+    y: 1380
+    width: 1024
+    height: 156
+  bbox_750x1334:
+    x: 0
+    y: 1198.5
+    width: 750
+    height: 135.5
+  output_size:
+    width: 1024
+    height: 156
+  transparent_cutout: false

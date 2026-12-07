@@ -1,0 +1,14 @@
+/* Developer acceptance controls; existing game art stays unchanged. */
+#acceptanceOpen{margin-left:6px;background:#315b62!important;color:#fff!important;border:1px solid #7babb0!important;border-radius:7px;padding:9px 12px;font:600 13px "Microsoft YaHei",sans-serif}
+body.acceptance-active{padding-top:0}body.acceptance-active.gm-tools-visible{padding-top:56px}body.acceptance-active #review,body.acceptance-active #debugTools{display:none}
+#acceptanceBar{position:fixed;inset:0 0 auto;height:56px;z-index:2147483000;display:flex;align-items:center;gap:6px;padding:6px 8px;background:#213e43;color:#fff;box-shadow:0 2px 10px #0005;font:13px "Microsoft YaHei",sans-serif}
+#acceptanceBar>span{flex:1;min-width:0;display:grid;gap:3px}#acceptanceBar small{font-size:10px;color:#bcdadd}#acceptanceBar b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+#acceptanceBar button,#acceptanceBar a{flex-shrink:0;display:grid;place-items:center;height:40px;min-width:42px;padding:0 8px;border:1px solid #81a5a9;border-radius:7px;background:#355c62;color:#fff;text-decoration:none;font:inherit}#acceptanceBar button:disabled{opacity:.5}
+#acceptanceNotice{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;line-height:1.2;color:#bcdadd}#acceptanceMenu [data-accept-error]{color:#9c3232}
+body.acceptance-loading #stage{visibility:hidden;pointer-events:none}
+#acceptanceMenu{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:20px;border:1px solid #8aa6a9;border-radius:14px;background:#f4f8f8;color:#203f43;font:14px/1.6 "Microsoft YaHei",sans-serif;box-shadow:0 12px 50px #0007}
+#acceptanceMenu::backdrop{background:#12252ac9}#acceptanceMenu header{display:flex;align-items:center;justify-content:space-between;gap:12px}#acceptanceMenu h2{margin:0;font-size:23px}#acceptanceMenu header button{width:38px;height:38px;border:0;border-radius:8px;background:#e1eded;color:#203f43;font-size:25px}#acceptanceMenu p{margin:12px 0;color:#4c6669}
+.acceptance-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.acceptance-case{display:grid;gap:5px;padding:13px;border:1px solid #c0d2d4;border-radius:10px;background:#fff;color:#20474b;text-decoration:none}.acceptance-case b{font-size:15px}.acceptance-case small{font-size:12px;line-height:1.6;color:#597174}.acceptance-case:hover{border-color:#327681;background:#eef8f8}.acceptance-case[aria-disabled=true]{opacity:.48;background:#e8ecec}.acceptance-foot{font-size:12px}
+@media(max-width:480px){#acceptanceMenu{padding:14px}.acceptance-cases{grid-template-columns:1fr}.acceptance-case{padding:11px}}
+
+body.acceptance-active:not(.gm-tools-visible) #acceptanceBar{display:none}
