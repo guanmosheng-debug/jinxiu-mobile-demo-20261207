@@ -7,35 +7,35 @@
   const PREF_KEY = 'jinxiu.r46.audioMuted';
 
   const BGM_FILES = {
-    market: BASE + 'BGM_100.wav',
-    beauty: BASE + 'BGM_BeautyScene.wav',
-    stall: BASE + 'BGM_Restaurant.wav',
-    workshop: BASE + 'BGM_Chapter.wav',
-    tension: BASE + 'BGM_Fight.wav',
+    market: BASE + 'BGM_100.m4a',
+    beauty: BASE + 'BGM_BeautyScene.m4a',
+    stall: BASE + 'BGM_Restaurant.m4a',
+    workshop: BASE + 'BGM_Chapter.m4a',
+    tension: BASE + 'BGM_Fight.m4a',
   };
 
   const SFX_FILES = {
-    click: BASE + 'Audio_m61c3.wav',
-    paper: BASE + 'CommonPaperOpen.wav',
-    gate: BASE + '1OpenDoor.wav',
-    renovate: BASE + '24BuildShop.wav',
-    openShop: BASE + '80OpenShop.wav',
-    bbq: BASE + '14Barbecue1.wav',
-    drink: BASE + '20Drink.wav',
-    fry: BASE + '16Fry1.wav',
-    bake: BASE + '20burning.wav',
-    cookReady: BASE + '21CookFinished.wav',
-    coin: BASE + '22OrderIncome.wav',
-    itemFly: BASE + '3CommonItemFly.wav',
-    upgrade: BASE + '4CommonLvUp.wav',
-    unlockBiz: BASE + '25UnlockBusiness.wav',
-    deploy: BASE + '9DeployPartners.wav',
-    claim: BASE + '2CommonResult.wav',
-    promote: BASE + '69NextClass.wav',
-    build: BASE + 'hammer.wav',
-    cheer: BASE + 'btnReadyForFight.wav',
-    clash: BASE + '23battle.wav',
-    victory: BASE + '34CommonBattleWin.wav',
+    click: BASE + 'Audio_m61c3.m4a',
+    paper: BASE + 'CommonPaperOpen.m4a',
+    gate: BASE + '1OpenDoor.m4a',
+    renovate: BASE + '24BuildShop.m4a',
+    openShop: BASE + '80OpenShop.m4a',
+    bbq: BASE + '14Barbecue1.m4a',
+    drink: BASE + '20Drink.m4a',
+    fry: BASE + '16Fry1.m4a',
+    bake: BASE + '20burning.m4a',
+    cookReady: BASE + '21CookFinished.m4a',
+    coin: BASE + '22OrderIncome.m4a',
+    itemFly: BASE + '3CommonItemFly.m4a',
+    upgrade: BASE + '4CommonLvUp.m4a',
+    unlockBiz: BASE + '25UnlockBusiness.m4a',
+    deploy: BASE + '9DeployPartners.m4a',
+    claim: BASE + '2CommonResult.m4a',
+    promote: BASE + '69NextClass.m4a',
+    build: BASE + 'hammer.m4a',
+    cheer: BASE + 'btnReadyForFight.m4a',
+    clash: BASE + '23battle.m4a',
+    victory: BASE + '34CommonBattleWin.m4a',
   };
 
   let muted = false;
@@ -150,7 +150,7 @@
     unlocked = true;
     const ctx = ensureCtx();
     if (ctx && first) {
-      for (const key of Object.keys(SFX_FILES)) decodeKey(key);
+      if (!document.body.classList.contains('mobile-share')) for (const key of Object.keys(SFX_FILES)) decodeKey(key);
     }
     if (first && currentTrack && !muted) playBgm(currentTrack, true);
   }
@@ -353,7 +353,7 @@
     }, true);
   }
 
-  preloadAllSfx();
+  if (!document.body.classList.contains('mobile-share')) preloadAllSfx();
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => { mountToggle(); bindGlobalUnlock(); hookGameActions(); }, { once: true });
   } else {

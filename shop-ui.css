@@ -22,7 +22,7 @@
 .stall-cook-track{position:absolute;left:0;right:0;bottom:-10px;height:7px;border-radius:6px;background:#60462d;overflow:hidden}
 .stall-cook-track>b{display:block;height:100%;background:linear-gradient(#ffefaf,#f8c654)}
 .stall-expand>span{inset:0;font-size:35px}
-#stage .guided{box-shadow:0 0 0 4px #fff5bc,0 0 22px 8px #ffc940!important;outline:4px solid #ffdc58!important;filter:none!important;animation:guidepulse .65s infinite alternate}
+#stage .guided{box-shadow:0 0 0 4px #b4f8ff,0 0 22px 8px #00c8ff!important;outline:4px solid #00e5ff!important;filter:none!important;animation:guidepulse .65s infinite alternate}
 .build-progress{position:absolute;top:149px;left:45px;right:45px;height:23px;border:3px solid #946d3e;border-radius:15px;background:#e8dac2;overflow:hidden}
 .build-progress i{display:block;height:100%;background:linear-gradient(#fce89f,#dba54d)}
 

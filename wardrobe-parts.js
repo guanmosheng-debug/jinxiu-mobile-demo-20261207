@@ -209,8 +209,12 @@
       }
     }
   }
-  if (typeof requestIdleCallback === 'function') requestIdleCallback(warmCache);
-  else setTimeout(warmCache, 60);
+  // Mobile first visits load only the selected outfit. Loading every HD outfit
+  // at startup competes with the currently visible scene on slow connections.
+  if (!document.body.classList.contains('mobile-share')) {
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(warmCache);
+    else setTimeout(warmCache, 60);
+  }
 
   function buildLayerList(cfg) {
     const c = normalizeR38(cfg);

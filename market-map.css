@@ -16,6 +16,8 @@
 .market-sprites{position:absolute;inset:0;pointer-events:none}
 .market-sprite{position:absolute;display:block;width:245px;padding:0;border:0;background:none;transform-origin:var(--anchor-x) var(--anchor-y);transform:translate(calc(-1 * var(--anchor-x)),calc(-1 * var(--anchor-y))) scale(var(--market-scale));color:#65452d;cursor:pointer;pointer-events:auto;touch-action:none}
 .market-sprite>img{width:100%;display:block;pointer-events:none}
+/* Keep the first teaching action reachable while its 768x658 art downloads. */
+.market-primary{aspect-ratio:768 / 658}
 .market-sprite:hover>img{filter:brightness(1.05)}
 .market-sprite:focus-visible{outline:5px solid #ffc755;outline-offset:5px;border-radius:12px}
 .market-shop-title{position:absolute;transform:translateX(-50%);z-index:30;background:#fff6dfed;border:2px solid #b79766;border-radius:22px;white-space:nowrap;padding:6px 18px;font-size:23px;box-shadow:0 3px 8px #3c382b30;pointer-events:none}

@@ -1,6 +1,10 @@
 (function(root){'use strict';
 // Developer acceptance fixtures only. No normal-save reads or writes.
 const cases=[
+ {id:'task-upgrade-30',title:'30级任务 · 前往升级',note:'客人仍要酸梅汤；点击“美食摊达到30级”的任务条后，小手应指向升级按钮。'},
+ {id:'order-soup',title:'订单优先 · 酸梅汤引导',note:'主线已可领奖，但客人仍需要酸梅汤；检查制作、等待、交付后才回到主线。'},
+ {id:'mainline-upgrade',title:'升级引导蓝框与XSLG小手',note:'直达首次升级；检查蓝色引导轮廓、金色手指和点击扩散。'},
+ {id:'mainline',title:'主线任务与点击小手',note:'从进入坊市开始，检查阶段目标、小手指向、制作等待，以及主线前往和领奖衔接。'},
  {id:'opening',number:1,title:'开场视频',note:'直接播放当前采用的 v10 原片；可播放、暂停、拖动和跳过。'},
  {id:'wardrobe',number:2,title:'古风高定换装（6槽位）',note:'直接进入r38/r40六槽位分部位古风换装，验收3★—6★华服与风雅值加成。'},
  {id:'gate',number:3,title:'推开大门',note:'从关门状态开始，点击开门查看完整演出。'},
@@ -28,6 +32,17 @@ function storyState(s,unread=[]){s.storyFlow={version:1,pagingVersion:2,read:roo
 function clean(s,point){const M=root.RecoveryModel,mod=M.modules.init(s);delete mod.onboarding;s.guide=0;s.delay=0;s.business=false;mod.screens=[];const now=Math.floor(Date.now()/1000),delta=now-(mod.clock||now);mod.clock=now;if(mod.target?.info)for(const key of ['show_time','end_time'])if(Number.isFinite(mod.target.info[key]))mod.target.info[key]+=delta;s.acceptance={id:point,simulation:true,preparedAt:new Date().toISOString()};storyState(s);return s;}
 async function build(point){
  const M=root.RecoveryModel;
+ if(point==='task-upgrade-30'){
+  const s=await build('order-soup');s.acceptance.id=point;
+  Object.assign(s,{level:29,task:800,claimed:[1,200,300,400,500,600,700],money:100000,sold:12});return s;
+ }
+ if(point==='order-soup'){
+  const s=clean(M.fresh(),point),goods=100102;
+  Object.assign(s,{name:'验收东家',signed:true,wardrobeConfirmed:true,gateOpened:true,renovated:true,open:true,phase:'shop',level:20,unlocked:[100101,100102],upgradeVisible:true,task:500,claimed:[1,200,300,400],sold:6,money:1000,inventory:{},cooking:{},sales:[],orders:[{id:900607,pos:0,type:1,customer:0,arrive:0,needs:[{goods,count:1,finish:0,reserved:0}],done:false}],seq:900608,uiPreferences:{mainlineGuide:{version:1,started:true,done:true}}});
+  return s;
+ }
+ if(point==='mainline-upgrade')return fixture('mainline-upgrade-r58');
+ if(point==='mainline'){const s=clean(M.fresh(),point);Object.assign(s,{name:'验收东家',signed:true,wardrobeConfirmed:true,gateOpened:true,phase:'map',guide:1001});storyState(s,root.StoryFlow.units.filter(u=>u.id==='B01.renovate'||u.id==='B01.open'||u.id.startsWith('B02.')).map(u=>u.id));return s;}
  if(point==='opening'){const s=clean(M.fresh(),point);s.name='验收东家';return s;}
  if(point==='wardrobe'){const s=clean(M.fresh(),point);s.name='沈见月';s.signed=true;s.phase='wardrobe';return s;}
  if(point==='negotiation'){const s=clean(root.GMPanel.build(3200,'沈见月'),point);s.money=Math.max(s.money,25000);M.modules.init(s).screens=[{name:'negotiation'}];return s;}

@@ -1,0 +1,465 @@
+{
+  "schema": 2,
+  "phase": "shop",
+  "story": 0,
+  "name": "引导验收",
+  "signed": true,
+  "wardrobeConfirmed": true,
+  "gateOpened": true,
+  "renovated": true,
+  "open": true,
+  "money": 156,
+  "jade": 0,
+  "exp": 0,
+  "level": 1,
+  "unlocked": [
+    100101
+  ],
+  "task": 1,
+  "claimed": [],
+  "sold": 3,
+  "orders": [
+    {
+      "id": 900607,
+      "pos": 0,
+      "type": 1,
+      "customer": 0,
+      "arrive": 0,
+      "needs": [
+        {
+          "goods": 100101,
+          "count": 1,
+          "finish": 1,
+          "reserved": 0
+        }
+      ],
+      "done": true,
+      "feedbackRemaining": 0.14999999999999997,
+      "departureRemaining": 0.35
+    },
+    {
+      "id": 900608,
+      "pos": 1,
+      "type": 1,
+      "customer": 1,
+      "arrive": 0,
+      "needs": [
+        {
+          "goods": 100101,
+          "count": 1,
+          "finish": 1,
+          "reserved": 0
+        }
+      ],
+      "done": true,
+      "feedbackRemaining": 0.44999999999999996,
+      "departureRemaining": 0.35
+    },
+    {
+      "id": 900609,
+      "pos": 2,
+      "type": 1,
+      "customer": 2,
+      "arrive": 0,
+      "needs": [
+        {
+          "goods": 100101,
+          "count": 1,
+          "finish": 1,
+          "reserved": 0
+        }
+      ],
+      "done": true,
+      "feedbackRemaining": 1.0499999999999998,
+      "departureRemaining": 0.35
+    }
+  ],
+  "batch": 1,
+  "seq": 900610,
+  "inventory": {
+    "100101": 2
+  },
+  "cooking": {},
+  "sales": [],
+  "settled": [
+    "sale-22",
+    "sale-27",
+    "sale-32"
+  ],
+  "ledger": [
+    {
+      "seq": 1,
+      "item": 101000,
+      "amount": -50,
+      "origin": "store.1001.build"
+    },
+    {
+      "seq": 2,
+      "item": 101000,
+      "amount": 1,
+      "origin": "online.income"
+    },
+    {
+      "seq": 3,
+      "item": 101000,
+      "amount": 1,
+      "origin": "online.income"
+    },
+    {
+      "seq": 4,
+      "item": 101000,
+      "amount": 1,
+      "origin": "online.income"
+    },
+    {
+      "seq": 5,
+      "item": 101000,
+      "amount": 1,
+      "origin": "online.income"
+    },
+    {
+      "seq": 6,
+      "item": 101000,
+      "amount": 1,
+      "origin": "online.income"
+    },
+    {
+      "seq": 7,
+      "item": 101000,
+      "amount": 50,
+      "origin": "sale-22"
+    },
+    {
+      "seq": 8,
+      "item": 101000,
+      "amount": 50,
+      "origin": "sale-27"
+    },
+    {
+      "seq": 9,
+      "item": 101000,
+      "amount": 50,
+      "origin": "sale-32"
+    },
+    {
+      "seq": 10,
+      "item": 101000,
+      "amount": 1,
+      "origin": "online.income"
+    }
+  ],
+  "events": [
+    {
+      "sequence": 1,
+      "action": "contract.signed",
+      "ring": "T06",
+      "name": "引导验收"
+    },
+    {
+      "sequence": 2,
+      "action": "appearance.confirmed",
+      "ring": "T09"
+    },
+    {
+      "sequence": 3,
+      "action": "story.started",
+      "unit": "A03.departure"
+    },
+    {
+      "sequence": 4,
+      "action": "story.completed",
+      "unit": "A03.departure",
+      "skipped": false
+    },
+    {
+      "sequence": 5,
+      "action": "gate.opened",
+      "ring": "T10"
+    },
+    {
+      "sequence": 6,
+      "action": "story.started",
+      "unit": "B01.welcome"
+    },
+    {
+      "sequence": 7,
+      "action": "story.completed",
+      "unit": "B01.welcome",
+      "skipped": false
+    },
+    {
+      "sequence": 8,
+      "action": "story.started",
+      "unit": "B01.renovate"
+    },
+    {
+      "sequence": 9,
+      "action": "story.completed",
+      "unit": "B01.renovate",
+      "skipped": false
+    },
+    {
+      "sequence": 10,
+      "action": "store.renovated",
+      "ring": "T14",
+      "storeId": 1001
+    },
+    {
+      "sequence": 11,
+      "action": "story.started",
+      "unit": "B01.open"
+    },
+    {
+      "sequence": 12,
+      "action": "story.completed",
+      "unit": "B01.open",
+      "skipped": false
+    },
+    {
+      "sequence": 13,
+      "action": "orders.batch",
+      "ring": "T16",
+      "batch": 1,
+      "ids": [
+        900607,
+        900608,
+        900609
+      ]
+    },
+    {
+      "sequence": 14,
+      "action": "store.opened",
+      "ring": "T15",
+      "storeId": 1001
+    },
+    {
+      "sequence": 15,
+      "action": "story.started",
+      "unit": "B02.arrival"
+    },
+    {
+      "sequence": 16,
+      "action": "story.completed",
+      "unit": "B02.arrival",
+      "skipped": false
+    },
+    {
+      "sequence": 17,
+      "action": "food.make",
+      "ring": "T17",
+      "goods": 100101,
+      "stock": 0,
+      "clip": "zhizuo_5"
+    },
+    {
+      "sequence": 18,
+      "action": "story.started",
+      "unit": "B02.aroma"
+    },
+    {
+      "sequence": 19,
+      "action": "story.completed",
+      "unit": "B02.aroma",
+      "skipped": false
+    },
+    {
+      "sequence": 20,
+      "action": "food.ready",
+      "ring": "T17",
+      "goods": 100101,
+      "stock": 5
+    },
+    {
+      "sequence": 21,
+      "action": "story.started",
+      "unit": "B02.cooked"
+    },
+    {
+      "sequence": 23,
+      "action": "food.dispatched",
+      "ring": "T18",
+      "goods": 100101,
+      "order": 900607
+    },
+    {
+      "sequence": 24,
+      "action": "story.completed",
+      "unit": "B02.cooked",
+      "skipped": false
+    },
+    {
+      "sequence": 25,
+      "action": "story.started",
+      "unit": "B02.hand"
+    },
+    {
+      "sequence": 26,
+      "action": "food.settled",
+      "ring": "T18",
+      "sale": "sale-22",
+      "sold": 1
+    },
+    {
+      "sequence": 28,
+      "action": "food.dispatched",
+      "ring": "T18",
+      "goods": 100101,
+      "order": 900608
+    },
+    {
+      "sequence": 29,
+      "action": "story.completed",
+      "unit": "B02.hand",
+      "skipped": false
+    },
+    {
+      "sequence": 30,
+      "action": "story.started",
+      "unit": "B02.served"
+    },
+    {
+      "sequence": 31,
+      "action": "food.settled",
+      "ring": "T18",
+      "sale": "sale-27",
+      "sold": 2
+    },
+    {
+      "sequence": 33,
+      "action": "food.dispatched",
+      "ring": "T18",
+      "goods": 100101,
+      "order": 900609
+    },
+    {
+      "sequence": 34,
+      "action": "food.settled",
+      "ring": "T18",
+      "sale": "sale-32",
+      "sold": 3
+    }
+  ],
+  "guide": 1010,
+  "delay": 0,
+  "business": false,
+  "upgradeVisible": true,
+  "receipt": 34,
+  "online": 0,
+  "modules": {
+    "version": 1,
+    "identityLevel": 1,
+    "identity": {
+      "heroes": {},
+      "assignments": {},
+      "promotion": null
+    },
+    "target": {
+      "info": null,
+      "pendingSuccess": null,
+      "tipsShown": {}
+    },
+    "screens": [],
+    "returned": false,
+    "meeting": null,
+    "promotionWait": 0,
+    "clock": 1796700683.2939913,
+    "chapterIncome": 0
+  },
+  "items": {},
+  "appearance": {
+    "saved": {
+      "mode": "temporary",
+      "outfit": 1,
+      "hair": 0,
+      "upper": 0,
+      "lower": 0,
+      "r38": {
+        "hair": "3001",
+        "makeup": "3001",
+        "dressMode": "split",
+        "top": "3001",
+        "bottom": "3001",
+        "lastTop": "3001",
+        "lastBottom": "3001",
+        "dress": "",
+        "shoes": "3001"
+      }
+    },
+    "draft": {
+      "mode": "temporary",
+      "outfit": 1,
+      "hair": 0,
+      "upper": 0,
+      "lower": 0,
+      "r38": {
+        "hair": "3001",
+        "makeup": "3001",
+        "dressMode": "split",
+        "top": "3001",
+        "bottom": "3001",
+        "lastTop": "3001",
+        "lastBottom": "3001",
+        "dress": "",
+        "shoes": "3001"
+      }
+    }
+  },
+  "storyFlow": {
+    "version": 1,
+    "read": [
+      "A03.departure",
+      "B01.welcome",
+      "B01.renovate",
+      "B01.open",
+      "B02.arrival",
+      "B02.aroma",
+      "B02.cooked",
+      "B02.hand"
+    ],
+    "active": {
+      "id": "B02.served",
+      "cursor": 0,
+      "elapsed": 0.8999999999999999
+    },
+    "history": [
+      {
+        "unit": "A03.departure",
+        "skipped": false
+      },
+      {
+        "unit": "B01.welcome",
+        "skipped": false
+      },
+      {
+        "unit": "B01.renovate",
+        "skipped": false
+      },
+      {
+        "unit": "B01.open",
+        "skipped": false
+      },
+      {
+        "unit": "B02.arrival",
+        "skipped": false
+      },
+      {
+        "unit": "B02.aroma",
+        "skipped": false
+      },
+      {
+        "unit": "B02.cooked",
+        "skipped": false
+      },
+      {
+        "unit": "B02.hand",
+        "skipped": false
+      }
+    ],
+    "served": {
+      "100101": 3
+    },
+    "migrated": true,
+    "pagingVersion": 2
+  },
+  "onlineIncome": 0.09899999999999998
+}

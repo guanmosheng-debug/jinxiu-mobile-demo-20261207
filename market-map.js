@@ -10,7 +10,7 @@
         const { s } = ctx;
         const shops = D.shops.map(shop => {
             const main = shop.id === 'food_stall', label = main ? (s.open ? '美食摊 · 点击进店' : s.delay ? '美食摊 · 改造中' : s.renovated ? '美食摊 · 点击开业' : '美食摊 · 待翻新') : shop.name + ' · 尚未开放';
-            return `<button class="market-sprite ${main ? 'market-primary' : 'market-locked'}" data-market-id="${shop.id}" data-market-state="${main && s.renovated ? 'after' : 'before'}" data-action="${main ? 'map-store' : 'kit-open'}" data-value="${main ? '' : 'locked'}" aria-label="${label}" style="--anchor-x:${shop.anchor[0] * 100}%;--anchor-y:${shop.anchor[1] * 100}%;"><img src="${source(shop, s)}" alt="${shop.name}" draggable="false"></button>`;
+            return `<button class="market-sprite ${main ? 'market-primary' : 'market-locked'}" data-market-id="${shop.id}" data-market-state="${main && s.renovated ? 'after' : 'before'}" data-action="${main ? 'map-store' : 'kit-open'}" data-value="${main ? '' : 'locked'}" aria-label="${label}" style="--anchor-x:${shop.anchor[0] * 100}%;--anchor-y:${shop.anchor[1] * 100}%;"><img src="${source(shop, s)}" alt="${shop.name}" loading="${main ? 'eager' : 'lazy'}" fetchpriority="${main ? 'high' : 'low'}" draggable="false"></button>`;
         }).join('');
         const plots = D.shops.map(shop => `<div class="market-plot" data-market-plot="${shop.id}" style="grid-column:${shop.col};grid-row:${shop.row}"><div class="market-platform"></div></div>`).join('');
         return `<section class="market-shell" data-market-build="${D.version}" aria-label="城南坊市地图">

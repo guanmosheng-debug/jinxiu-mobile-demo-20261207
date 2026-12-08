@@ -1,7 +1,7 @@
 // A presentation/input layer only: target actions still use the original commands.
 (function(root){
  let stage,target,hint,layer,observer,onPlace;
- function clear(){layer?.remove();hint?.classList.remove('guide-hint');hint=null;layer=null;target=null;onPlace=null;stage?.removeAttribute('data-guide-spotlight');stage?.removeAttribute('data-guide-presentation');}
+ function clear(){if(target)observer?.unobserve(target);layer?.remove();hint?.classList.remove('guide-hint');hint=null;layer=null;target=null;onPlace=null;stage?.removeAttribute('data-guide-spotlight');stage?.removeAttribute('data-guide-presentation');}
  // First partner / workshop teaching alternates bright in-page actions with
  // focused navigation. Keep this presentation choice separate from transactions.
  function presentation(s,el){
@@ -40,6 +40,9 @@
    // our own mask/tooltip style writes.
    new MutationObserver(records=>{if(target&&records.some(r=>r.target===target||r.target.contains(target)))update();}).observe(stage,{subtree:true,attributes:true,attributeFilter:['style']});
   }
+  // Images can acquire their intrinsic height after the map and guide mount.
+  // The stage itself does not resize, so observe the actual action as well.
+  observer.observe(target);
  }
  root.GuideSpotlight={show,clear,update,presentation};
 })(globalThis);
