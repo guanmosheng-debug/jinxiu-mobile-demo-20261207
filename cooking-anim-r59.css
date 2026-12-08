@@ -1,0 +1,416 @@
+/* r59: Full multi-phase cooking animations for all 4 food-stall categories (matching r35 BBQ craft). */
+
+/* Shared cooking layer & tool foundations */
+.r59-station .stall-food-unit {
+  animation: none !important;
+  filter: none !important;
+  transition: none !important;
+}
+
+.r59-station .stall-food-unit>.stall-food,
+.r59-station .r59-food-raw {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.r59-station .r59-food-raw {
+  z-index: 2;
+}
+
+.r59-station .stall-food-unit>.stall-food {
+  z-index: 1;
+}
+
+.r59-tools {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.r59-tool {
+  position: absolute;
+  object-fit: contain;
+  pointer-events: none;
+  will-change: transform, left, top, opacity;
+  filter: drop-shadow(0 3px 4px rgba(42, 22, 10, 0.32));
+}
+
+.r59-tool[hidden] {
+  display: none !important;
+}
+
+.r59-fx-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.r59-fx-layer [hidden] {
+  display: none !important;
+}
+
+/* ============================================================================
+   STATION 2: Drinks (冰镇酸梅汤 / 桂花桃胶甘露)
+   ============================================================================ */
+.r59-drinks .r35-pour-stream {
+  display: none !important;
+}
+
+.r59-drinks .stall-food-layer {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.r59-drinks .stall-food-unit {
+  width: 22%;
+  height: 21%;
+  transform-origin: 50% 80%;
+}
+
+.r59-drinks .unit-0 {
+  left: 60%;
+  top: 50%;
+  z-index: 2;
+}
+
+.r59-drinks .unit-1 {
+  left: 80%;
+  top: 50%;
+  z-index: 2;
+}
+
+.r59-drinks .unit-2 {
+  left: 46%;
+  top: 73%;
+  z-index: 3;
+}
+
+.r59-drinks .unit-3 {
+  left: 64%;
+  top: 73%;
+  z-index: 3;
+}
+
+.r59-drinks .unit-4 {
+  left: 82%;
+  top: 73%;
+  z-index: 3;
+}
+
+.r59-drinks .stall-food-unit.is-under-spigot {
+  z-index: 4 !important;
+}
+
+/* For drinks: empty bowl stays beneath (z-index:1), filled bowl reveals on top (z-index:2) */
+.r59-drinks .r59-food-raw {
+  z-index: 1 !important;
+}
+
+.r59-drinks .stall-food-unit>.stall-food {
+  z-index: 2 !important;
+}
+
+/* Barrel spigot tap pulse & direct downward liquid jet from nozzle (53.5%, 61.5%) into bowl */
+.r59-spigot-pulse {
+  position: absolute;
+  left: 53.5%;
+  top: 50%;
+  width: 11%;
+  height: 11%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 240, 185, 0.78) 0%, rgba(255, 195, 95, 0.35) 55%, transparent 78%);
+  z-index: 5;
+}
+
+.r59-drink-stream {
+  position: absolute;
+  left: 51.6%;
+  top: 61.2%;
+  width: 3.8%;
+  height: 15.5%;
+  border-radius: 999px;
+  transform-origin: top center;
+  background: linear-gradient(180deg, rgba(145, 22, 16, 0.96), rgba(202, 54, 34, 0.96), rgba(255, 196, 128, 0.88));
+  box-shadow: 0 0 7px rgba(185, 42, 26, 0.65);
+  z-index: 5;
+}
+
+.r59-drinks.is-peach-gum .r59-drink-stream {
+  background: linear-gradient(180deg, rgba(218, 138, 22, 0.96), rgba(246, 194, 62, 0.98), rgba(255, 242, 178, 0.92));
+  box-shadow: 0 0 7px rgba(235, 176, 48, 0.68);
+}
+
+.r59-drink-splash {
+  position: absolute;
+  left: 53.5%;
+  top: 75.5%;
+  width: 13%;
+  height: 6.5%;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 236, 188, 0.92);
+  background: radial-gradient(circle, rgba(255, 248, 220, 0.72), transparent 72%);
+  transform: translate(-50%, -50%);
+  z-index: 5;
+}
+
+.r59-tool-tongs {
+  width: 33%;
+  height: 37%;
+  transform-origin: 85% 15%;
+}
+
+.r59-tool-garnish {
+  width: 33%;
+  height: 37%;
+  transform-origin: 85% 15%;
+}
+
+.r59-chill-mote {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 10%, #aeeeff 55%, transparent 80%);
+  box-shadow: 0 0 8px #8be8ff;
+}
+
+.r59-osmanthus-mote {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8c8 10%, #f5b922 65%, transparent 90%);
+  box-shadow: 0 0 6px #ffcf4a;
+}
+
+/* ============================================================================
+   STATION 3: Griddle Noodles (铁板葱油炒面 / 铁板三鲜炒面)
+   ============================================================================ */
+.r59-noodles .stall-noodle-action {
+  display: none !important;
+}
+
+.r59-noodle-mound {
+  position: absolute;
+  left: 52%;
+  top: 49%;
+  width: 68%;
+  height: 64%;
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 66%;
+  z-index: 3;
+  pointer-events: none;
+  transition: transform 0.14s ease-out;
+}
+
+.stall-workstation.is-cooking .r59-noodle-mound {
+  transition: none;
+}
+
+.r59-noodle-mound[hidden] {
+  display: none !important;
+}
+
+.r59-noodle-mound>img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.r59-noodle-mound>.r59-mound-raw {
+  z-index: 2;
+}
+
+.r59-noodle-mound>.r59-mound-cooked {
+  z-index: 1;
+}
+
+.r59-tool-spatula {
+  width: 38%;
+  height: 66%;
+  transform-origin: 20% 20%;
+}
+
+.r59-tool-chopsticks {
+  width: 40%;
+  height: 70%;
+  transform-origin: 85% 12%;
+}
+
+.r59-tool-oil {
+  width: 30%;
+  height: 54%;
+  transform-origin: 72% 45%;
+}
+
+.r59-oil-stream {
+  position: absolute;
+  width: 3.2%;
+  height: 28%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(240, 178, 42, 0.94), rgba(188, 92, 18, 0.92), rgba(255, 224, 118, 0.72));
+  box-shadow: 0 0 6px rgba(242, 168, 36, 0.65);
+  transform-origin: top center;
+}
+
+.r59-griddle-heat {
+  position: absolute;
+  left: 16%;
+  top: 26%;
+  width: 68%;
+  height: 46%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 146, 38, 0.42) 0%, rgba(255, 86, 18, 0.16) 55%, transparent 78%);
+  z-index: 1;
+}
+
+.r59-sizzle-spark {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffd45e;
+  box-shadow: 0 0 6px #ff7b1c;
+}
+
+/* ============================================================================
+   STATION 4: Brick Pastry Oven (桂花梅花酥 / 金丝蛋黄酥)
+   ============================================================================ */
+.r59-oven .stall-food-layer {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}
+
+/* Grounded squarely onto the iron baking tray inside s4-f0-empty.webp upper arch */
+.r59-oven .stall-food-unit {
+  width: 21%;
+  height: 12.5%;
+  transform-origin: 50% 78%;
+}
+
+.r59-oven .unit-0 {
+  left: 36%;
+  top: 43.2%;
+  width: 18.5%;
+  height: 11%;
+  z-index: 2;
+}
+
+.r59-oven .unit-1 {
+  left: 53.5%;
+  top: 45.2%;
+  width: 18.5%;
+  height: 11%;
+  z-index: 2;
+}
+
+.r59-oven .unit-2 {
+  left: 26%;
+  top: 47.8%;
+  width: 20%;
+  height: 12%;
+  z-index: 3;
+}
+
+.r59-oven .unit-3 {
+  left: 43.5%;
+  top: 50.2%;
+  width: 20%;
+  height: 12%;
+  z-index: 3;
+}
+
+.r59-oven .unit-4 {
+  left: 60.5%;
+  top: 52.0%;
+  width: 20%;
+  height: 12%;
+  z-index: 3;
+}
+
+.r59-oven-hearth-glow {
+  position: absolute;
+  left: 20%;
+  top: 66%;
+  width: 50%;
+  height: 18%;
+  border-radius: 50% 50% 35% 35%;
+  background: radial-gradient(ellipse at 50% 65%, rgba(255, 224, 110, 0.85) 0%, rgba(255, 118, 22, 0.65) 48%, rgba(255, 58, 0, 0.12) 76%, transparent 90%);
+  mix-blend-mode: screen;
+  z-index: 2;
+}
+
+.r59-oven-arch-glow {
+  position: absolute;
+  left: 22%;
+  top: 34%;
+  width: 54%;
+  height: 24%;
+  border-radius: 50% 50% 25% 25%;
+  background: radial-gradient(ellipse at 50% 45%, rgba(255, 198, 86, 0.55) 0%, rgba(255, 114, 24, 0.25) 55%, transparent 82%);
+  mix-blend-mode: screen;
+  z-index: 2;
+}
+
+.r59-tool-peel {
+  width: 54%;
+  height: 31%;
+  transform-origin: 18% 82%;
+}
+
+.r59-tool-egg-brush {
+  width: 40%;
+  height: 24%;
+  transform-origin: 85% 15%;
+}
+
+.r59-tool-honey-spoon {
+  width: 44%;
+  height: 26%;
+  transform-origin: 86% 14%;
+}
+
+.r59-honey-sparkle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbe0 10%, #ffca3a 58%, transparent 88%);
+  box-shadow: 0 0 8px #ffb703;
+}
+
+/* Subtle warm steam wisps shared across hot stations */
+.r59-steam-wisp {
+  position: absolute;
+  width: 14px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 252, 242, 0.72) 0%, rgba(255, 246, 224, 0.25) 55%, transparent 80%);
+  filter: blur(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .r59-tool,
+  .r59-noodle-mound,
+  .r59-station .stall-food-unit {
+    transform: none !important;
+  }
+}

@@ -1,27 +1,216 @@
 /* Dialogue composition follows the user-supplied 百货城 screenshot.
    Percentages are relative to the game stage, never the desktop letterbox. */
-.narrative-overlay.dialogue-positioned{display:block;overflow:hidden}
-.module-screen[data-module="promotion-plot"]:has(>.narrative-overlay)>.module-dialogue{visibility:hidden}
-.narrative-overlay.dialogue-positioned>.narrative-partner{position:absolute;z-index:1;left:40%;right:auto;top:43%;bottom:auto;width:60%;height:29%;max-width:none;max-height:none;margin:0;overflow:hidden}
-.narrative-overlay.dialogue-positioned>.narrative-partner>img{position:absolute;left:60%;top:0;width:auto;height:225%;max-width:none;object-fit:contain;object-position:center top;transform:translateX(-50%)}
-.narrative-overlay.dialogue-positioned>.narrative-portrait{position:absolute;z-index:1;left:77.8%;right:auto;top:43%;bottom:auto;width:auto;height:65.25%;max-width:none;max-height:none;object-fit:contain;object-position:center top;transform:translateX(-53%);clip-path:inset(0 0 55.56% 0)}
-.narrative-overlay.dialogue-positioned>.narrative-card{position:absolute;z-index:2;left:3%;top:auto;bottom:2%;width:94%;height:19%;margin:0;padding:28px 34px 20px;box-sizing:border-box;overflow:visible;background:#fff8ea;border:3px solid #d7b45d;border-radius:20px;box-shadow:0 8px 24px #24150e55;color:#765c40}
-.narrative-overlay.dialogue-positioned .narrative-heading{position:absolute;display:flex;align-items:center;right:16px;top:-27px;min-width:190px;height:54px;box-sizing:border-box;padding:0 22px;justify-content:center;border:3px solid #fff1b8;border-radius:10px;background:linear-gradient(#f6dc8c,#efca70);box-shadow:0 0 0 2px #c9a560;color:#765631}
-.narrative-overlay.dialogue-positioned .narrative-heading b{font-size:28px;line-height:1.2}
-.narrative-overlay.dialogue-positioned .narrative-heading span{display:none}
-.narrative-overlay.dialogue-positioned .narrative-card p{height:100%;max-height:none;box-sizing:border-box;margin:0;overflow:auto;font-size:25px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
-.narrative-overlay.dialogue-positioned>.narrative-card{cursor:pointer;touch-action:pan-y}
-.narrative-overlay.dialogue-positioned>.narrative-card:focus-visible{outline:4px solid #bd6929;outline-offset:4px}
-.narrative-overlay.dialogue-positioned>.narrative-skip{position:absolute;z-index:3;top:32px;right:28px;min-width:132px;min-height:88px;padding:12px 22px;font-size:24px}
-.narrative-overlay.dialogue-positioned>.narrative-partner{height:38%}
-.narrative-overlay.dialogue-positioned>.narrative-portrait{height:81%;mix-blend-mode:normal}
-.narrative-guide>.narrative-jinbao,.narrative-guide>.narrative-portrait{width:130px;height:150px;object-fit:cover;object-position:center top;mix-blend-mode:normal}
-.narrative-bubble>.narrative-jinbao,.narrative-bubble>.narrative-portrait,.narrative-bubble>.narrative-npc-portrait{right:24px;left:auto;top:40px;bottom:auto;width:130px;height:150px;object-fit:cover;object-position:center top;mix-blend-mode:normal}
+.narrative-overlay.dialogue-positioned {
+   display: block;
+   overflow: hidden
+}
+
+.module-screen[data-module="promotion-plot"]:has(>.narrative-overlay)>.module-dialogue {
+   visibility: hidden
+}
+
+.narrative-overlay.dialogue-positioned>.narrative-partner {
+   position: absolute;
+   z-index: 1;
+   left: 40%;
+   right: auto;
+   top: 43%;
+   bottom: auto;
+   width: 60%;
+   height: 29%;
+   max-width: none;
+   max-height: none;
+   margin: 0;
+   overflow: hidden
+}
+
+.narrative-overlay.dialogue-positioned>.narrative-partner>img {
+   position: absolute;
+   left: 60%;
+   top: 0;
+   width: auto;
+   height: 225%;
+   max-width: none;
+   object-fit: contain;
+   object-position: center top;
+   transform: translateX(-50%)
+}
+
+.narrative-overlay.dialogue-positioned>.narrative-portrait {
+   position: absolute;
+   z-index: 1;
+   left: 77.8%;
+   right: auto;
+   top: 43%;
+   bottom: auto;
+   width: auto;
+   height: 65.25%;
+   max-width: none;
+   max-height: none;
+   object-fit: contain;
+   object-position: center top;
+   transform: translateX(-53%);
+   clip-path: inset(0 0 55.56% 0)
+}
+
+.narrative-overlay.dialogue-positioned>.narrative-card {
+   position: absolute;
+   z-index: 2;
+   left: 3%;
+   top: auto;
+   bottom: 2%;
+   width: 94%;
+   height: 19%;
+   margin: 0;
+   padding: 28px 34px 20px;
+   box-sizing: border-box;
+   overflow: visible;
+   background: #fff8ea;
+   border: 3px solid #d7b45d;
+   border-radius: 20px;
+   box-shadow: 0 8px 24px #24150e55;
+   color: #765c40
+}
+
+.narrative-overlay.dialogue-positioned .narrative-heading {
+   position: absolute;
+   display: flex;
+   align-items: center;
+   right: 16px;
+   top: -27px;
+   min-width: 190px;
+   height: 54px;
+   box-sizing: border-box;
+   padding: 0 22px;
+   justify-content: center;
+   border: 3px solid #fff1b8;
+   border-radius: 10px;
+   background: linear-gradient(#f6dc8c, #efca70);
+   box-shadow: 0 0 0 2px #c9a560;
+   color: #765631
+}
+
+.narrative-overlay.dialogue-positioned .narrative-heading b {
+   font-size: 28px;
+   line-height: 1.2
+}
+
+.narrative-overlay.dialogue-positioned .narrative-heading span {
+   display: none
+}
+
+.narrative-overlay.dialogue-positioned .narrative-card p {
+   height: 100%;
+   max-height: none;
+   box-sizing: border-box;
+   margin: 0;
+   overflow: auto;
+   font-size: 25px;
+   line-height: 1.6;
+   white-space: pre-wrap;
+   overflow-wrap: anywhere
+}
+
+.narrative-overlay.dialogue-positioned>.narrative-card {
+   cursor: pointer;
+   touch-action: pan-y
+}
+
+.narrative-overlay.dialogue-positioned>.narrative-card:focus-visible {
+   outline: 4px solid #bd6929;
+   outline-offset: 4px
+}
+
+.narrative-overlay.dialogue-positioned>.narrative-skip {
+   position: absolute;
+   z-index: 3;
+   top: 32px;
+   right: 28px;
+   min-width: 132px;
+   min-height: 88px;
+   padding: 12px 22px;
+   font-size: 24px
+}
+
+.narrative-overlay.dialogue-positioned>.narrative-partner {
+   height: 38%
+}
+
+.narrative-overlay.dialogue-positioned>.narrative-portrait {
+   height: 81%;
+   mix-blend-mode: normal
+}
+
+.narrative-guide>.narrative-jinbao,
+.narrative-guide>.narrative-portrait {
+   width: 130px;
+   height: 150px;
+   object-fit: cover;
+   object-position: center top;
+   mix-blend-mode: normal
+}
+
+.narrative-bubble>.narrative-jinbao,
+.narrative-bubble>.narrative-portrait,
+.narrative-bubble>.narrative-npc-portrait {
+   right: 24px;
+   left: auto;
+   top: 40px;
+   bottom: auto;
+   width: 130px;
+   height: 150px;
+   object-fit: cover;
+   object-position: center top;
+   mix-blend-mode: normal
+}
+
 /* Crop the full-height source art in the small teaching portraits as well. */
-.narrative-guide>img:is(.narrative-jinbao,.narrative-portrait),.narrative-bubble>img:is(.narrative-jinbao,.narrative-portrait,.narrative-npc-portrait){height:300px;max-height:none;clip-path:inset(0 0 50% 0)}
-.narrative-guide>.layered-appearance,.narrative-bubble>.layered-appearance{overflow:hidden;width:130px;height:150px}
-.narrative-guide>.layered-appearance>img,.narrative-bubble>.layered-appearance>img{position:absolute;left:-19.5px;top:0;width:169px;height:300px;max-width:none;max-height:none;object-fit:contain}
+.narrative-guide>img:is(.narrative-jinbao, .narrative-portrait),
+.narrative-bubble>img:is(.narrative-jinbao, .narrative-portrait, .narrative-npc-portrait) {
+   height: 300px;
+   max-height: none;
+   clip-path: inset(0 0 50% 0)
+}
+
+.narrative-guide>.layered-appearance,
+.narrative-bubble>.layered-appearance {
+   overflow: hidden;
+   width: 130px;
+   height: 150px
+}
+
+.narrative-guide>.layered-appearance>img,
+.narrative-bubble>.layered-appearance>img {
+   position: absolute;
+   left: -19.5px;
+   top: 0;
+   width: 169px;
+   height: 300px;
+   max-width: none;
+   max-height: none;
+   object-fit: contain
+}
+
 /* Teaching dialogue uses a readable half-body actor above the existing card. */
-.narrative-guide>img:is(.narrative-jinbao,.narrative-portrait){width:330px;height:660px;max-width:none;max-height:none;object-fit:cover;object-position:center top;z-index:1;clip-path:inset(0 0 calc(100% - var(--guide-portrait-rise,320px) - 16px) 0)}
-.narrative-guide>.layered-appearance{width:330px;height:calc(var(--guide-portrait-rise,320px) + 16px);z-index:1}
-.narrative-guide>.layered-appearance>img{left:-49.5px;width:429px;height:660px}
+.narrative-guide>img:is(.narrative-jinbao, .narrative-portrait) {
+   width: 330px;
+   height: 660px;
+   max-width: none;
+   max-height: none;
+   object-fit: cover;
+   object-position: center top;
+   z-index: 1;
+   clip-path: inset(0 0 calc(100% - var(--guide-portrait-rise, 320px) - 16px) 0)
+}
+
+.narrative-guide>.layered-appearance {
+   width: 330px;
+   height: calc(var(--guide-portrait-rise, 320px) + 16px);
+   z-index: 1
+}
+
+.narrative-guide>.layered-appearance>img {
+   left: -49.5px;
+   width: 429px;
+   height: 660px
+}

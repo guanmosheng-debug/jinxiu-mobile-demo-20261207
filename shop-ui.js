@@ -83,9 +83,10 @@ function cookFx(type,gid,info){
 const task=(s,M,esc)=>root.GameUI.task(s,M,esc);
 function render({s,M,D,esc,business,showTask=true}){
  const t=M.row(s),p=Math.min(t.set,M.progress(s)),ready=M.ready(s),cost=D.costs[s.level-1],income=M.income(s),upgrade=M.modules.shopUpgradeQuote(s),ten=!!s.uiPreferences?.upgradeTen&&M.modules.shopTenEligible(s);
- let html=`<div class="stall-screen"><div class="stall-scene">${pic('background','stall-background','城南坊市街景')}`;
- for(const o of s.orders){const pos=o.pos,who=['strongman','scholar','fan-lady'][o.customer%3];html+=`<div class="stall-customer slot-${pos} ${o.done?((o.feedbackRemaining||0)>0?'is-satisfied':(o.departureRemaining||0)>0?'is-leaving':'is-departed'):''} ${o.arrive>0?'is-arriving':''}" data-order="${o.id}"><div class="stall-customer-body">${pic(who,'','顾客')}</div><div class="stall-order ${o.done?'is-complete':''}">${pic(o.done?'stall-happy-bubble':'stall-order-bubble','stall-order-frame')}${o.done?'<span class="stall-customer-review">满意 · 好吃！</span>':`<div class="stall-order-needs">${o.needs.map(n=>`<div class="stall-need ${n.finish>=n.count?'is-served':''}">${food(n.goods)}<b>${Math.max(0,n.count-n.finish)}</b></div>`).join('')}</div>`}</div></div>`;}
- html+=`<div class="stall-counter" aria-hidden="true"></div>${pic('stall-lacquer-food-box','stall-food-box','漆木食盒')}`;
+ let html=`<div class="stall-screen"><div class="stall-scene">${pic('background','stall-background','城南坊市街景')}<div class="stall-customers-layer">`;
+ const CM=root.CustomerMotion;
+ for(const o of s.orders){const pos=o.pos,info=CM?CM.pickInfo(o.customer):{id:['strongman','scholar','fan-lady'][o.customer%3],name:'顾客',review:'满意 · 好吃！'},attrs=CM?CM.inlineAttrs(o):{wrapStyle:'',imgStyle:'',bubbleStyle:'',bubbleClass:'',reviewClass:'',state:''};html+=`<div class="stall-customer slot-${pos} ${o.done?((o.feedbackRemaining||0)>0?'is-satisfied':(o.departureRemaining||0)>0?'is-leaving':'is-departed'):''} ${o.arrive>0?'is-arriving':''}" data-order="${o.id}" data-customer-id="${info.id}" style="${attrs.wrapStyle}"><div class="stall-customer-body"><img src="${A[info.id]||A.strongman}" alt="${esc(info.name)}" draggable="false" style="${attrs.imgStyle}"></div><div class="stall-order ${o.done?'is-complete':''} ${attrs.bubbleClass||''}" style="${attrs.bubbleStyle}">${pic(o.done?'stall-happy-bubble':'stall-order-bubble','stall-order-frame')}${o.done?`<span class="stall-customer-review ${attrs.reviewClass||''}">${esc(info.review)}</span>`:`<div class="stall-order-needs">${o.needs.map(n=>`<div class="stall-need ${n.finish>=n.count?'is-served':''}">${food(n.goods)}<b>${Math.max(0,n.count-n.finish)}</b></div>`).join('')}</div>`}</div></div>`;}
+ html+=`</div><div class="stall-counter" aria-hidden="true"></div>${pic('stall-lacquer-food-box','stall-food-box','漆木食盒')}`;
  const stations=[{type:2,id:'stall-soup-station-composite',name:'酸梅汤',level:20},{type:3,id:'stall-noodle-station-composite',name:'铁板炒面',level:40},{type:1,id:'stall-grill-station-composite',name:'孜然烤肉串',level:1},{type:4,id:'stall-oven-station-composite',name:'点心烘炉',level:60}];
  for(const st of stations){
   const g=M.stationGood(s,st.type),c=g&&s.cooking[g.id],stock=g?s.inventory[g.id]||0:0;
@@ -134,6 +135,7 @@ function update(stage,s,M,D){
    items.forEach((item,idx)=>item.classList.toggle('is-empty-slot',!c&&idx>=info.stock));
   }
  }
+ root.CustomerMotion?.sync(stage,s);
 }
 root.ShopUI={render,update,number,food,task,cookInfo};
 })(globalThis);

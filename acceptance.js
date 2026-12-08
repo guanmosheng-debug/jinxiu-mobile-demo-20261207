@@ -1,6 +1,7 @@
 (function(root){'use strict';
 // Developer acceptance fixtures only. No normal-save reads or writes.
 const cases=[
+ {id:'customers',title:'新版顾客与进退场动作',note:'直接查看沈多金、陆狸奴、顾霓裳；制作并交付餐品后查看满意反馈与离场。'},
  {id:'task-upgrade-30',title:'30级任务 · 前往升级',note:'客人仍要酸梅汤；点击“美食摊达到30级”的任务条后，小手应指向升级按钮。'},
  {id:'order-soup',title:'订单优先 · 酸梅汤引导',note:'主线已可领奖，但客人仍需要酸梅汤；检查制作、等待、交付后才回到主线。'},
  {id:'mainline-upgrade',title:'升级引导蓝框与XSLG小手',note:'直达首次升级；检查蓝色引导轮廓、金色手指和点击扩散。'},
@@ -32,6 +33,11 @@ function storyState(s,unread=[]){s.storyFlow={version:1,pagingVersion:2,read:roo
 function clean(s,point){const M=root.RecoveryModel,mod=M.modules.init(s);delete mod.onboarding;s.guide=0;s.delay=0;s.business=false;mod.screens=[];const now=Math.floor(Date.now()/1000),delta=now-(mod.clock||now);mod.clock=now;if(mod.target?.info)for(const key of ['show_time','end_time'])if(Number.isFinite(mod.target.info[key]))mod.target.info[key]+=delta;s.acceptance={id:point,simulation:true,preparedAt:new Date().toISOString()};storyState(s);return s;}
 async function build(point){
  const M=root.RecoveryModel;
+ if(point==='customers'){
+  const s=await build('order-soup');s.acceptance.id=point;
+  Object.assign(s,{level:60,unlocked:[100101,100102,100103,100104],money:100000,batch:2,seq:990010});
+  s.orders=[4,5,8].map((customer,pos)=>({id:s.seq++,pos,type:1,customer,dir:pos===1?2:1,arrive:1.5+pos*.22,arriveTotal:1.5+pos*.22,needs:[{goods:100102+pos,count:1,finish:0,reserved:0}],done:false}));return s;
+ }
  if(point==='task-upgrade-30'){
   const s=await build('order-soup');s.acceptance.id=point;
   Object.assign(s,{level:29,task:800,claimed:[1,200,300,400,500,600,700],money:100000,sold:12});return s;

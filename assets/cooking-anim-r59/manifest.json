@@ -1,0 +1,226 @@
+{
+  "generatedAt": "2026-12-08T04:07:57.846Z",
+  "pairs": [
+    {
+      "id": "food-plum-soup",
+      "cooked": {
+        "file": "food-plum-soup-cooked.png",
+        "size": [
+          512,
+          454
+        ],
+        "sha256": "366bdfc8d8912fd36cc9351545fa4b88ad916bc7814b84194bf57863dd800d75"
+      },
+      "raw": {
+        "file": "food-plum-soup-raw.png",
+        "size": [
+          512,
+          454
+        ],
+        "sha256": "84ca63bab6c0823185a5c731e60635a069c7032a9fe99c92c57ea0778145e61e"
+      },
+      "silhouetteIoU": 0.9996
+    },
+    {
+      "id": "food-peach-gum",
+      "cooked": {
+        "file": "food-peach-gum-cooked.png",
+        "size": [
+          512,
+          453
+        ],
+        "sha256": "8c6cfb4f0df9ba6ceeb59a2072b70bfacc055e2f9e1c55889e37863edbb66a76"
+      },
+      "raw": {
+        "file": "food-peach-gum-raw.png",
+        "size": [
+          512,
+          453
+        ],
+        "sha256": "20d2cb616332fe9b930e9301c70e1ad0ce797931eed27266ad4baa96ed572a4b"
+      },
+      "silhouetteIoU": 0.9998
+    },
+    {
+      "id": "food-scallion-noodles",
+      "cooked": {
+        "file": "food-scallion-noodles-cooked.png",
+        "size": [
+          640,
+          420
+        ],
+        "sha256": "1fdcf21eaaaa6c800b504508cf1c36ce2cf95bfd8ff6c959a06729296d620cb9"
+      },
+      "raw": {
+        "file": "food-scallion-noodles-raw.png",
+        "size": [
+          640,
+          420
+        ],
+        "sha256": "e73c718344c2ad531c08bcbfc1c5ed2270dcf4cdfe26e80dd9b423cac4c2fd82"
+      },
+      "silhouetteIoU": 0.9997
+    },
+    {
+      "id": "food-seafood-noodles",
+      "cooked": {
+        "file": "food-seafood-noodles-cooked.png",
+        "size": [
+          640,
+          410
+        ],
+        "sha256": "ebb3c1d3074de25c635ff4e397ed6aaba1696e1ce9ff01bb34991e2d29f16d5e"
+      },
+      "raw": {
+        "file": "food-seafood-noodles-raw.png",
+        "size": [
+          640,
+          410
+        ],
+        "sha256": "d916bc633928a6a523becf7d37159184938a8cf0e1845f530d9e57028437b6b8"
+      },
+      "silhouetteIoU": 0.9999
+    },
+    {
+      "id": "food-plum-pastry",
+      "cooked": {
+        "file": "food-plum-pastry-cooked.png",
+        "size": [
+          512,
+          446
+        ],
+        "sha256": "d79f6cb91b7fc8116d4d0512268c94e1cd2674c5b0d7e7a823319ce621c2c818"
+      },
+      "raw": {
+        "file": "food-plum-pastry-raw.png",
+        "size": [
+          512,
+          446
+        ],
+        "sha256": "984d0c621390965b9670818fe44c0eafc32862af4476126e2975bbaf9a2b15e6"
+      },
+      "silhouetteIoU": 0.9996
+    },
+    {
+      "id": "food-egg-yolk-puff",
+      "cooked": {
+        "file": "food-egg-yolk-puff-cooked.png",
+        "size": [
+          512,
+          465
+        ],
+        "sha256": "2d99fd3c19de2f5f7d38f1c03b0209e6943d924905caeee44755a922b990180a"
+      },
+      "raw": {
+        "file": "food-egg-yolk-puff-raw.png",
+        "size": [
+          512,
+          465
+        ],
+        "sha256": "3067215ae8af5daace5f1f2c3badc3a1ec50df974cd02b3737ce694abbb5c263"
+      },
+      "silhouetteIoU": 0.9998
+    }
+  ],
+  "singles": [
+    {
+      "id": "food-scallion-noodles-bowl",
+      "file": "food-scallion-noodles-bowl.png",
+      "size": [
+        512,
+        452
+      ],
+      "sha256": "2133a05a746e97f95a4b0e9dfcc22a006cc375ee6ae436afa26dd35021a6ced8"
+    },
+    {
+      "id": "food-seafood-noodles-bowl",
+      "file": "food-seafood-noodles-bowl.png",
+      "size": [
+        512,
+        435
+      ],
+      "sha256": "b57c5b438d553aa27469f3ca99214e259e9c9f86534dff77c0a80dfaa563611c"
+    },
+    {
+      "id": "tool-wooden-ladle",
+      "file": "tool-wooden-ladle.png",
+      "size": [
+        503,
+        512
+      ],
+      "sha256": "da5f0d036211e0b7d868fa4efae7d7f2ae077a5f6f2b8be70d55be285f879d85"
+    },
+    {
+      "id": "tool-ice-tongs",
+      "file": "tool-ice-tongs.png",
+      "size": [
+        512,
+        504
+      ],
+      "sha256": "2f6d25d2812d0cb1871ef1d8b20158b46cc70ceb89f3bd812dc14c392e6e6737"
+    },
+    {
+      "id": "tool-garnish-spoon",
+      "file": "tool-garnish-spoon.png",
+      "size": [
+        512,
+        508
+      ],
+      "sha256": "d31f0c5990fed8b8c375d4ce04ee971bdf88326b543a0d54f02c00f8c2e0fab1"
+    },
+    {
+      "id": "tool-iron-spatula",
+      "file": "tool-iron-spatula.png",
+      "size": [
+        506,
+        512
+      ],
+      "sha256": "d8655e3c49eb64bb72e30c0e82ca6f56ba3073ecec956b776fd7cfeaa390d317"
+    },
+    {
+      "id": "tool-cooking-chopsticks",
+      "file": "tool-cooking-chopsticks.png",
+      "size": [
+        512,
+        504
+      ],
+      "sha256": "dfe9a2d1994286a15dd19019c237d17369f706387497ba1501bfa63518e9781d"
+    },
+    {
+      "id": "tool-oil-bottle",
+      "file": "tool-oil-bottle.png",
+      "size": [
+        512,
+        493
+      ],
+      "sha256": "c6dc3334c877d8c2d36fe53b8b4b7b6c91e99dec220d2b2e4f84d5fa5ca2dcad"
+    },
+    {
+      "id": "tool-oven-peel",
+      "file": "tool-oven-peel.png",
+      "size": [
+        512,
+        506
+      ],
+      "sha256": "5836af2a66aa3b25ce2f188b107220fe5157d63da3556dc61e68b0a60aeb3a3a"
+    },
+    {
+      "id": "tool-egg-brush",
+      "file": "tool-egg-brush.png",
+      "size": [
+        512,
+        511
+      ],
+      "sha256": "ecfff9e851bf9837e387158f6635fb41cc4f6d8fd475181231c513ae59222f3b"
+    },
+    {
+      "id": "tool-honey-spoon",
+      "file": "tool-honey-spoon.png",
+      "size": [
+        512,
+        497
+      ],
+      "sha256": "e32eb7ee14a17497492355ffe5945130bd53de877f5d25f68c4ebe545b51186e"
+    }
+  ]
+}

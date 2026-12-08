@@ -1,0 +1,41 @@
+{
+  "id": "official-gemini-r35",
+  "createdAt": "2026-12-03T08:47:23.958Z",
+  "author": "Gemini",
+  "source": {
+    "id": "official-v02-alpha",
+    "group": "01-official-portrait",
+    "file": "official/official-v02-alpha.png",
+    "pixelSize": [
+      848,
+      1264
+    ],
+    "alpha": {
+      "hasAlpha": true,
+      "extrema": [
+        0,
+        255
+      ],
+      "transparentPixels": 772867,
+      "opaqueBbox": [
+        222,
+        4,
+        506,
+        1260
+      ],
+      "visualCheckFile": "official/official-v02-alpha-check.png"
+    },
+    "bytes": 678620,
+    "sha256": "edade06d74e6edc232ea24344466e419aabcbbec06f8e44626a1217502cb13d2",
+    "source": "Deterministic local alpha extraction from official/official-v02-raw.jpg via receipts/extract_alpha.ps1 (border + enclosed arm-waist pocket flood-fill + 2px edge decontamination, zero AI redraw)",
+    "receipt": "receipts/official-receipt.json",
+    "prompt": "Derived from official-v02-raw (no additional generation prompt)",
+    "status": "primary_candidate_transparent_pending_review"
+  },
+  "sourceManifest": "F:\\game research\\facaidao\\production\\demo-feedback-20261203-r35\\gemini-art\\manifest.json",
+  "sha256": "edade06d74e6edc232ea24344466e419aabcbbec06f8e44626a1217502cb13d2",
+  "output": "F:\\game research\\facaidao\\prototypes\\pitch-html-v04-20261111\\assets\\user\\official-gemini-r35.png",
+  "review": "Primary inspected full raw portrait and dark/parchment transparent composites. Candidate integration; final aesthetic approval remains with user.",
+  "status": "rejected_by_user_withdrawn",
+  "reason": "用户指出太丑，与现有角色画风不符"
+}

@@ -4,7 +4,7 @@
  'use strict';
  const IDLE_MS = 5000;
  let host, context, lastInput = performance.now(), currentTarget = null;
- let hand, goal, lastMode = '', lastTargetKey = '', targetResize;
+ let hand, lastMode = '', lastTargetKey = '', targetResize;
  const preferences = s => s.uiPreferences?.mainlineGuide || {};
  function afterAction(action, value, result, s) {
   lastInput = performance.now();
@@ -21,11 +21,6 @@
   let el = host.querySelector('.' + className);
   if (!el) { el = document.createElement('aside'); el.className = className; if (role) el.setAttribute('role', role); host.append(el); }
   return el;
- }
- function text(el, title, body) {
-  if (!el.firstChild) { el.append(document.createElement('b'), document.createElement('span')); }
-  if (el.firstChild.textContent !== title) el.firstChild.textContent = title;
-  if (el.lastChild.textContent !== body) el.lastChild.textContent = body;
  }
  function visible(el) {
   if (!el?.isConnected || el.disabled) return false;
@@ -74,9 +69,14 @@
   targetResize = new ResizeObserver(follow);
   new MutationObserver(records => { if (currentTarget && records.some(r => r.target === currentTarget || r.target.contains(currentTarget))) follow(); }).observe(host, {subtree:true,childList:true,attributes:true,attributeFilter:['style']});
  }
- function clearHand() {
+ function clearHand(clearWeakGuided = false) {
   if (hand) { hand.hidden = true; for (const animation of hand._xslgAnimations || []) animation.pause(); }
-  if (currentTarget?.isConnected) currentTarget.classList.remove('mainline-soft-target');
+  if (host) {
+   for (const el of host.querySelectorAll('.mainline-soft-target')) el.classList.remove('mainline-soft-target');
+   if (clearWeakGuided && !host.hasAttribute('data-guide-spotlight')) {
+    for (const el of host.querySelectorAll('.guided,.guide-hint')) el.classList.remove('guided', 'guide-hint');
+   }
+  }
   if (currentTarget) targetResize?.unobserve(currentTarget);
   currentTarget = null; lastMode = ''; lastTargetKey = '';
  }
@@ -97,6 +97,15 @@
   if (hand.hidden || currentTarget !== target) for (const animation of hand._xslgAnimations || []) { animation.currentTime = 0; animation.play(); }
   if (currentTarget !== target) { if (currentTarget) { currentTarget.classList.remove('mainline-soft-target'); targetResize?.unobserve(currentTarget); } targetResize?.observe(target); }
   currentTarget = target; lastMode = mode;
+  // Enforce strictly single highlight target across #stage
+  for (const el of host.querySelectorAll('.mainline-soft-target')) {
+   if (el !== target) el.classList.remove('mainline-soft-target');
+  }
+  if (!host.hasAttribute('data-guide-spotlight')) {
+   for (const el of host.querySelectorAll('.guided,.guide-hint')) {
+    if (el !== target) el.classList.remove('guided', 'guide-hint');
+   }
+  }
   target.classList.toggle('mainline-soft-target', mode !== 'teaching');
   const base = host.getBoundingClientRect(), r = target.getBoundingClientRect(), scale = base.width / host.offsetWidth;
   const x = (r.left + r.width * .5 - base.left) / scale, y = (r.top + r.height * .5 - base.top) / scale;
@@ -123,16 +132,8 @@
  function sync(weak) {
   if (!host || !context) return;
   const {s, M} = context(), story = root.StoryFlow.current(s), module = M.modules.current(s);
-  goal = element('mainline-stage-goal', 'status');
-  goal.hidden = true;
   const blocked = root.GeminiUI.hasOverlay() || host.hasAttribute('data-resources-pending') || document.body.classList.contains('acceptance-loading');
   const reading = story && !story.unit.expect && !story.unit.bubble;
-  const preopen = s.gateOpened && !s.open && ['map', 'build', 'open-card'].includes(s.phase);
-  if (preopen && !module && !blocked) {
-   const next = s.delay > 0 ? '正在翻新，完成后即可开业' : s.phase === 'build' ? '下一步：点击“改造”' : s.phase === 'open-card' ? '下一步：点击“开业”' : s.renovated ? '下一步：点击美食摊，准备开业' : '下一步：点击摊位进行翻新';
-   text(goal, '当前目标：开业美食摊', next); goal.hidden = false;
-   goal.dataset.phase = s.phase;
-  }
   if (blocked || reading || s.phase === 'gate-opening' || s.modules?.promotionWait > 0) { clearHand(); return; }
   let target = host.querySelector('.guided,.guide-hint'), mode = target ? 'teaching' : 'soft';
   const d = preferences(s), learned = d.done || (!d.started && s.claimed.length > 1);
@@ -155,27 +156,32 @@
   }
   // 玩家主动“前往”是一次明确定位，不由普通订单提示覆盖。
   // 售餐任务的 device 路由仍按实际订单选择工位。
+  const forcedGuide = !!(root.StoryFlow.expected(s) || M.modules.onboardingSelector(s) || M.guideTarget(s));
   const navigation = free && !root.StoryFlow.expected(s) && !M.modules.onboardingSelector(s);
   const locatingMainline = navigation && weak && !weak.startsWith('device-');
-  if (locatingMainline) { target = byTarget(weak, s, M); mode = 'locate'; }
+  if (locatingMainline) {
+   const nextTarget = byTarget(weak, s, M);
+   if (target && target !== nextTarget && !forcedGuide) target.classList.remove('guided', 'guide-hint');
+   target = nextTarget; mode = 'locate';
+  }
   const canServe = navigation && s.phase === 'shop' && !locatingMainline;
   const service = canServe ? orderCue(s, M) : null;
   if (service && (target || performance.now() - lastInput >= IDLE_MS || service.kind === 'cooking' || service.kind === 'delivery')) {
-   if (target && target.dataset.action !== 'device') target.classList.remove('guided', 'guide-hint');
+   if (target && !forcedGuide) target.classList.remove('guided', 'guide-hint');
    if (service.kind === 'make' || service.kind === 'serve') {
     target = find('device', service.good.id); mode = 'order-' + service.kind;
    } else {
-    clearHand();
+    clearHand(!forcedGuide);
     return;
    }
   }
   if (target?.dataset.action === 'device' && s.cooking[target.dataset.value]) {
-   clearHand(); return;
+   clearHand(!forcedGuide); return;
   }
   if (!target && free && Object.keys(s.cooking).length && !M.ready(s)) {
-   clearHand(); return;
+   clearHand(!forcedGuide); return;
   }
-  if (!visible(target)) { clearHand(); return; }
+  if (!visible(target)) { clearHand(!forcedGuide); return; }
   placeHand(target, mode);
  }
  root.MainlineGuide = {mount, sync, afterAction, snapshot: () => ({target:lastTargetKey, mode:lastMode, handVisible:!!hand?.isConnected&&!hand.hidden, cooking:context?Object.keys(context().s.cooking):[], delay:context?context().s.delay:0})};

@@ -1,0 +1,57 @@
+/* r62b: Full 9-customer roster + grounded 2D walk-in/walk-out + one-shot bubble pop (zero flashing) */
+
+.stall-customers-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.stall-customers-layer .stall-customer {
+  /* Anchored right at the counter rim (~y=557px) so gentle depth scaling stays grounded */
+  transform-origin: 50% 68%;
+  will-change: transform, opacity;
+  /* Motion driven smoothly at 60fps by CustomerMotion; disable old 0.4s CSS fade/drop hacks */
+  transition: none !important;
+}
+
+.stall-customers-layer .stall-customer.is-arriving,
+.stall-customers-layer .stall-customer.is-leaving,
+.stall-customers-layer .stall-customer.is-departed {
+  /* Overrides legacy shop-ui.css vertical drop-to-floor behavior */
+  transform: none;
+}
+
+.stall-customers-layer .stall-customer.is-leaving .stall-customer-body,
+.stall-customers-layer .stall-customer.is-departed .stall-customer-body {
+  transform: none !important;
+  transition: none !important;
+}
+
+.stall-customers-layer .stall-order {
+  transform-origin: 50% 90%;
+}
+
+/* One-shot pop ONLY on the first frame an order arrives at the counter (never replays on innerHTML re-render) */
+.stall-customers-layer .stall-order.is-bubble-pop {
+  animation: r62-bubble-pop 0.26s cubic-bezier(0.22, 1.32, 0.36, 1) both;
+}
+
+@keyframes r62-bubble-pop {
+  0%   { opacity: 0; transform: scale(0.62) translateY(8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Prevent review text from re-popping on every stage re-render */
+.stall-customers-layer .stall-customer-review {
+  animation: none;
+}
+
+.stall-customers-layer .stall-customer-review.is-review-pop {
+  animation: stall-review-pop 0.22s ease-out both;
+}
+
+.stall-customers-layer .stall-customer.is-departed {
+  visibility: hidden;
+}
